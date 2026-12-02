@@ -12,6 +12,7 @@ authors:
       - conceptualization
       - formal-analysis
       - investigation
+      - methodology
       - project-administration
       - resources
       - writing-original-draft
@@ -23,6 +24,7 @@ authors:
     affiliations:
       - ref: binus
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Feri
@@ -31,6 +33,7 @@ authors:
     affiliations:
       - ref: binus
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Haykal Hafidzul
@@ -40,6 +43,7 @@ authors:
       - ref: ui
       - ref: attentive
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Firas Farisi
@@ -48,6 +52,7 @@ authors:
     affiliations:
       - ref: umcg
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Novika Purnama
@@ -56,6 +61,7 @@ authors:
     affiliations:
       - ref: rug
     roles:
+      - conceptualization
       - writing-review-editing
 affiliations:
   - id: ui
