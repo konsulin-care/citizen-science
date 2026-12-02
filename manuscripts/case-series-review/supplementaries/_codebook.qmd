@@ -287,7 +287,9 @@ before scoring the remaining cases:
 
 ### S1.6 Coding procedure
 
-Two coders scored each case independently using this codebook. Agreement is
-reported as the percentage of the 144 cells on which coders agreed [to be
-completed]. Disagreements were resolved by discussion, with the second coder,
-who has no ties to the Konsulin platform, holding the final decision.
+One reviewer scored each case using this codebook. Every score is supported by
+a citation and a one-line justification in S2. Item definitions, thresholds
+and verdict rules were fixed before scoring, apart from the documented post hoc
+rescore of LaporCovid-19 D1 (S1.5, item 7). A second coder was invited and
+agreed to take part, but none was ultimately available, so no agreement
+statistic is reported.

@@ -1,8 +1,8 @@
 ## SANRA self-assessment
 
 Scored by the authors against the six items of SANRA [@baethge2019] (0 = low, 1
-= moderate, 2 = high). Provisional, to be repeated after screening and second
-coding.
+= moderate, 2 = high). Provisional, scored by a single reviewer, to be repeated
+after screening.
 
 ::: {.list-table header-rows=1 aligns="l,c,l" widths="45,10,45"}
 - - SANRA item
