@@ -245,14 +245,18 @@ rules were fixed before scoring.
 
 ## Coding procedure
 
-Two coders scored each case independently. The framework was first piloted on
-two cases, after which definitions were refined; the refinements are listed in
-Supplement S1. Agreement is reported as the percentage of cells on which coders
-agreed [to be completed: XX%]; disagreements were resolved by discussion. Every
-score is supported by a citation and a one-line justification in Supplement S2.
-To limit bias arising from the lead author's role in a research platform (see
-Declarations), the second coder had no ties to that platform and held the final
-decision on disputed cells.
+The lead author (AL) scored each case against the framework, using the
+codebook in Supplement S1 and the per-case evidence in Supplement S2. The
+framework was first piloted on two cases, after which definitions were
+refined; the refinements are listed in Supplement S1. A second coder was
+invited and agreed to take part, but no second coder was ultimately available
+to score the cases, so inter-rater agreement could not be calculated and every
+score is a single judgement. Three things limit the effect of that gap. The
+item definitions, thresholds and verdict rules were fixed before scoring.
+Every score carries a citation and a one-line justification in Supplement S2,
+so any cell can be checked or re-scored. The lead author's role in a research
+platform assessed later in this series is stated under Strengths and
+limitations rather than offset by an independent coder.
 
 ## Synthesis
 
