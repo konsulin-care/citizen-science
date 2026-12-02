@@ -1,0 +1,29 @@
+# Declarations {#sec-declarations .doco-section .unnumbered}
+
+## Ethics approval and consent to participate
+
+Ethical approval was not required; the review used only publicly available
+documents.
+
+## Consent for publication
+
+Not applicable.
+
+## Availability of data and materials
+
+All sources analysed are publicly available and cited in the text. The
+codebook, search log and per-case score sheets are provided as supplementary
+material, and the manuscript source files are held in the project repository.
+
+## Funding
+
+This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors.
+
+## Generative AI
+
+During the preparation of this work the authors used a large language model to
+suggest grammatical and language improvements to text written by the authors.
+The tool did not generate text, data or analysis. The authors reviewed and
+edited the output and take full responsibility for the content of the
+publication.

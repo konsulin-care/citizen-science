@@ -16,6 +16,10 @@ bibliography: ../references.bib
 
 {{< include blocks/_conclusion.qmd >}}
 
+{{< include blocks/_declarations.qmd >}}
+
+{{< include blocks/_author-contribution.qmd >}}
+
 # References {-}
 
 ::: {#refs}
