@@ -150,20 +150,26 @@ coverage, which may present projects favourably or selectively. This applies in
 particular to the D1 score for LaporCovid-19, which rests on organisational
 sources. That score was revised from not reported to partly met after a
 follow-up search on 16 November 2026. The scoring framework is new and has not
-been validated beyond this review, and agreement between coders is reported only
-as a percentage of cells agreed. Defining the unit of analysis and who counts as
-a citizen also required judgement, particularly for the failure cases, in which
-the people whose data were used had no research role. In addition, the lead
-author founded a company that develops a research platform evaluated later in
-this series; the steps taken to limit bias are described in the Methods and
-Declarations. Finally, we found no Indonesian citizen science project focused on
-mental health. This may reflect a true absence or the limits of our search, and
-the Indonesian recommendations therefore draw on benchmarks from other fields
-and countries.
+been validated beyond this review. Only one reviewer scored the cases. A second
+coder was invited and agreed to take part, but none was ultimately available,
+so inter-rater agreement could not be calculated; every score reflects a single
+judgement, and the risk of systematic bias is higher than in a double-coded
+review. The per-item citations and justifications in Supplement S2 allow
+readers to check and re-score any cell, and a second coder is the first
+addition a revision of this work should make. Defining the unit of analysis
+and who counts as a citizen also required judgement, particularly for the
+failure cases, in which the people whose data were used had no research role.
+In addition, the lead author founded a company that develops a research
+platform evaluated later in this series; the intended check on that conflict,
+independent second coding, did not take place, and the steps taken to keep the
+scoring auditable are described in the Methods. Finally, we found no Indonesian
+citizen science project focused on mental health. This may reflect a true
+absence or the limits of our search, and the Indonesian recommendations
+therefore draw on benchmarks from other fields and countries.
 
 Notwithstanding these limitations, the review has several merits. All cases were
-scored by two coders on a common framework, with rules fixed before scoring.
-Failure cases were included and scored on the same terms as successes, which
-limits the tendency to describe only what worked. The review also adds evidence
-from a middle-income country, addressing a gap in the existing literature
-[@todowede2023].
+scored on one common framework, with rules fixed before scoring, and each score
+is traceable to a cited source. Failure cases were included and scored on the
+same terms as successes, which limits the tendency to describe only what
+worked. The review also adds evidence from a middle-income country, addressing
+a gap in the existing literature [@todowede2023].
