@@ -294,7 +294,9 @@ people being watched, not only the people watching, and should require opt-in.
 
 @tbl-case-comparison shows the scores for all eight cases. No item was met in
 six or more cases, so no practice qualified as done well across cases. Twelve
-of the eighteen items were met in two or fewer cases.
+of the eighteen items were met in two or fewer cases. All scores come from a
+single reviewer (see Methods), so a one-level difference between cases should
+not be read as a reliable difference.
 
 ::::: {.landscape}
 :::: {#tbl-case-comparison}
@@ -516,7 +518,7 @@ PLRC, Patient-Led Research Collaborative;
 YG, Youth-GEMS;
 LC, LaporCovid-19;
 CBS, Community-based surveillance (Indonesian Red Cross);
-CTL, Crisis Text Line; SR, Samaritans Radar. Provisional, pending second coder.  
+CTL, Crisis Text Line; SR, Samaritans Radar. Scores from a single reviewer.  
 
 Scores by case
 ::::
