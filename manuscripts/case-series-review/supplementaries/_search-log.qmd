@@ -1,4 +1,12 @@
-## S3. Search log
+# Search log
+
+Per-platform queries, limits, dates and the number of results returned are
+listed below, following the PRISMA-S items that apply to a narrative review
+[@rethlefsen2021]. Because cases were selected purposively rather than
+screened record by record, record-level totals and deduplication (PRISMA-S
+items 15-16) are not reported. Selection took place at the level of candidate
+cases: ten candidates were assessed and eight were included; Table 1 of the
+article lists every candidate with the reason for inclusion or exclusion.
 
 ::: {.list-table header-rows=1 widths="18,70,12" aligns="l,l,r"}
 Summary of all structured searches were run on 4 November 2026

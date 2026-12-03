@@ -1,6 +1,6 @@
-## S1. Codebook
+# Codebook
 
-### S1.1 Purpose and sources
+## Purpose and sources
 
 The codebook defines the 18 items used to score each case, the rules for
 assigning scores, and the two summaries derived from the scores. Items were
@@ -55,7 +55,7 @@ Crosswalk between items and source frameworks
   - D1–D2
 :::
 
-### S1.2 General rules
+## General rules
 
 1. **Unit of analysis.** The citizen-data activity, not the organisation as a
    whole. Where an organisation runs a service and a separate data activity,
@@ -79,12 +79,12 @@ Crosswalk between items and source frameworks
    the public who enrolled themselves in an open crowdsourcing study are
    counted as contributors (`P`).
 
-### S1.3 Item definitions
+## Item definitions
 
 Scale: `Y` met; `P` partly met; `N` not met (evidence of absence); `NR`
 not reported.
 
-#### Domain A. Citizens' highest documented role at each stage
+### Domain A. Citizens' highest documented role at each stage
 
 Scale for every A item: `Y` citizens led or co-decided the stage; `P`
 citizens contributed (did the work to a plan set by others) or were consulted
@@ -113,7 +113,7 @@ citizens contributed (did the work to a plan set by others) or were consulted
   - Acting on findings (advocacy, policy, services)
 :::
 
-#### Domain B. How the project was run
+### Domain B. How the project was run
 
 ::: {.list-table header-rows=1 widths="8,23,23,23,23"}
 - - Item
@@ -165,7 +165,7 @@ citizens contributed (did the work to a plan set by others) or were consulted
   - Documented absence
 :::
 
-#### Domain C. What changed because citizens took part
+### Domain C. What changed because citizens took part
 
 ::: {.list-table header-rows=1 widths="8,23,23,23,23"}
 - - Item
@@ -193,7 +193,7 @@ citizens contributed (did the work to a plan set by others) or were consulted
   - Findings rejected or discredited
 :::
 
-#### Domain D. Durability and harm
+### Domain D. Durability and harm
 
 ::: {.list-table header-rows=1 widths="8,23,23,23,23"}
 - - Item
@@ -215,7 +215,7 @@ citizens contributed (did the work to a plan set by others) or were consulted
   - Harm happened and was not addressed
 :::
 
-### S1.4 Derived summaries
+## Derived summaries
 
 **Level of participation** (after Haklay [@haklay2013]):
 
@@ -263,7 +263,7 @@ used.
 
 Failure rules are applied first.
 
-### S1.5 Refinements after the pilot
+## Refinements after the pilot
 
 The framework was piloted on two cases. The following refinements were made
 before scoring the remaining cases:
@@ -280,12 +280,12 @@ before scoring the remaining cases:
 6. The verdict "insufficient evidence" was added for cases where C3 or D1 is
    not reported.
 7. Post hoc, on 16 November 2026: after a follow-up search for post-2022 sources
-   (Supplement S3), D1 for LaporCovid-19 was rescored from `NR` to `P`, because the
+   (Supplement S4), D1 for LaporCovid-19 was rescored from `NR` to `P`, because the
    organisation was documented as continuing under new names while its original
    data activity remained undocumented. The verdict rules in S1.4 were applied
    unchanged and the verdict remains partial (C3 = `P`, D1 = `P`).
 
-### S1.6 Coding procedure
+## Coding procedure
 
 One reviewer scored each case using this codebook. Every score is supported by
 a citation and a one-line justification in S2. Item definitions, thresholds

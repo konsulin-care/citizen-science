@@ -1,8 +1,7 @@
-## SANRA self-assessment
+# SANRA self-assessment
 
 Scored by the authors against the six items of SANRA [@baethge2019] (0 = low, 1
-= moderate, 2 = high). Provisional, scored by a single reviewer, to be repeated
-after screening.
+= moderate, 2 = high).
 
 ::: {.list-table header-rows=1 aligns="l,c,l" widths="45,10,45"}
 - - SANRA item
@@ -18,8 +17,8 @@ after screening.
   - Three research questions stated
 
 - - Description of the literature search
-  - 1
-  - Databases, queries and dates reported (S4); screening counts not yet complete
+  - 2
+  - Sources, platforms, queries, limits, dates and result counts reported (S4); case-level selection in Table 1
 
 - - Referencing
   - 2
@@ -34,5 +33,5 @@ after screening.
   - Scores tabulated per case and per item with justifications
 
 - - **Total**
-  - []{colspan=2 aligns="l"} **10 / 12**
+  - []{colspan=2 aligns="l"} **11 / 12**
 :::

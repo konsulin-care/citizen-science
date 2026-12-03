@@ -1,4 +1,4 @@
-## S2. Case templates
+# Cross-case summary
 
 ::: {.list-table header-rows=1 header-cols=1}
 - - Field
