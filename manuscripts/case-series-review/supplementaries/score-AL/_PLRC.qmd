@@ -1,4 +1,4 @@
-## Patient-Led Research Collaborative
+# Patient-Led Research Collaborative
 
 Scores draw on peer-reviewed articles [@davis2021; @mccorkell2021;
 @fitzgerald2024], the original preprint [@davis2020preprint] and the

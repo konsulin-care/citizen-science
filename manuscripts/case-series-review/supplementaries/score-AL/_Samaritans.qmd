@@ -1,4 +1,4 @@
-## Samaritans Radar
+# Samaritans Radar
 
 Scores draw on a grey-literature case study [@responsibledata_radar] and a
 contemporary news report [@irishtimes2014]. People whose tweets were scanned
