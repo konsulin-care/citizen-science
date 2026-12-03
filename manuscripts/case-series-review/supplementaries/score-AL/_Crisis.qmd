@@ -1,4 +1,4 @@
-## Crisis Text Line data sharing
+# Crisis Text Line data sharing
 
 All scores rest on one peer-reviewed editorial [@eysenbach2025]. Texters who
 contacted the crisis service had no role in the data activity, so all Domain A

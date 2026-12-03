@@ -1,4 +1,4 @@
-## HoeGekIsNL
+# HoeGekIsNL
 
 Scores draw on one peer-reviewed article [@vanderkrieke2016], a project
 description from the research centre [@mindwise2016] and the study website
