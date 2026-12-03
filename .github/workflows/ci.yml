@@ -38,7 +38,13 @@ jobs:
         with:
           path: ~/.TinyTeX
           key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
-      - run: mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
+      - name: Render manuscript and supplementary
+        run: |
+          mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
+          supplementary="manuscripts/${{ matrix.manuscript }}/supplementary.qmd"
+          if [ -f "$supplementary" ]; then
+            mise run render "$supplementary"
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
@@ -47,3 +53,9 @@ jobs:
           path: manuscripts/${{ matrix.manuscript }}/article.pdf
           retention-days: 7
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-supplementary-pdf
+          path: manuscripts/${{ matrix.manuscript }}/supplementary.pdf
+          retention-days: 7
+          if-no-files-found: ignore

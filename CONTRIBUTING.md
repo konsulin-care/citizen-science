@@ -64,6 +64,10 @@ rows are official Quarto list-table syntax.
 - Cite with `@citekey`; keys live in the shared `manuscripts/references.bib`.
 - Render locally before pushing:
   `mise run render manuscripts/<id>/article.qmd`.
+- A manuscript directory may also contain an optional `supplementary.qmd`
+  beside `article.qmd`. It is rendered by the same `mise run render` task,
+  uploaded as the `<id>-supplementary-pdf` artifact and attached to releases
+  next to the article PDF.
 
 ## 5. What a pull request must pass
 
