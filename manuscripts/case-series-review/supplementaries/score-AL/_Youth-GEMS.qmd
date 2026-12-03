@@ -1,4 +1,4 @@
-# Youth-GEMS
+## Youth-GEMS
 
 Scores draw on the consortium's website and project pages [@prbb2023;
 @youthgems_research; @youthgems_decisions2025; @youthgems_expert2025] and one

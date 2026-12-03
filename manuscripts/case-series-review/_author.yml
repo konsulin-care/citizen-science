@@ -6,6 +6,7 @@ authors:
     affiliations:
       - ref: ui
       - ref: rug
+      - ref: konsulin
     corresponding: true
     email: aly.lamuri@ui.ac.id
     roles:
@@ -74,6 +75,10 @@ affiliations:
     ror: https://ror.org/012p63287
     city: Groningen
     country: Netherlands
+  - id: konsulin
+    name: PT Teman Konsulin Sejawat
+    city: Jakarta
+    country: ID
   - id: binus
     name: Binus University
     ror: https://ror.org/03zmf4s77

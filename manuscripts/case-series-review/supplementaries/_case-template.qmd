@@ -1,6 +1,7 @@
+:::: {.landscape}
+
 # Cross-case summary
 
-:::: {.landscape}
 ::: {.list-table header-rows=1 header-cols=1 widths="16,10,11,10,11,10,11,10,11" aligns="l,l,l,l,l,l,l,l,l"}
 - - Field
   - CoAct

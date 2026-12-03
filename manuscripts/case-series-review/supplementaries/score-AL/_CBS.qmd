@@ -1,4 +1,4 @@
-# Community-based surveillance (Indonesian Red Cross)
+## Community-based surveillance (Indonesian Red Cross)
 
 All scores rest on a single case-study report by the International Federation
 of Red Cross and Red Crescent Societies and the Indonesian Red Cross (Palang

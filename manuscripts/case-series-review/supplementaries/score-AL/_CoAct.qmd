@@ -1,4 +1,4 @@
-# CoAct for Mental Health
+## CoAct for Mental Health
 
 The scores rest mainly on a conference proceedings paper written by the project
 team [@casanovas2026]; C3 also draws on a university news item, the project's

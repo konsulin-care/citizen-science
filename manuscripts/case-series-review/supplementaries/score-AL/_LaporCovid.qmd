@@ -1,4 +1,4 @@
-# LaporCovid-19
+## LaporCovid-19
 
 Scores draw on two peer-reviewed articles [@ekawati2022; @rinaldi2024] and the
 coalition's own report [@laporcovid2021]. A civil-society coalition of public
