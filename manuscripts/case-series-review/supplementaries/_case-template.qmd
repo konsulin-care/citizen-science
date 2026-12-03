@@ -1,6 +1,7 @@
 # Cross-case summary
 
-::: {.list-table header-rows=1 header-cols=1}
+:::: {.landscape}
+::: {.list-table header-rows=1 header-cols=1 widths="16,10,11,10,11,10,11,10,11" aligns="l,l,l,l,l,l,l,l,l"}
 - - Field
   - CoAct
   - HoeGekIsNL
@@ -80,14 +81,5 @@
   - Integration with government makes a programme last
   - Consent is specific to a purpose
   - Opt-in by default for mental-health data
-
-- - Applied in
-  - Paper 4
-  - Paper 4
-  - Paper 4
-  - Papers 3–4
-  - Paper 3
-  - Paper 3
-  - Paper 2
-  - Papers 2–3
 :::
+::::
