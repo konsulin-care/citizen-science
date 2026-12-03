@@ -1,0 +1,48 @@
+---
+title: "Supplementary material"
+subtitle: >
+  Whose experience counts? A narrative case review of citizen science for public
+  health research
+date: 2026-11-10
+format:
+  pdf:
+    number-sections: true
+    toc: true
+    keep-tex: true
+    include-in-header:
+      text: |
+        \renewcommand{\thesection}{S\arabic{section}}
+        \renewcommand{\thetable}{S\arabic{table}}
+        \renewcommand{\thefigure}{S\arabic{figure}}
+bibliography: ../references.bib
+---
+
+{{< include supplementaries/_codebook.qmd >}}
+
+{{< include supplementaries/score-AL/_CBS.qmd >}}
+
+{{< include supplementaries/score-AL/_CoAct.qmd >}}
+
+{{< include supplementaries/score-AL/_Crisis.qmd >}}
+
+{{< include supplementaries/score-AL/_HoeGekIsNL.qmd >}}
+
+{{< include supplementaries/score-AL/_LaporCovid.qmd >}}
+
+{{< include supplementaries/score-AL/_PLRC.qmd >}}
+
+{{< include supplementaries/score-AL/_Samaritans.qmd >}}
+
+{{< include supplementaries/score-AL/_Youth-GEMS.qmd >}}
+
+{{< include supplementaries/_case-template.qmd >}}
+
+{{< include supplementaries/_search-log.qmd >}}
+
+{{< include supplementaries/_self-assessment.qmd >}}
+
+<!-- rumdl-disable-next-line MD025 -->
+# References {.unnumbered}
+
+::: {#refs}
+:::
