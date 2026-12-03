@@ -33,13 +33,16 @@ project directories (EU-Citizen.Science and SciStarter), in English and Bahasa
 Indonesia. Three query sets covered citizen science in mental health,
 participatory mental-health research in Indonesia, and controversies over the
 use of mental-health data. Exact queries, filters, numbers of results and
-screening outcomes are reported in Supplement S4, following the PRISMA-S
-extension for reporting literature searches [@rethlefsen2021]. For each
-included case, we then retrieved project websites, organisational reports and
-the reference lists of retrieved documents. Sources were preferred in the
-following order: peer-reviewed article, preprint or conference proceedings,
-organisational report, project website, and news. News was used only where no
-other source documented a fact, and this is noted in the text.
+search dates are reported in Supplement S4, following the PRISMA-S items that
+apply to a narrative review [@rethlefsen2021]. Records were not deduplicated or
+screened in duplicate; candidate cases were identified from these searches and
+from reference lists, and @tbl-cases lists all ten candidates with the reason
+for inclusion or exclusion. For each included case, we then retrieved project
+websites, organisational reports and the reference lists of retrieved documents.
+Sources were preferred in the following order: peer-reviewed article, preprint
+or conference proceedings, organisational report, project website, and news.
+News was used only where no other source documented a fact, and this is noted
+in the text.
 
 ## Case selection
 
