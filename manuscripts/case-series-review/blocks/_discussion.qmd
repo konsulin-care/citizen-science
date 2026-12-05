@@ -113,13 +113,7 @@ participation but also whose experience is represented at each level.
 Drawing on the reviewed cases, we propose a design sequence for citizen-centred
 research on stress, depression, anxiety, burnout and resilience. The sequence
 begins with citizens helping to formulate and sharpen the research question, so
-that the study addresses what matters to the people affected. In the two
-founder-led cases, this produced evidence that official or conventional sources
-had not, such as the health-worker deaths that no official source was counting
-[@ekawati2022]. In the two failures, by contrast, organisations acted on behalf
-of people in distress without asking them. In a nine-country study, Indonesian
-respondents identified community support, including mental support, as a way they
-wanted to contribute [@tan2024]. Before data collection, projects should obtain
+that the study addresses what matters to the people affected. Before data collection, projects should obtain
 opt-in, study-specific consent. Where feasible, they should also agree with a
 named institutional counterpart how the findings might be used. Results should
 then be returned to participants in a usable form. The study should be evaluated
