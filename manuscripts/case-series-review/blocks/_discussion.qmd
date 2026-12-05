@@ -1,5 +1,4 @@
 # Discussion {#sec-discussion .deo-discussion}
-
 Across the eight cases, citizens held leading roles at every stage only where
 the group that founded the initiative kept contributing to the work, as in the
 Patient-Led Research Collaborative and LaporCovid-19. In the institution-led
@@ -36,7 +35,7 @@ the citizen-contributed alerts were fed into the national early-warning system,
 and local governments took ownership to resolve the issue [@ifrc2021]. On the
 other hand, CoAct produced 14 recommendations and public commitments from a
 city councillor and the director of the National Mental Health Pact
-[@ub2022assembly; @bcn2023plan]. We could trace no adoption, which suggests
+\[@ub2022assembly; @bcn2023plan]. We could trace no adoption, which suggests
 that commitments need to be recorded and followed up. In LaporCovid-19, the
 health-worker database was built with professional associations, a news
 organisation and a research unit, and the analysis had Ministry of Health
@@ -100,9 +99,9 @@ represented. Typologies of participation, from Arnstein's ladder [@arnstein1969]
 to Haklay's levels [@haklay2013], rank projects by how much power citizens hold.
 They do not distinguish which citizens hold it. In LaporCovid-19, the leading
 roles were held by a coalition of experts, journalists and activists, while lay
-members of the public mainly reported data [@rinaldi2024; @ekawati2022]. The
+members of the public mainly reported data \[@rinaldi2024; @ekawati2022]. The
 Patient-Led Research Collaborative was led by people with Long COVID who
-describe themselves as patient-researchers [@mccorkell2021; @fitzgerald2024].
+describe themselves as patient-researchers \[@mccorkell2021; @fitzgerald2024].
 Participation dominated by a small or well-connected group risks the "elite
 capture" described in lived-experience research [@okoroji2023]. The people most
 affected by distress, who may have the least time, energy and confidence to take
@@ -114,13 +113,7 @@ participation but also whose experience is represented at each level.
 Drawing on the reviewed cases, we propose a design sequence for citizen-centred
 research on stress, depression, anxiety, burnout and resilience. The sequence
 begins with citizens helping to formulate and sharpen the research question, so
-that the study addresses what matters to the people affected. In the two
-founder-led cases, this produced evidence that official or conventional sources
-had not, such as the health-worker deaths that no official source was counting
-[@ekawati2022]. In the two failures, by contrast, organisations acted on behalf
-of people in distress without asking them. In a nine-country study, Indonesian
-respondents identified community support, including mental support, as a way they
-wanted to contribute [@tan2024]. Before data collection, projects should obtain
+that the study addresses what matters to the people affected. Before data collection, projects should obtain
 opt-in, study-specific consent. Where feasible, they should also agree with a
 named institutional counterpart how the findings might be used. Results should
 then be returned to participants in a usable form. The study should be evaluated
@@ -128,7 +121,7 @@ and reported against the 18 items, so that readers can judge how it was run and
 whose experience it represents. Indonesia has a channel to build on in lay
 mental health cadres. Evaluations of their training, however, have not measured
 outcomes for patients or communities, and support for volunteers appears uneven
-[@susanti2024; @sitorukmi2025]. Within this series, Paper 2 develops the consent
+\[@susanti2024; @sitorukmi2025]. Within this series, Paper 2 develops the consent
 and reporting lessons into principles for research-ready health data. Paper 3
 assesses an open-source research platform against those principles. Paper 4 is a
 baseline study of depression, anxiety, burnout, resilience and functioning among
@@ -161,7 +154,7 @@ mental health. This may reflect a true absence or the limits of our search, and
 the Indonesian recommendations therefore draw on benchmarks from other fields
 and countries.
 
-Notwithstanding these limitations, the review has several merits. All cases were
+Notwithstanding these limitations, the review has several strengths. All cases were
 scored by two coders on a common framework, with rules fixed before scoring.
 Failure cases were included and scored on the same terms as successes, which
 limits the tendency to describe only what worked. The review also adds evidence

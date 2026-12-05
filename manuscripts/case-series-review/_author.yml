@@ -6,6 +6,7 @@ authors:
     affiliations:
       - ref: ui
       - ref: rug
+      - ref: pt-teman-konsulin-sejawat
     corresponding: true
     email: aly.lamuri@ui.ac.id
     roles:
@@ -82,4 +83,7 @@ affiliations:
     name: PT Atensi Kini
     city: Jakarta
     country: ID
-
+  - id: pt-teman-konsulin-sejawat
+    name: PT Teman Konsulin Sejawat
+    city: Jakarta
+    country: ID
