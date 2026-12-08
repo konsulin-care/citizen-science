@@ -69,7 +69,45 @@ rows are official Quarto list-table syntax.
   uploaded as the `<id>-supplementary-pdf` artifact and attached to releases
   next to the article PDF.
 
-## 5. What a pull request must pass
+## 5. Submitting a manuscript
+
+Three tasks cover the submission pipeline. Each takes a manuscript directory
+relative to the repository root, for example `manuscripts/case-series-review`.
+
+```bash
+mise run figure manuscripts/<id>            # compile the graphical abstract
+mise run check-submission manuscripts/<id>  # run the journal's pre-flight gate
+mise run build-submission manuscripts/<id>  # write the submission tarball
+```
+
+Alongside `article.qmd`, a submission-ready manuscript carries
+`graphical-abstract.tex`, `supplementary.qmd`, `cover-letter.tex` (or their
+rendered PDFs), and an author-year `.bst` file.
+
+**Figure** — `mise run figure` compiles `graphical-abstract.tex` with
+lualatex into `manuscripts/<id>/build/graphical-abstract/` and copies the PDF
+to `manuscripts/<id>/graphical-abstract.pdf`. The figure is exactly the
+14 x 5.5 cm Elsevier accepts.
+
+**Check** — `mise run check-submission` reads the rendered LaTeX and the
+manuscript YAML and fails on any journal rule: an abstract above 250 words,
+more than six keywords, fewer than three or more than five highlight bullets,
+a bullet above 85 characters, a numbered bibliography style, a citation that
+is not closed over the bibliography, or a missing competing-interest statement.
+Fix the manuscript, not the gate.
+
+**Submission** — `mise run build-submission` renders the manuscript, runs the
+check gate, then flattens everything into a self-contained tarball with no
+parent-directory paths: `article.tex`, `article.bib`, the class file, the
+author-year `.bst`, `article.bbl`, `article.pdf`, `supplementary.pdf`,
+`cover-letter.pdf`, `graphical-abstract.pdf`, `highlights.txt` and
+`MANIFEST.md`. It writes `submissions/<id>.tar.gz`, extracts the archive into
+an empty directory and compiles `article.tex` there under both pdflatex and
+lualatex, so a broken bundle fails before submission. The `submissions/`
+directory is untracked and git-ignored; the archive is a build product, never
+committed.
+
+## 6. What a pull request must pass
 
 CI runs on every PR (`.github/workflows/ci.yml`):
 
@@ -106,8 +144,16 @@ The TinyTeX version is not pinned. The behaviour is covered by
 ## Releases
 
 Publish a release from the GitHub UI while on `main`
-(`.github/workflows/release.yml` runs on `release: published`). The tag decides
-which PDFs are attached to the release you created:
+(`.github/workflows/release.yml` runs on `release: published`). Each build
+first runs `mise run figure` and `mise run build-submission` (after rendering
+`supplementary.qmd` when it exists), then attaches three assets per manuscript:
+
+- `<id>.pdf` — the article PDF
+- `<id>-supplementary.pdf` — the supplementary material PDF
+- `<id>.tar.gz` — the self-contained submission tarball from `submissions/`
+
+The tag decides which manuscripts are built and therefore which assets are
+attached to the release you created:
 
 - `v<major>.<minor>.<patch>` (for example `v1.2.3`) attaches the PDFs of every
   manuscript
