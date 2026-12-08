@@ -49,6 +49,15 @@ description = "Check a rendered submission archive against the journal's structu
 depends = ["setup:tinytex"]
 run = "sh src/shell/check-submission.sh"
 
+[tasks.submission]
+description = "Render, assemble, check and publish a manuscript as submissions/<id>.tar.gz; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/submission.sh"
+
+[tasks."submission:clean"]
+description = "Remove a manuscript's build directory, including render logs and leftovers; pass the manuscript directory relative to the repo root"
+run = "sh -c 'rm -rf \"$1/build\"' _"
+
 [tasks.build-submission]
 description = "Package a rendered manuscript into a self-contained submission tarball; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
