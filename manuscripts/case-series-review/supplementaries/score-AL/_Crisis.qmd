@@ -14,18 +14,28 @@ which meets two failure criteria; the verdict is failure.
   - Justification
 
 - - A1
-  - []{rowspan=6} `N`
-  - []{rowspan=6} Texters were data subjects only
+  - `N`
+  - Texters were data subjects only
 
 - - A2
+  - `N`
+  - Texters were data subjects only
 
 - - A3
+  - `N`
+  - Texters were data subjects only
 
 - - A4
+  - `N`
+  - Texters were data subjects only
 
 - - A5
+  - `N`
+  - Texters were data subjects only
 
 - - A6
+  - `N`
+  - Texters were data subjects only
 
 - - B1
   - `P`

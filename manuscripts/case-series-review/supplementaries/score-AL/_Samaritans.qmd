@@ -15,16 +15,24 @@ five months (C3 and D1 = `N`), so the verdict is failure.
   - Justification
 
 - - A1
-  - []{rowspan=5} `N`
-  - []{rowspan=5} People whose tweets were scanned had no role
+  - `N`
+  - People whose tweets were scanned had no role
 
 - - A2
+  - `N`
+  - People whose tweets were scanned had no role
 
 - - A3
+  - `N`
+  - People whose tweets were scanned had no role
 
 - - A4
+  - `N`
+  - People whose tweets were scanned had no role
 
 - - A5
+  - `N`
+  - People whose tweets were scanned had no role
 
 - - A6
   - `P`
