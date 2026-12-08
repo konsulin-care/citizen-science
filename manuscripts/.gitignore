@@ -7,5 +7,16 @@
 # Track specific files
 !*bib
 !*md
+!*qmd
 !*yml
 !*ignore
+
+# Track the authored graphical abstract figure source, but nothing else .tex
+!graphical-abstract.tex
+
+# Generated render output stays ignored even if a whitelist above matches it
+article.tex
+supplementary.tex
+*.pdf
+*.cls
+*.bst
