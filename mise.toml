@@ -60,3 +60,8 @@ lualatex \
 cp "$build/graphical-abstract.pdf" "$manuscript/graphical-abstract.pdf"
 printf 'figure: wrote %s\n' "$manuscript/graphical-abstract.pdf"
 '''
+
+[tasks.build-submission]
+description = "Package a rendered manuscript into a self-contained submission tarball; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/build-submission.sh"
