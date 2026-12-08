@@ -54,58 +54,107 @@ mise x -- rumdl fmt manuscripts/  # auto-fix whitespace issues
 Configuration lives in `.rumdl.toml`: `.qmd` files are linted with rumdl's
 quarto flavor, while `MD013` (line length), `MD041` (first line heading) and
 `MD069` (duplicate list marker) are disabled — manuscript prose is not
-reflowed to 80 columns, Quarto files start with YAML frontmatter, and `- - Cell`
-rows are official Quarto list-table syntax.
+reflowed to 80 columns, Quarto files start with YAML frontmatter, and
+`- - Cell` rows are official Quarto list-table syntax.
 
 ## 4. Writing a manuscript
 
 - One directory per paper: `manuscripts/<id>/article.qmd` is the entry point.
   Split sections into `blocks/_*.qmd` and include them from `article.qmd`.
 - Cite with `@citekey`; keys live in the shared `manuscripts/references.bib`.
-- Render locally before pushing:
-  `mise run render manuscripts/<id>/article.qmd`.
-- A manuscript directory may also contain an optional `supplementary.qmd`
-  beside `article.qmd`. It is rendered by the same `mise run render` task,
-  uploaded as the `<id>-supplementary-pdf` artifact and attached to releases
-  next to the article PDF.
+- A manuscript directory may also contain an optional `supplementary.qmd`,
+  `graphical-abstract.tex` and `cover-letter.qmd` (or `cover-letter.md` /
+  `cover-letter.tex`) beside `article.qmd`.
+
+Render locally before pushing. Every render task takes the manuscript
+directory, not the `.qmd` path, and the manuscript is identified by that
+directory:
+
+```bash
+mise run render manuscripts/<id>              # all components, in fixed order
+mise run render:article manuscripts/<id>      # article.qmd, mandatory
+mise run render:supplementary manuscripts/<id> # supplementary.qmd when present
+mise run render:graphic manuscripts/<id>      # graphical-abstract.tex with lualatex
+mise run render:cover manuscripts/<id>        # cover letter when present
+```
+
+`mise run render` renders the components in the order article, supplementary,
+graphic, cover. Rendering is sequential on purpose: concurrent
+`quarto render` runs share the project cache and race. `article.qmd` is
+mandatory and its absence is an error. An absent optional component is skipped
+with one `[render] info: <name> is not found` line. Every rendered component
+writes its full output to `manuscripts/<id>/build/logs/<component>.log` and
+prints one `[render] <component>` status line; the first failure stops the run
+and prints that component's log tail.
+
+The rendered article PDF lands at `manuscripts/<id>/article.pdf`, a
+supplementary PDF at `manuscripts/<id>/supplementary.pdf`, the graphical
+abstract at `manuscripts/<id>/graphical-abstract.pdf` and the cover letter at
+`manuscripts/<id>/cover-letter.pdf`. The graphical abstract is compiled at the
+14 x 5.5 cm size Elsevier accepts.
 
 ## 5. Submitting a manuscript
 
-Three tasks cover the submission pipeline. Each takes a manuscript directory
+Three submission tasks cover the pipeline. Each takes a manuscript directory
 relative to the repository root, for example `manuscripts/case-series-review`.
 
 ```bash
-mise run figure manuscripts/<id>            # compile the graphical abstract
-mise run check-submission manuscripts/<id>  # run the journal's pre-flight gate
-mise run build-submission manuscripts/<id>  # write the submission tarball
+mise run submission manuscripts/<id>       # render, assemble, check and publish
+mise run submission:check <archive>        # validate an existing archive
+mise run submission:clean manuscripts/<id> # remove build/ logs and leftovers
 ```
 
-Alongside `article.qmd`, a submission-ready manuscript carries
-`graphical-abstract.tex`, `supplementary.qmd`, `cover-letter.tex` (or their
-rendered PDFs), and an author-year `.bst` file.
+**Submission** — `mise run submission` is the single entry point. It works
+through these steps in order:
 
-**Figure** — `mise run figure` compiles `graphical-abstract.tex` with
-lualatex into `manuscripts/<id>/build/graphical-abstract/` and copies the PDF
-to `manuscripts/<id>/graphical-abstract.pdf`. The figure is exactly the
-14 x 5.5 cm Elsevier accepts.
+1. render every component through `render` in the fixed order article,
+   supplementary, graphic, cover.
+2. assemble the archive in a staging directory under
+   `manuscripts/<id>/build/`, so the final move stays on one filesystem. A
+   component is included only when its authored source exists, never because
+   a stale rendered PDF is lying around.
+3. check the staged archive with `submission:check`. The check reads the
+   archive alone: the rendered article source carries the abstract, keywords
+   and bibliography style, so a downloaded release archive can be validated
+   with no manuscript directory at all.
+4. publish the archive as `submissions/<id>.tar.gz` only after the check
+   passes.
 
-**Check** — `mise run check-submission` reads the rendered LaTeX and the
-manuscript YAML and fails on any journal rule: an abstract above 250 words,
-more than six keywords, fewer than three or more than five highlight bullets,
-a bullet above 85 characters, a numbered bibliography style, a citation that
-is not closed over the bibliography, or a missing competing-interest statement.
-Fix the manuscript, not the gate.
+A trap on exit, interrupt and termination removes the staging directory, so a
+failed run leaves no partial state. A failed check is reported with its log
+tail and the full log is preserved at
+`manuscripts/<id>/build/check-submission.log`; the previous archive in
+`submissions/` is left untouched, so a failing run never overwrites a good
+archive. The archive is a build product and `submissions/` is untracked and
+git-ignored; never commit it.
 
-**Submission** — `mise run build-submission` renders the manuscript, runs the
-check gate, then flattens everything into a self-contained tarball with no
-parent-directory paths: `article.tex`, `article.bib`, the class file, the
-author-year `.bst`, `article.bbl`, `article.pdf`, `supplementary.pdf`,
-`cover-letter.pdf`, `graphical-abstract.pdf`, `highlights.txt` and
-`MANIFEST.md`. It writes `submissions/<id>.tar.gz`, extracts the archive into
-an empty directory and compiles `article.tex` there under both pdflatex and
-lualatex, so a broken bundle fails before submission. The `submissions/`
-directory is untracked and git-ignored; the archive is a build product, never
-committed.
+**Check** — `mise run submission:check <archive>` validates an archive on its
+own, with no manuscript directory. It enforces the journal rules: an abstract
+above 250 words, more than six keywords, fewer than three or more than five
+highlight bullets, a bullet above 85 characters, a numbered bibliography
+style, a citation that is not closed over the bibliography, a missing
+competing-interest statement, a MANIFEST.md that does not match the archive
+exactly, and a member with a parent-directory path. It then extracts the
+archive into an empty directory and compiles `article.tex` there under both
+pdflatex and lualatex, so a broken bundle fails before submission. Fix the
+manuscript, not the gate.
+
+**Clean** — `mise run submission:clean manuscripts/<id>` removes the
+manuscript's `build/` directory, including render logs and staging leftovers.
+
+### Manuscript ignore file
+
+`manuscripts/.gitignore` blacklists by default: its first rule is `*`, and
+only explicit patterns are whitelisted (`!*qmd`, `!*md`, `!*bib`, `!*yml`,
+`!*ignore`, `!*/` and specific files such as `!graphical-abstract.tex`).
+Because of that blacklist-by-default rule, a new authored file under
+`manuscripts/` needs a whitelist entry, or it will be absent from every
+checkout even though it exists on your machine. Add the narrowest pattern that
+covers the file.
+
+Generated render output must stay ignored after widening the whitelist:
+`article.tex`, `supplementary.tex`, `*.pdf`, `*.cls` and `*.bst` are listed
+explicitly after the whitelist patterns, so they remain untracked.
 
 ## 6. What a pull request must pass
 
@@ -114,12 +163,12 @@ CI runs on every PR (`.github/workflows/ci.yml`):
 **Lint** — `mise run lint:md` (rumdl over all repository markdown), using the
 toolchain from `mise.toml`.
 
-**Render** — every affected manuscript is rendered with
-`mise run render manuscripts/<id>/article.qmd` (the task wraps `quarto render`),
-as a matrix with
-`fail-fast: false` so one broken paper does not hide another. Each rendered
-`article.pdf` is uploaded as an artifact named `<id>-pdf`, kept for 7 days, so
-a reviewer can download the PDF of a pull request without building it locally.
+**Submission** — every affected manuscript runs
+`mise run submission manuscripts/<id>` (render, assemble, check and publish),
+as a matrix with `fail-fast: false` so one broken paper does not hide another.
+Each rendered `article.pdf` is uploaded as an artifact named `<id>-pdf` and
+the tarball as `<id>-tarball`, kept for 7 days, so a reviewer can download the
+PDF or the submission bundle of a pull request without building it locally.
 Affected manuscripts are derived from the changed files by
 `src/shell/affected-manuscripts.sh`, following these rules:
 
@@ -133,7 +182,7 @@ Affected manuscripts are derived from the changed files by
 The selection logic itself is covered by
 `sh src/shell/affected-manuscripts.test.sh`.
 
-**TeX** — `mise run render` first runs the `setup:tinytex` task
+**TeX** — the render tasks first run the `setup:tinytex` task
 (`src/shell/ensure-tex.sh`) so a PDF engine is always available. It uses an
 existing TeX installation when `lualatex` is on `PATH`, or when Quarto already
 manages a TinyTeX installation, and otherwise installs TinyTeX through Quarto.
@@ -144,13 +193,14 @@ The TinyTeX version is not pinned. The behaviour is covered by
 ## Releases
 
 Publish a release from the GitHub UI while on `main`
-(`.github/workflows/release.yml` runs on `release: published`). Each build
-first runs `mise run figure` and `mise run build-submission` (after rendering
-`supplementary.qmd` when it exists), then attaches three assets per manuscript:
+(`.github/workflows/release.yml` runs on `release: published`). Each build runs
+`mise run submission manuscripts/<id>`, which already renders every component,
+checks the archive and writes `submissions/<id>.tar.gz`, then attaches three
+assets per manuscript:
 
 - `<id>.pdf` — the article PDF
 - `<id>-supplementary.pdf` — the supplementary material PDF
-- `<id>.tar.gz` — the self-contained submission tarball from `submissions/`
+- `<id>.tar.gz` — the self-contained submission archive from `submissions/`
 
 The tag decides which manuscripts are built and therefore which assets are
 attached to the release you created:
