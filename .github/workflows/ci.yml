@@ -38,15 +38,8 @@ jobs:
         with:
           path: ~/.TinyTeX
           key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
-      - name: Generate graphical abstract
-        run: mise run figure "manuscripts/${{ matrix.manuscript }}"
-      - name: Render manuscript and supplementary
-        run: |
-          mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
-          supplementary="manuscripts/${{ matrix.manuscript }}/supplementary.qmd"
-          if [ -f "$supplementary" ]; then
-            mise run render "$supplementary"
-          fi
+      - name: Render, check and package the submission
+        run: mise run submission "manuscripts/${{ matrix.manuscript }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
@@ -61,3 +54,9 @@ jobs:
           path: manuscripts/${{ matrix.manuscript }}/supplementary.pdf
           retention-days: 7
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-tarball
+          path: submissions/${{ matrix.manuscript }}.tar.gz
+          retention-days: 7
+          if-no-files-found: error
