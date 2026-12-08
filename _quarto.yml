@@ -5,6 +5,14 @@ format:
   elsevier-pdf:
     keep-tex: true
     journal:
-      name: SSRN
+      name: SSM - Mental Health
       formatting: preprint
-      cite-style: numbername
+      cite-style: authoryear
+      graphical-abstract: |
+        \includegraphics[width=\textwidth]{graphical-abstract.pdf}
+      highlights:
+        - "An 18-item appraisal framework scores citizen involvement in mental health research"
+        - "Only two of eight cases involved citizens at every stage of research"
+        - "Returning results, credit, evaluation and consent were rarely documented"
+        - "Both failed cases broke at consent, using data for an unagreed purpose"
+        - "Projects in Indonesia can use the framework to report practices explicitly"
