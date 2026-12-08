@@ -1,10 +1,13 @@
 #!/bin/sh
 # Fixture-based test suite for build-submission.sh.
 #
-# The fixtures hold an already-rendered article.spl plus article.tex and stub
-# mise, pdflatex, lualatex and bibtex binaries, so the suite proves packaging,
-# path rewriting and the two-engine compile check without a TeX installation.
-# One fixture is deliberately incomplete to prove the negative case.
+# A fixture holds an already-rendered manuscript directory: article.tex with a
+# parent-directory bibliography path and a numbered style, the author-year
+# .bst, the class file, article.bbl and article.pdf plus the three optional
+# component PDFs.  Stubs for every rendering tool fail loudly if invoked, so
+# the suite proves the assembler only packages and never renders or checks.
+# A second run removes the optional sources while leaving their PDFs behind to
+# prove that membership follows the source, never a stale output file.
 
 set -u
 
@@ -12,7 +15,20 @@ fixture=$(mktemp -d) || exit 1
 trap 'rm -rf "$fixture"' EXIT INT TERM
 
 script=src/shell/build-submission.sh
+bin=$fixture/bin
 fail=0
+
+mkdir -p "$bin"
+
+# Rendering tools must not run; each stub fails if the assembler calls it.
+for tool in mise quarto pdflatex lualatex bibtex; do
+    cat > "$bin/$tool" <<'STUB'
+#!/bin/sh
+printf 'unexpected render tool: %s\n' "$0" >&2
+exit 99
+STUB
+    chmod +x "$bin/$tool"
+done
 
 # check <name> <expected> <actual>
 check() {
@@ -25,7 +41,7 @@ check() {
     fi
 }
 
-# expect_fail <name> — assert status is non-zero.
+# expect_fail <name> — assert the last run exited non-zero.
 expect_fail() {
     if [ "$status" -ne 0 ]; then
         printf 'ok - %s\n' "$1"
@@ -36,88 +52,12 @@ expect_fail() {
     fi
 }
 
-# make_stubs <dir> — write PATH stubs for mise, pdflatex, lualatex and bibtex.
-# pdflatex and lualatex honour FAIL_ENGINE to force a build failure.
-make_stubs() {
-    mkdir -p "$1"
-
-    cat > "$1/mise" <<'STUB'
-#!/bin/sh
-exit 0
-STUB
-
-    cat > "$1/pdflatex" <<'STUB'
-#!/bin/sh
-name=${0##*/}
-if [ "${FAIL_ENGINE:-}" = "$name" ]; then
-    printf 'stub %s: forced failure\n' "$name" >&2
-    exit 1
-fi
-job=
-for arg in "$@"; do
-    case $arg in
-    -*) ;;
-    *.tex) job=${arg%.tex} ;;
-    esac
-done
-[ -n "$job" ] || exit 0
-printf '%% stub pdf\n' > "$job.pdf"
-exit 0
-STUB
-
-    cat > "$1/lualatex" <<'STUB'
-#!/bin/sh
-name=${0##*/}
-if [ "${FAIL_ENGINE:-}" = "$name" ]; then
-    printf 'stub %s: forced failure\n' "$name" >&2
-    exit 1
-fi
-job=
-for arg in "$@"; do
-    case $arg in
-    -*) ;;
-    *.tex) job=${arg%.tex} ;;
-    esac
-done
-[ -n "$job" ] || exit 0
-printf '%% stub pdf\n' > "$job.pdf"
-exit 0
-STUB
-
-    cat > "$1/bibtex" <<'STUB'
-#!/bin/sh
-printf '%% stub bbl\n' > "${1}.bbl"
-exit 0
-STUB
-
-    chmod +x "$1/mise" "$1/pdflatex" "$1/lualatex" "$1/bibtex"
-}
-
-# make_manuscript <root> — build a compliant fixture: the gate passes on
-# article.spl, while article.tex still carries a numbered style and a
-# parent-directory bibliography path that the packager must rewrite.
+# make_manuscript <root> — build a manuscript with every component source and
+# its rendered output, and a bibliography one directory above the manuscript.
 make_manuscript() {
     root=$1
     dir=$root/manuscripts/fixture
     mkdir -p "$dir"
-
-    {
-        printf 'abstract: |\n  '
-        i=0
-        while [ "$i" -lt 80 ]; do
-            printf 'word '
-            i=$((i + 1))
-        done
-        printf '\n'
-    } > "$dir/_abstract.yml"
-
-    cat > "$dir/_frontmatter.yml" <<'YAML'
-title: Fixture manuscript
-keywords:
-  - Citizen science
-  - Mental health
-  - Appraisal
-YAML
 
     cat > "$dir/article.qmd" <<'QMD'
 ---
@@ -125,36 +65,29 @@ title: Fixture manuscript
 ---
 QMD
 
-    cat > "$dir/article.spl" <<'SPL'
-\begin{highlights}
-\item A transferable appraisal framework guides citizen involvement.
-\item Eight cases show how participation changes research priorities.
-\item The framework travels beyond its Indonesian setting.
-\end{highlights}
-\section*{Declaration of competing interest}
-The authors declare no competing interests.
-Body text \citep{alpha2020}.
-\bibliographystyle{elsarticle-harv}
-\bibliography{../../references.bib}
-SPL
-
     cat > "$dir/article.tex" <<'TEX'
 \documentclass[
   preprint]{elsarticle}
 \begin{document}
 Body text \citep{alpha2020}.
 \bibliographystyle{elsarticle-num-names}
-\bibliography{../../references.bib}
+\bibliography{../references.bib}
 \end{document}
 TEX
 
     : > "$dir/elsarticle.cls"
     : > "$dir/elsarticle-harv.bst"
+    printf '%% bbl\n' > "$dir/article.bbl"
+    printf '%% pdf\n' > "$dir/article.pdf"
+
+    printf -- '---\ntitle: Supplementary\n---\n' > "$dir/supplementary.qmd"
     printf '%% pdf\n' > "$dir/supplementary.pdf"
+    printf -- '---\ntitle: Cover\n---\n' > "$dir/cover-letter.md"
     printf '%% pdf\n' > "$dir/cover-letter.pdf"
+    printf '%% graphical abstract\n' > "$dir/graphical-abstract.tex"
     printf '%% pdf\n' > "$dir/graphical-abstract.pdf"
 
-    cat > "$root/references.bib" <<'BIB'
+    cat > "$root/manuscripts/references.bib" <<'BIB'
 @article{alpha2020,
   author = {Author, A.},
   title  = {A fixture reference},
@@ -163,48 +96,60 @@ TEX
 BIB
 }
 
-# run_build <root> [engine] — package the fixture and capture status.
-run_build() {
-    if [ "${2:-}" = "" ]; then
-        PATH="$fixture/bin:$PATH" sh "$script" "$1/manuscripts/fixture" "$1" \
-            > "$fixture/out" 2> "$fixture/err"
-    else
-        FAIL_ENGINE=$2 PATH="$fixture/bin:$PATH" \
-            sh "$script" "$1/manuscripts/fixture" "$1" \
-            > "$fixture/out" 2> "$fixture/err"
-    fi
-    status=$?
+# members_of <archive> — print the sorted archive member names.
+members_of() {
+    tar -tzf "$1" | sort
 }
 
-make_stubs "$fixture/bin"
-make_manuscript "$fixture/root"
-cp -R "$fixture/root" "$fixture/incomplete"
-rm -f "$fixture/incomplete/manuscripts/fixture/supplementary.pdf"
-
-run_build "$fixture/root"
-check "complete bundle exits 0" 0 "$status"
-
-archive=$fixture/root/submissions/fixture.tar.gz
-if [ -f "$archive" ]; then
-    printf 'ok - writes submissions/fixture.tar.gz\n'
-else
-    printf 'not ok - writes submissions/fixture.tar.gz\n'
-    fail=1
-fi
-
-# Extract the archive once and compare its members with the manifest.
-mkdir -p "$fixture/check"
-tar -xzf "$archive" -C "$fixture/check"
-
-members=$(tar -tzf "$archive" | sort)
-manifest=$(
+# manifest_of <archive> — extract an archive and print its sorted manifest
+# file column.
+manifest_of() {
+    dest=$fixture/extract.$$
+    mkdir -p "$dest"
+    tar -xzf "$1" -C "$dest"
     awk -F'|' '/^\|/ {
         name = $2
         gsub(/^[ \t]+|[ \t]+$/, "", name)
         if (name == "File" || name ~ /^-+$/) next
         print name
-    }' "$fixture/check/MANIFEST.md" | sort
-)
+    }' "$dest/MANIFEST.md" | sort
+    rm -rf "$dest"
+}
+
+# extract_to <archive> <dir> — extract an archive into a fresh directory.
+extract_to() {
+    mkdir -p "$2"
+    tar -xzf "$1" -C "$2"
+}
+
+# run_build <manuscript> <archive> — run the assembler with only the fixture
+# rendering stubs on PATH, capturing status and output.
+run_build() {
+    PATH="$bin:$PATH" sh "$script" "$1" "$2" \
+        > "$fixture/stdout" 2> "$fixture/stderr"
+    status=$?
+}
+
+make_manuscript "$fixture/root"
+manuscript=$fixture/root/manuscripts/fixture
+archive=$fixture/archives/fixture.tar.gz
+
+# A caller-owned staging directory must survive the assembler untouched.
+mkdir -p "$manuscript/build/staging"
+printf 'keep\n' > "$manuscript/build/staging/sentinel"
+
+run_build "$manuscript" "$archive"
+check "complete bundle exits 0" 0 "$status"
+
+if [ -f "$archive" ]; then
+    printf 'ok - writes the requested archive path\n'
+else
+    printf 'not ok - writes the requested archive path\n'
+    fail=1
+fi
+
+members=$(members_of "$archive")
+manifest=$(manifest_of "$archive")
 check "archive members equal the MANIFEST.md listing" "$manifest" "$members"
 
 if printf '%s\n' "$members" | grep -q '/'; then
@@ -221,6 +166,8 @@ else
     printf 'ok - no archive member carries a parent-directory path\n'
 fi
 
+extract_to "$archive" "$fixture/check"
+
 if grep -q '\\bibliography{article.bib}' "$fixture/check/article.tex"; then
     printf 'ok - article.tex reads its bibliography from article.bib\n'
 else
@@ -229,29 +176,62 @@ else
     fail=1
 fi
 
-if [ -f "$fixture/check/article.bib" ]; then
-    printf 'ok - article.bib is packaged next to article.tex\n'
+if grep -q '\.\./' "$fixture/check/article.tex"; then
+    printf 'not ok - article.tex keeps no parent-directory bibliography path\n'
+    fail=1
 else
-    printf 'not ok - article.bib is packaged next to article.tex\n'
+    printf 'ok - article.tex keeps no parent-directory bibliography path\n'
+fi
+
+for member in article.tex article.bib article.bbl article.pdf \
+    elsarticle.cls elsarticle-harv.bst MANIFEST.md \
+    supplementary.pdf cover-letter.pdf graphical-abstract.pdf; do
+    if [ -f "$fixture/check/$member" ]; then
+        printf 'ok - packages %s\n' "$member"
+    else
+        printf 'not ok - packages %s\n' "$member"
+        fail=1
+    fi
+done
+
+if [ -f "$manuscript/build/staging/sentinel" ]; then
+    printf 'ok - leaves the caller staging directory alone\n'
+else
+    printf 'not ok - leaves the caller staging directory alone\n'
     fail=1
 fi
 
-run_build "$fixture/root" pdflatex
-expect_fail "pdflatex error fails the build"
+# Remove the optional sources but keep their stale rendered PDFs.  The second
+# archive must carry neither the PDFs nor their MANIFEST rows.
+rm -f "$manuscript/supplementary.qmd" \
+    "$manuscript/cover-letter.md" \
+    "$manuscript/graphical-abstract.tex"
 
-run_build "$fixture/root" lualatex
-expect_fail "lualatex error fails the build"
+stale_archive=$fixture/archives/stale.tar.gz
+run_build "$manuscript" "$stale_archive"
+check "bundle without optional sources exits 0" 0 "$status"
 
-run_build "$fixture/incomplete"
-expect_fail "deliberately incomplete bundle fails the build"
-
-# The packager is exposed as a mise task so the pipeline can call it.
-if grep -q '^\[tasks\.build-submission\]' mise.toml; then
-    printf 'ok - mise registers the build-submission task\n'
+if [ -f "$stale_archive" ]; then
+    stale_members=$(members_of "$stale_archive")
+    stale_manifest=$(manifest_of "$stale_archive")
+    check "stale archive members equal its MANIFEST.md listing" \
+        "$stale_manifest" "$stale_members"
+    missed=
+    for member in supplementary.pdf cover-letter.pdf graphical-abstract.pdf; do
+        if printf '%s\n' "$stale_members" | grep -qxF "$member"; then
+            missed="$missed $member"
+        fi
+        if printf '%s\n' "$stale_manifest" | grep -qxF "$member"; then
+            missed="$missed $member"
+        fi
+    done
+    check "omits components whose source is absent despite stale PDFs" \
+        "" "$missed"
 else
-    printf 'not ok - mise registers the build-submission task\n'
+    printf 'not ok - writes the stale-source archive\n'
     fail=1
 fi
+
 
 if [ "$fail" -ne 0 ]; then
     printf 'FAILED\n'
