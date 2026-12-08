@@ -25,7 +25,7 @@ depends = ["setup:tinytex"]
 run = "quarto render"
 
 [tasks.check-submission]
-description = "Check a rendered manuscript against the journal's length limits; pass the manuscript directory relative to the repo root"
+description = "Check a rendered manuscript against the journal's length, citation-style and declaration rules; pass the manuscript directory relative to the repo root"
 run = "sh src/shell/check-submission.sh"
 
 [tasks.figure]

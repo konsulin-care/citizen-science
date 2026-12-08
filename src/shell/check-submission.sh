@@ -1,5 +1,5 @@
 #!/bin/sh
-# Check a manuscript against the journal's length limits.
+# Check a manuscript against the journal's submission rules.
 #
 # Usage: sh src/shell/check-submission.sh <manuscript-dir> [root]
 #   $1   manuscript directory, for example manuscripts/case-series-review
@@ -10,12 +10,17 @@
 #   1. the abstract is at most 250 words;
 #   2. at most six keywords are declared;
 #   3. between three and five highlight bullets are declared and none is
-#      longer than 85 characters.
+#      longer than 85 characters;
+#   4. the bibliography style is author-year, not numbered;
+#   5. the bibliography is closed over the text: every cited key is listed and
+#      every listed key is cited;
+#   6. a competing-interest statement is declared.
 #
 # Sources: the rendered LaTeX (article.spl when non-empty, otherwise
-# article.tex) plus the manuscript YAML (_abstract.yml, _frontmatter.yml) and
-# the project's _quarto.yml for the journal highlights.  Every violation prints
-# one line naming its rule on stderr; exit status is 1 when any rule fails.
+# article.tex), the manuscript YAML (_abstract.yml, _frontmatter.yml), the
+# project's _quarto.yml for the journal highlights and the BibTeX database the
+# rendered file points at.  Every violation prints one line naming its rule on
+# stderr; exit status is 1 when any rule fails.
 
 set -eu
 
@@ -35,6 +40,9 @@ highlight_max=5
 highlight_chars=85
 
 fail=0
+
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT INT TERM
 
 # report <message> — print one rule violation on stderr and mark the run failed.
 report() {
@@ -102,35 +110,6 @@ count_rendered_keywords() {
     '
 }
 
-# yaml_list_count <file> <key> — count the "- item" entries of a YAML key.
-yaml_list_count() {
-    [ -f "${1:-}" ] || {
-        printf '0\n'
-        return 0
-    }
-    awk -v key="$2" '
-        {
-            line = $0
-            if (!inside && line ~ ("^[[:space:]]*" key ":[[:space:]]*$")) {
-                match(line, /[^ ]/)
-                keyindent = RSTART - 1
-                inside = 1
-                next
-            }
-            if (inside) {
-                if (line ~ /^[[:space:]]*-[[:space:]]/) {
-                    count++
-                    next
-                }
-                if (line ~ /^[[:space:]]*$/) next
-                match(line, /[^ ]/)
-                if (RSTART - 1 <= keyindent) inside = 0
-            }
-        }
-        END { print count + 0 }
-    ' "$1"
-}
-
 # yaml_list_items <file> <key> — print the text of each "- item" entry of a
 # YAML key, one per line, with surrounding double quotes removed.
 yaml_list_items() {
@@ -170,6 +149,93 @@ highlight_items_from_rendered() {
             print
         }
     ' "$1"
+}
+
+# bibliography_style <file> — print the argument of the last
+# \bibliographystyle command in the rendered LaTeX, or nothing when absent.
+bibliography_style() {
+    [ -n "${1:-}" ] || return 0
+    sed -n 's/.*\\bibliographystyle[[:space:]]*{\([^}]*\)}.*/\1/p' "$1" | tail -n 1
+}
+
+# bibliography_entries <file> — print each name listed by a \bibliography
+# command, one per line.
+bibliography_entries() {
+    [ -n "${1:-}" ] || return 0
+    sed -n 's/.*\\bibliography[[:space:]]*{\([^}]*\)}.*/\1/p' "$1" \
+        | tr ',' '\n' \
+        | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+}
+
+# cite_keys_from_rendered <file> — print every key used by a \cite-family
+# command, one per line, ignoring the \nocite wildcard.
+cite_keys_from_rendered() {
+    [ -n "${1:-}" ] || return 0
+    awk '{
+        line = $0
+        while (match(line, /\\cite[a-zA-Z]*\*?(\[[^]]*\])*\{[^}]*\}/)) {
+            call = substr(line, RSTART, RLENGTH)
+            line = substr(line, RSTART + RLENGTH)
+            sub(/^\\cite[a-zA-Z]*\*?(\[[^]]*\])*\{/, "", call)
+            sub(/\}$/, "", call)
+            count = split(call, parts, ",")
+            for (i = 1; i <= count; i++) {
+                gsub(/^[ \t]+|[ \t]+$/, "", parts[i])
+                if (parts[i] != "" && parts[i] != "*") print parts[i]
+            }
+        }
+    }' "$1"
+}
+
+# bib_keys <file> — print the entry key of each BibTeX record, one per line.
+bib_keys() {
+    [ -f "${1:-}" ] || return 0
+    awk '
+        /^[ \t]*@/ {
+            line = $0
+            if (line ~ /^[ \t]*@[ \t]*(comment|string|preamble)[ \t]*[\{\(]/) next
+            if (line !~ /^[ \t]*@[ \t]*[A-Za-z]+[ \t]*[\{\(][ \t]*[^,]+[ \t]*,/) next
+            sub(/^[ \t]*@[ \t]*[A-Za-z]+[ \t]*[\{\(][ \t]*/, "", line)
+            sub(/[ \t]*,.*$/, "", line)
+            print line
+        }
+    ' "$1"
+}
+
+# find_bibliography <rendered> <manuscript-dir> <root> — print the database
+# the rendered file points at, resolving names against the manuscript, the
+# repository root and the rendered file's directory; falls back to
+# references.bib in those directories.
+find_bibliography() {
+    rendered_dir=$(dirname "$1")
+    for name in $(bibliography_entries "$1") references.bib; do
+        case "$name" in
+            *.bib) file=$name ;;
+            *) file=$name.bib ;;
+        esac
+        for candidate in "$2/$file" "$3/$file" "$rendered_dir/$file"; do
+            if [ -f "$candidate" ]; then
+                printf '%s\n' "$candidate"
+                return 0
+            fi
+        done
+    done
+}
+
+# check_citation_closure <rendered> <bibliography> — enforce that every cited
+# key is listed and every listed key is cited.
+check_citation_closure() {
+    cite_keys_from_rendered "$1" | sort -u > "$tmp/cited"
+    bib_keys "$2" | sort -u > "$tmp/listed"
+
+    for key in $(cat "$tmp/cited"); do
+        grep -Fxq "$key" "$tmp/listed" \
+            || report "citation: cite key $key is cited in the text but absent from the bibliography"
+    done
+    for key in $(cat "$tmp/listed"); do
+        grep -Fxq "$key" "$tmp/cited" \
+            || report "citation: cite key $key is listed in the bibliography but never cited"
+    done
 }
 
 # check_highlights <items> — enforce the bullet count and bullet length rules.
@@ -216,7 +282,7 @@ keyword_text=$(keywords_from_rendered "$rendered")
 if [ -n "$keyword_text" ]; then
     keywords=$(count_rendered_keywords "$keyword_text")
 else
-    keywords=$(yaml_list_count "$manuscript/_frontmatter.yml" keywords)
+    keywords=$(yaml_list_items "$manuscript/_frontmatter.yml" keywords | wc -l | tr -d ' ')
 fi
 
 if [ "$keywords" -eq 0 ]; then
@@ -234,6 +300,33 @@ if [ -z "$highlights" ] && [ -f "$root/_quarto.yml" ]; then
 fi
 
 check_highlights "$highlights"
+
+if [ -z "$rendered" ]; then
+    report "citation: no rendered LaTeX found to inspect"
+else
+    style=$(bibliography_style "$rendered")
+    if [ -z "$style" ]; then
+        report "citation: no bibliography style declared, expected author-year"
+    else
+        style_lower=$(printf '%s\n' "$style" | tr 'A-Z' 'a-z')
+        case "$style_lower" in
+            *num*|unsrt*|plain*|ieeetr*|vancouver*|nature*|acm*|ieeetran*)
+                report "citation: bibliography style $style is numbered, expected author-year"
+                ;;
+        esac
+    fi
+
+    bibliography=$(find_bibliography "$rendered" "$manuscript" "$root")
+    if [ -z "$bibliography" ]; then
+        report "citation: no bibliography file found"
+    else
+        check_citation_closure "$rendered" "$bibliography"
+    fi
+
+    if ! grep -Eiq 'competing[ -]?interests?' "$rendered"; then
+        report "declaration: no competing interest statement"
+    fi
+fi
 
 if [ "$fail" -ne 0 ]; then
     exit 1

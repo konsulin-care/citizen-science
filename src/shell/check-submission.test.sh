@@ -35,9 +35,16 @@ words() {
 
 # make_manuscript <dir> <abstract-words> <keywords> <bullets> [long-bullet-chars]
 # Build a manuscript fixture whose rendered .spl declares the highlights and
-# whose YAML declares the abstract and keywords.
+# whose YAML declares the abstract and keywords.  The fixture is compliant by
+# default: it uses the author-year style, closes its bibliography over the
+# text and declares competing interests.  Set RENDERED_STYLE, CITE_KEYS,
+# BIB_KEYS or COMPETING before the call to break exactly one rule.
 make_manuscript() {
     dir=$1
+    style=${RENDERED_STYLE:-elsarticle-harv}
+    cites=${CITE_KEYS:-alpha2020}
+    bibkeys=${BIB_KEYS:-alpha2020}
+    competing=${COMPETING:-1}
     mkdir -p "$dir"
 
     {
@@ -72,7 +79,25 @@ make_manuscript() {
             printf '\n'
         fi
         printf '\\end{highlights}\n'
+        if [ "$competing" -eq 1 ]; then
+            printf '\\section*{Declaration of competing interest}\n'
+            printf 'The authors declare no competing interests.\n'
+        fi
+        printf 'Body text \\citep{%s}.\n' "$cites"
+        printf '\\bibliographystyle{%s}\n' "$style"
+        printf '\\bibliography{references}\n'
     } > "$dir/article.spl"
+
+    : > "$dir/references.bib"
+    for key in $bibkeys; do
+        {
+            printf '@article{%s,\n' "$key"
+            printf '  author = {Author, A.},\n'
+            printf '  title  = {A fixture reference},\n'
+            printf '  year   = {2020}\n'
+            printf '}\n'
+        } >> "$dir/references.bib"
+    done
 }
 
 # run <dir> — run the gate over a fixture and capture stdout, stderr and status.
@@ -132,6 +157,27 @@ make_manuscript "$fixture/multiple" 260 8 6
 check_rule "multiple failures name the abstract rule" "$fixture/multiple" abstract
 check_rule "multiple failures name the keyword rule" "$fixture/multiple" keyword
 check_rule "multiple failures name the highlight rule" "$fixture/multiple" highlight
+
+# Compliance half of the gate: author-year citation style, a bibliography
+# closed over the text, and a competing-interest declaration.
+RENDERED_STYLE=elsarticle-num make_manuscript "$fixture/style-numbered" 200 4 4
+check_rule "numbered bibliography style" "$fixture/style-numbered" 'author-year'
+
+RENDERED_STYLE=elsarticle-num-names make_manuscript "$fixture/style-number-name" 200 4 4
+check_rule "numbered-name bibliography style" "$fixture/style-number-name" 'author-year'
+
+CITE_KEYS="alpha2020 missing2024 missing2025" BIB_KEYS=alpha2020 \
+    make_manuscript "$fixture/cite-missing" 200 4 4
+check_rule "first cited key absent from bibliography" "$fixture/cite-missing" missing2024
+check_rule "second cited key absent from bibliography" "$fixture/cite-missing" missing2025
+
+CITE_KEYS=alpha2020 BIB_KEYS="alpha2020 orphan2021 orphan2022" \
+    make_manuscript "$fixture/cite-orphan" 200 4 4
+check_rule "first listed key never cited" "$fixture/cite-orphan" orphan2021
+check_rule "second listed key never cited" "$fixture/cite-orphan" orphan2022
+
+COMPETING=0 make_manuscript "$fixture/no-competing" 200 4 4
+check_rule "missing competing-interest statement" "$fixture/no-competing" 'competing interest'
 
 if [ "$fail" -ne 0 ]; then
     printf 'FAILED\n'
