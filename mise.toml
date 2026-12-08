@@ -24,6 +24,10 @@ description = "Render a Quarto manuscript; pass a .qmd path relative to the repo
 depends = ["setup:tinytex"]
 run = "quarto render"
 
+[tasks.check-submission]
+description = "Check a rendered manuscript against the journal's length limits; pass the manuscript directory relative to the repo root"
+run = "sh src/shell/check-submission.sh"
+
 [tasks.figure]
 description = "Compile a manuscript's graphical abstract with lualatex; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
