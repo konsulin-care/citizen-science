@@ -20,46 +20,33 @@ description = "Ensure a TeX engine is available; install TinyTeX via Quarto when
 run = "sh src/shell/ensure-tex.sh"
 
 [tasks.render]
-description = "Render a Quarto manuscript; pass a .qmd path relative to the repo root"
+description = "Render a manuscript component by component in order article, supplementary, graphic, cover; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
-run = "quarto render"
+run = "sh src/shell/render.sh all"
+
+[tasks."render:article"]
+description = "Render a manuscript's article.qmd; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh article"
+
+[tasks."render:supplementary"]
+description = "Render a manuscript's supplementary.qmd when present; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh supplementary"
+
+[tasks."render:graphic"]
+description = "Compile a manuscript's graphical abstract with lualatex; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh graphic"
+
+[tasks."render:cover"]
+description = "Render a manuscript's cover letter when present; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh cover"
 
 [tasks.check-submission]
 description = "Check a rendered manuscript against the journal's length, citation-style and declaration rules; pass the manuscript directory relative to the repo root"
 run = "sh src/shell/check-submission.sh"
-
-[tasks.figure]
-description = "Compile a manuscript's graphical abstract with lualatex; pass the manuscript directory relative to the repo root"
-depends = ["setup:tinytex"]
-run = '''
-#!/bin/sh
-# Compile manuscripts/<manuscript>/graphical-abstract.tex to a build
-# directory and copy the PDF next to the manuscript.  The PDF is exactly the
-# size the TeX source declares, 14 x 5.5 cm, which Elsevier accepts.
-set -eu
-
-manuscript=${1:?usage: mise run figure <manuscript directory>}
-manuscript=${manuscript%/}
-source=$manuscript/graphical-abstract.tex
-
-if [ ! -f "$source" ]; then
-    printf 'figure: no %s\n' "$source" >&2
-    exit 1
-fi
-
-build=$manuscript/build/graphical-abstract
-mkdir -p "$build"
-
-lualatex \
-    -interaction=nonstopmode \
-    -halt-on-error \
-    -file-line-error \
-    -output-directory="$build" \
-    "$source"
-
-cp "$build/graphical-abstract.pdf" "$manuscript/graphical-abstract.pdf"
-printf 'figure: wrote %s\n' "$manuscript/graphical-abstract.pdf"
-'''
 
 [tasks.build-submission]
 description = "Package a rendered manuscript into a self-contained submission tarball; pass the manuscript directory relative to the repo root"

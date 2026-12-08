@@ -1,0 +1,254 @@
+#!/bin/sh
+# Fixture-based test suite for render.sh.
+#
+# Stub `quarto` and `lualatex` binaries in a temp directory are prepended to
+# PATH: they record their argv to $STUB_LOG, write plausible output and fail
+# when STUB_FAIL or STUB_EXIT asks them to.  No real renderer is needed, so the
+# suite proves presence, order and failure decisions quickly.
+
+set -u
+
+fixture=$(mktemp -d) || exit 1
+trap 'rm -rf "$fixture"' EXIT INT TERM
+
+script=src/shell/render.sh
+bin=$fixture/bin
+stub_log=$fixture/stub.log
+fail=0
+
+mkdir -p "$bin"
+
+cat > "$bin/quarto" <<'STUB'
+#!/bin/sh
+target=
+for arg in "$@"; do
+    case $arg in
+    -*) ;;
+    *) target=$arg ;;
+    esac
+done
+printf 'quarto %s\n' "$*" >> "$STUB_LOG"
+printf 'quarto: rendering %s\n' "$target"
+if [ "${STUB_FAIL:-}" = "$target" ]; then
+    i=0
+    while [ "$i" -lt 25 ]; do
+        printf 'stub failure line %s\n' "$i"
+        i=$((i + 1))
+    done
+    exit 1
+fi
+exit 0
+STUB
+
+cat > "$bin/lualatex" <<'STUB'
+#!/bin/sh
+outdir=
+target=
+for arg in "$@"; do
+    case $arg in
+    -output-directory=*) outdir=${arg#-output-directory=} ;;
+    -*) ;;
+    *.tex) target=$arg ;;
+    esac
+done
+printf 'lualatex %s\n' "$*" >> "$STUB_LOG"
+printf 'lualatex: rendering %s\n' "$target"
+case $target in
+*/*) job=${target##*/} ;;
+*) job=$target ;;
+esac
+job=${job%.tex}
+if [ -n "$outdir" ]; then
+    mkdir -p "$outdir"
+    printf '%% stub pdf\n' > "$outdir/$job.pdf"
+fi
+exit "${STUB_EXIT:-0}"
+STUB
+
+chmod +x "$bin/quarto" "$bin/lualatex"
+
+# check <name> <expected> <actual>
+check() {
+    if [ "$3" = "$2" ]; then
+        printf 'ok - %s\n' "$1"
+    else
+        printf 'not ok - %s\n' "$1"
+        printf '  expected: %s\n  actual:   %s\n' "$2" "$3"
+        fail=1
+    fi
+}
+
+# expect_fail <name> — assert the last run exited non-zero.
+expect_fail() {
+    if [ "$status" -ne 0 ]; then
+        printf 'ok - %s\n' "$1"
+    else
+        printf 'not ok - %s\n' "$1"
+        printf '  expected: non-zero exit, actual: %s\n' "$status"
+        fail=1
+    fi
+}
+
+# contains <name> <needle> — assert the captured output contains a line equal
+# to <needle>.
+contains() {
+    if grep -qxF -- "$2" "$fixture/out"; then
+        printf 'ok - %s\n' "$1"
+    else
+        printf 'not ok - %s\n' "$1"
+        printf '  wanted line: %s\n  output:\n%s\n' "$2" "$(cat "$fixture/out")"
+        fail=1
+    fi
+}
+
+# count_line <name> <line> <expected> — assert how many times a line occurs.
+count_line() {
+    actual=$(grep -cxF -- "$2" "$fixture/out" || true)
+    check "$1" "$3" "$actual"
+}
+
+# run_render [args...] — run the script with the stubs on PATH, capturing
+# stdout and stderr into $fixture/out and the status into $status.
+run_render() {
+    : > "$stub_log"
+    PATH="$bin:$PATH" STUB_LOG="$stub_log" STUB_FAIL="${STUB_FAIL:-}" \
+        STUB_EXIT="${STUB_EXIT:-0}" sh "$script" "$@" \
+        > "$fixture/out" 2>&1
+    status=$?
+}
+
+# make_manuscript <name> <component>... — create a manuscript directory
+# carrying the named component sources.
+make_manuscript() {
+    dir=$fixture/$1
+    shift
+    mkdir -p "$dir"
+    for component in "$@"; do
+        case $component in
+        article) printf -- '---\ntitle: Fixture\n---\n' > "$dir/article.qmd" ;;
+        supplementary) printf -- '---\ntitle: Supplementary\n---\n' > "$dir/supplementary.qmd" ;;
+        graphic) printf '%% graphical abstract\n' > "$dir/graphical-abstract.tex" ;;
+        cover) printf -- '---\ntitle: Cover\n---\n' > "$dir/cover-letter.md" ;;
+        esac
+    done
+}
+
+# --- Case 1: article.qmd is mandatory -----------------------------------
+make_manuscript empty
+run_render "$fixture/empty"
+expect_fail "missing article.qmd exits 1"
+contains "missing article.qmd reports the error" \
+    '[render] error: article.qmd not found'
+check "missing article.qmd calls no tool" "" "$(cat "$stub_log")"
+
+# The same error appears in a dry run, before any decision is printed.
+run_render --dry-run "$fixture/empty"
+expect_fail "missing article.qmd fails a dry run too"
+contains "dry run reports the missing article" \
+    '[render] error: article.qmd not found'
+
+# --- Case 2: optional components are reported as absent ------------------
+make_manuscript article-only article
+run_render --dry-run "$fixture/article-only"
+check "article-only manuscript exits 0" 0 "$status"
+contains "article-only manuscript plans the article" '[render] article'
+count_line "supplementary absence reported once" \
+    '[render] info: supplementary is not found' 1
+count_line "graphic absence reported once" \
+    '[render] info: graphic is not found' 1
+count_line "cover absence reported once" \
+    '[render] info: cover is not found' 1
+check "dry run invokes no tool" "" "$(cat "$stub_log")"
+
+# A single-component request only reports that component.
+run_render --dry-run cover "$fixture/article-only"
+check "single cover request exits 0" 0 "$status"
+count_line "single cover request reports the cover" \
+    '[render] info: cover is not found' 1
+count_line "single cover request ignores supplementary" \
+    '[render] info: supplementary is not found' 0
+
+# --- Case 3: components run in the fixed order --------------------------
+make_manuscript complete article supplementary graphic cover
+run_render --dry-run "$fixture/complete"
+check "complete manuscript exits 0" 0 "$status"
+check "dry run lists components in the fixed order" \
+    'article supplementary graphic cover' \
+    "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
+check "complete dry run invokes no tool" "" "$(cat "$stub_log")"
+
+# --- Case 4: a real run writes one log per component --------------------
+run_render "$fixture/complete"
+check "complete render exits 0" 0 "$status"
+check "real run lists components in the fixed order" \
+    'article supplementary graphic cover' \
+    "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
+
+for component in article supplementary graphic cover; do
+    log=$fixture/complete/build/logs/$component.log
+    if [ -s "$log" ]; then
+        printf 'ok - %s writes a non-empty log\n' "$component"
+    else
+        printf 'not ok - %s writes a non-empty log\n' "$component"
+        fail=1
+    fi
+done
+
+if [ -f "$fixture/complete/graphical-abstract.pdf" ]; then
+    printf 'ok - graphic leaves graphical-abstract.pdf beside the manuscript\n'
+else
+    printf 'not ok - graphic leaves graphical-abstract.pdf beside the manuscript\n'
+    fail=1
+fi
+
+# --- Case 5: the first failure stops the run with the log tail ----------
+STUB_FAIL=supplementary.qmd
+run_render "$fixture/complete"
+expect_fail "a failing component fails the run"
+contains "a failing component reports its failure" \
+    '[render] error: supplementary failed'
+contains "a failing component prints its log tail" 'stub failure line 24'
+if grep -q '^lualatex ' "$stub_log"; then
+    printf 'not ok - a failure skips the remaining components\n'
+    fail=1
+else
+    printf 'ok - a failure skips the remaining components\n'
+fi
+STUB_FAIL=
+
+# A failing lualatex fails the graphic component.
+STUB_EXIT=1
+run_render graphic "$fixture/complete"
+expect_fail "a failing lualatex fails the graphic component"
+contains "a failing lualatex reports the graphic" '[render] error: graphic failed'
+STUB_EXIT=0
+
+# --- Case 6: the manuscript path tolerates a trailing slash -------------
+run_render --dry-run "$fixture/article-only/"
+check "a trailing slash is stripped" 0 "$status"
+contains "a trailing slash still plans the article" '[render] article'
+
+# --- Case 7: mise registers the render family ---------------------------
+for task in render 'render:article' 'render:supplementary' 'render:graphic' 'render:cover'; do
+    if grep -qxF "[tasks.\"$task\"]" mise.toml || grep -qxF "[tasks.$task]" mise.toml; then
+        printf 'ok - mise registers %s\n' "$task"
+    else
+        printf 'not ok - mise registers %s\n' "$task"
+        fail=1
+    fi
+done
+
+if grep -q '^\[tasks\.figure\]' mise.toml; then
+    printf 'not ok - the figure task is replaced by render:graphic\n'
+    fail=1
+else
+    printf 'ok - the figure task is replaced by render:graphic\n'
+fi
+
+if [ "$fail" -ne 0 ]; then
+    printf 'FAILED\n'
+    exit 1
+fi
+
+printf 'PASSED\n'
+exit 0
