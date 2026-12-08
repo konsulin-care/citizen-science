@@ -1,0 +1,69 @@
+% Okabe-Ito colour-blind-safe palette.
+%
+% Usage:
+%   \input{okabe-ito}
+%   \color{okabeBlue} ...
+%   \OkabeIto{blue}   % expands to the colour name okabeBlue
+%
+% Only TikZ/pgf (and therefore xcolor) is required.  Colours are provided
+% rather than defined so that the file can be input more than once.
+
+\RequirePackage{tikz}
+
+% Core Okabe-Ito palette.
+\providecolor{okabeBlack}{HTML}{000000}
+\providecolor{okabeOrange}{HTML}{E69F00}
+\providecolor{okabeSkyBlue}{HTML}{56B4E9}
+\providecolor{okabeBluishGreen}{HTML}{009E73}
+\providecolor{okabeYellow}{HTML}{F0E442}
+\providecolor{okabeBlue}{HTML}{0072B2}
+\providecolor{okabeVermillion}{HTML}{D55E00}
+\providecolor{okabeReddishPurple}{HTML}{CC79A7}
+
+% Neutral helpers for matrix and rail backgrounds.
+\providecolor{okabeWhite}{HTML}{FFFFFF}
+\providecolor{okabeGray}{HTML}{999999}
+\providecolor{okabeLightGray}{HTML}{EEEEEE}
+
+% Short aliases for the longer Okabe-Ito names.
+\providecolor{okabeSky}{HTML}{56B4E9}
+\providecolor{okabeGreen}{HTML}{009E73}
+\providecolor{okabePurple}{HTML}{CC79A7}
+\providecolor{okabeVermilion}{HTML}{D55E00}
+
+% Lower-case lookup names.  \OkabeIto{sky-blue} style keys are deliberately
+% not supported: use the documented colour words below.
+\makeatletter
+\expandafter\def\csname okabe@black\endcsname{okabeBlack}
+\expandafter\def\csname okabe@orange\endcsname{okabeOrange}
+\expandafter\def\csname okabe@skyblue\endcsname{okabeSkyBlue}
+\expandafter\def\csname okabe@bluishgreen\endcsname{okabeBluishGreen}
+\expandafter\def\csname okabe@yellow\endcsname{okabeYellow}
+\expandafter\def\csname okabe@blue\endcsname{okabeBlue}
+\expandafter\def\csname okabe@vermillion\endcsname{okabeVermillion}
+\expandafter\def\csname okabe@vermilion\endcsname{okabeVermillion}
+\expandafter\def\csname okabe@reddishpurple\endcsname{okabeReddishPurple}
+\expandafter\def\csname okabe@purple\endcsname{okabePurple}
+\expandafter\def\csname okabe@green\endcsname{okabeGreen}
+\expandafter\def\csname okabe@sky\endcsname{okabeSky}
+\expandafter\def\csname okabe@gray\endcsname{okabeGray}
+\expandafter\def\csname okabe@grey\endcsname{okabeGray}
+\expandafter\def\csname okabe@white\endcsname{okabeWhite}
+\expandafter\def\csname okabe@lightgray\endcsname{okabeLightGray}
+\expandafter\def\csname okabe@lightgrey\endcsname{okabeLightGray}
+\makeatother
+
+% \OkabeIto{<name>} -- expand to the palette colour for <name>.
+% The argument is one of black, orange, skyblue, bluishgreen, yellow, blue,
+% vermillion, reddishpurple, purple, green, sky, gray/grey, white,
+% lightgray/lightgrey.  Unknown names fall back to okabeBlack.
+\providecommand{\OkabeIto}[1]{%
+    \ifcsname okabe@#1\endcsname
+        \csname okabe@#1\endcsname
+    \else
+        okabeBlack
+    \fi
+}
+
+% Readable alias used by the figure source.
+\providecommand{\okabecolor}[1]{\OkabeIto{#1}}

@@ -1,0 +1,61 @@
+% Shared preamble for the graphical abstract and later figures in the series.
+%
+% A new figure only needs to input this file, open a document, name its
+% labels and list its cells, for example:
+%
+%   \input{graphical-abstract-preamble}
+%   \begin{document}
+%   \begin{tikzpicture}[graphical abstract]
+%     \scorematrix{Case A,Case B}{A1,A2,A3,A4,A5,A6}{Y,P,N,NR,Y,P,N,NR,...}
+%     \lessonrail{First lesson,Second lesson}
+%   \end{tikzpicture}
+%   \end{document}
+%
+% The standalone class crops the page to the drawing; its border option is
+% the page geometry, so no geometry package is required.  The only package
+% loaded here is TikZ/pgf, which is present in the TinyTeX installation.
+
+\documentclass[border=8pt]{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,positioning,shapes.geometric}
+
+% Load the three drawing layers.  The fallback path lets the same preamble be
+% used when TeX is run from the repository root instead of src/tex.
+\makeatletter
+\providecommand{\graphicalabstractinput}[1]{%
+    \IfFileExists{#1.tex}{\input{#1}}{\input{src/tex/#1}}%
+}
+\makeatother
+
+\graphicalabstractinput{okabe-ito}
+\graphicalabstractinput{score-matrix}
+\graphicalabstractinput{lesson-rail}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
+
+% Common styles for the figures.  Individual figures may still override any
+% of these keys in their own tikzpicture options.
+\tikzset{
+    graphical abstract/.style={
+        font=\sffamily,
+        line width=0.5pt,
+        line cap=round,
+        line join=round
+    },
+    figure title/.style={
+        font=\sffamily\bfseries\small,
+        anchor=north west,
+        align=left,
+        inner sep=0pt
+    },
+    figure note/.style={
+        font=\sffamily\scriptsize,
+        anchor=north west,
+        align=left,
+        inner sep=0pt,
+        text=okabeGray
+    }
+}

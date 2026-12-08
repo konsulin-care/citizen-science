@@ -1,0 +1,90 @@
+% Lesson-rail drawing macro.
+%
+% \lessonrail{<lesson one>, <lesson two>, ...}
+%
+% The argument is a comma-separated list of lesson texts, one per row.  Each
+% lesson gets a marker on a vertical spine and a wrapped text label, which
+% makes the rail line up with a score matrix drawn at the same row height.
+% The rail needs only TikZ/pgf.
+%
+% Geometry can be changed before the call, for example:
+%   \setlength{\lessonrailrowheight}{\scorematrixcellheight}
+%   \setlength{\lessonrailwidth}{4cm}
+%   \renewcommand{\lessonrailcolor}{okabeOrange}
+
+\RequirePackage{tikz}
+
+% Colours are provided so this macro also compiles with pgf alone.
+\providecolor{okabeBlue}{HTML}{0072B2}
+\providecolor{okabeOrange}{HTML}{E69F00}
+\providecolor{okabeSkyBlue}{HTML}{56B4E9}
+\providecolor{okabeBluishGreen}{HTML}{009E73}
+\providecolor{okabeGray}{HTML}{999999}
+
+\ifdefined\lessonrailrowheight\else
+    \newlength{\lessonrailrowheight}
+\fi
+\ifdefined\lessonrailwidth\else
+    \newlength{\lessonrailwidth}
+\fi
+\ifdefined\lessonrailmarkersize\else
+    \newlength{\lessonrailmarkersize}
+\fi
+\ifdefined\lessonrailtextoffset\else
+    \newlength{\lessonrailtextoffset}
+\fi
+\setlength{\lessonrailrowheight}{0.46cm}
+\setlength{\lessonrailwidth}{3.6cm}
+\setlength{\lessonrailmarkersize}{0.07cm}
+\setlength{\lessonrailtextoffset}{0.18cm}
+
+\providecommand{\lessonrailcolor}{okabeBlue}
+\providecommand{\lessonrailspinecolor}{okabeLightGray}
+\providecolor{okabeLightGray}{HTML}{EEEEEE}
+
+\ifdefined\lessonrailcount\else
+    \newcount\lessonrailcount
+\fi
+\ifdefined\lessonrailindex\else
+    \newcount\lessonrailindex
+\fi
+
+% \lessonrail{<lessons>} -- draw a vertical rail of lessons.  The full list is
+% supplied by the caller, so a new figure only has to name its lessons.
+\providecommand{\lessonrail}[1]{%
+    \begin{tikzpicture}[lesson rail picture]
+        % Count the lessons first so the spine reaches the last marker.
+        \lessonrailcount=0
+        \foreach \lessonrailtext in {#1} {%
+            \advance\lessonrailcount by 1
+        }%
+        \ifnum\lessonrailcount>0
+            \draw[line width=0.8pt, draw=\lessonrailspinecolor]
+                (0, 0) --
+                (0, -\the\lessonrailcount*\lessonrailrowheight
+                    +\lessonrailrowheight);
+        \fi
+
+        \lessonrailindex=0
+        \foreach \lessonrailtext in {#1} {%
+            \fill[\lessonrailcolor]
+                (0, -\the\lessonrailindex*\lessonrailrowheight)
+                circle (\lessonrailmarkersize);
+            \node[anchor=west, align=left,
+                  text width=\lessonrailwidth,
+                  font=\sffamily\scriptsize, inner sep=1pt]
+                at (\lessonrailtextoffset,
+                    -\the\lessonrailindex*\lessonrailrowheight)
+                {\lessonrailtext};%
+            \advance\lessonrailindex by 1
+        }%
+    \end{tikzpicture}%
+}
+
+\tikzset{
+    lesson rail picture/.style={
+        line cap=round,
+        line join=round,
+        baseline=(current bounding box.center)
+    }
+}
