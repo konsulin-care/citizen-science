@@ -23,3 +23,36 @@ run = "sh src/shell/ensure-tex.sh"
 description = "Render a Quarto manuscript; pass a .qmd path relative to the repo root"
 depends = ["setup:tinytex"]
 run = "quarto render"
+
+[tasks.figure]
+description = "Compile a manuscript's graphical abstract with lualatex; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = '''
+#!/bin/sh
+# Compile manuscripts/<manuscript>/graphical-abstract.tex to a build
+# directory and copy the PDF next to the manuscript.  The PDF is exactly the
+# size the TeX source declares, 14 x 5.5 cm, which Elsevier accepts.
+set -eu
+
+manuscript=${1:?usage: mise run figure <manuscript directory>}
+manuscript=${manuscript%/}
+source=$manuscript/graphical-abstract.tex
+
+if [ ! -f "$source" ]; then
+    printf 'figure: no %s\n' "$source" >&2
+    exit 1
+fi
+
+build=$manuscript/build/graphical-abstract
+mkdir -p "$build"
+
+lualatex \
+    -interaction=nonstopmode \
+    -halt-on-error \
+    -file-line-error \
+    -output-directory="$build" \
+    "$source"
+
+cp "$build/graphical-abstract.pdf" "$manuscript/graphical-abstract.pdf"
+printf 'figure: wrote %s\n' "$manuscript/graphical-abstract.pdf"
+'''
