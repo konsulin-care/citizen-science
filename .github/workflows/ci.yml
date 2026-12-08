@@ -38,6 +38,8 @@ jobs:
         with:
           path: ~/.TinyTeX
           key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
+      - name: Generate graphical abstract
+        run: mise run figure "manuscripts/${{ matrix.manuscript }}"
       - name: Render manuscript and supplementary
         run: |
           mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"

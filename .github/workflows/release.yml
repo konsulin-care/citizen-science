@@ -22,7 +22,7 @@ jobs:
           echo "manuscripts=$ids" >> "$GITHUB_OUTPUT"
           echo "release tag $TAG -> $ids"
 
-  render:
+  build:
     needs: resolve
     if: needs.resolve.outputs.manuscripts != '[]'
     runs-on: ubuntu-latest
@@ -37,44 +37,50 @@ jobs:
         with:
           path: ~/.TinyTeX
           key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
-      - name: Render manuscript and supplementary
+      - name: Generate graphical abstract
+        run: mise run figure "manuscripts/${{ matrix.manuscript }}"
+      - name: Render supplementary
         run: |
-          mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
           supplementary="manuscripts/${{ matrix.manuscript }}/supplementary.qmd"
           if [ -f "$supplementary" ]; then
             mise run render "$supplementary"
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Stage PDFs under their manuscript id
+      - name: Build submission bundle
+        run: mise run build-submission "manuscripts/${{ matrix.manuscript }}"
+      - name: Stage release assets under their manuscript id
         run: |
           cp "manuscripts/${{ matrix.manuscript }}/article.pdf" "${{ matrix.manuscript }}.pdf"
-          supplementary="manuscripts/${{ matrix.manuscript }}/supplementary.pdf"
-          if [ -f "$supplementary" ]; then
-            cp "$supplementary" "${{ matrix.manuscript }}-supplementary.pdf"
-          fi
+          cp "manuscripts/${{ matrix.manuscript }}/supplementary.pdf" "${{ matrix.manuscript }}-supplementary.pdf"
+          cp "submissions/${{ matrix.manuscript }}.tar.gz" "${{ matrix.manuscript }}.tar.gz"
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.manuscript }}-pdf
+          name: ${{ matrix.manuscript }}-article-pdf
           path: ${{ matrix.manuscript }}.pdf
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.manuscript }}-supplementary-pdf
           path: ${{ matrix.manuscript }}-supplementary.pdf
-          if-no-files-found: ignore
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-tarball
+          path: ${{ matrix.manuscript }}.tar.gz
+          if-no-files-found: error
 
   upload:
-    needs: render
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: '*-pdf'
+          pattern: '*'
           merge-multiple: true
-      - name: Attach PDFs to the published release
+      - name: Attach article, supplementary and tarball to the published release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" ./*.pdf --clobber
+        run: gh release upload "$TAG" ./*.pdf ./*.tar.gz --clobber
