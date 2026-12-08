@@ -45,7 +45,8 @@ depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh cover"
 
 [tasks."submission:check"]
-description = "Check a rendered submission archive against the journal's length, citation-style and declaration rules; pass the archive path"
+description = "Check a rendered submission archive against the journal's structural, length, citation-style and declaration rules and compile it with both TeX engines; pass the archive path"
+depends = ["setup:tinytex"]
 run = "sh src/shell/check-submission.sh"
 
 [tasks.build-submission]

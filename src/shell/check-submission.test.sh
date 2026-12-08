@@ -15,7 +15,30 @@ trap 'rm -rf "$fixture"' EXIT INT TERM
 script=src/shell/check-submission.sh
 fail=0
 
-mkdir -p "$fixture/sources" "$fixture/archives"
+mkdir -p "$fixture/sources" "$fixture/archives" "$fixture/bin"
+
+# Stub the TeX engines so structural and compliance fixtures compile
+# deterministically without a real TeX installation.  The stubs only fail when
+# a fixture asks them to, which isolates the compile half of the gate.
+for engine in pdflatex lualatex; do
+    cat > "$fixture/bin/$engine" <<'STUB'
+#!/bin/sh
+engine=${0##*/}
+case $engine in
+    pdflatex) fail=${STUB_PDFLATEX_FAIL:-0} ;;
+    lualatex) fail=${STUB_LUALATEX_FAIL:-0} ;;
+    *) fail=0 ;;
+esac
+if [ "$fail" -eq 1 ]; then
+    printf '%s: simulated compile failure\n' "$engine" >&2
+    exit 1
+fi
+exit 0
+STUB
+    chmod +x "$fixture/bin/$engine"
+done
+PATH=$fixture/bin:$PATH
+export PATH
 
 # check <name> <expected> <actual>
 check() {
@@ -108,7 +131,22 @@ make_archive() {
         fi
     } > "$dir/highlights.txt"
 
-    (cd "$dir" && tar -czf "$fixture/archives/$name.tar.gz" .)
+    {
+        printf '| File | Editorial Manager item type |\n'
+        printf '| --- | --- |\n'
+        printf '| article.tex | Manuscript (LaTeX source) |\n'
+        printf '| article.bib | Bibliography |\n'
+        printf '| highlights.txt | Highlights |\n'
+        printf '| MANIFEST.md | Manifest (not submitted) |\n'
+    } > "$dir/MANIFEST.md"
+
+    retar "$name"
+}
+
+# retar <name> — rebuild one fixture archive after editing its source
+# directory, so the archive and its MANIFEST.md stay in step.
+retar() {
+    (cd "$fixture/sources/$1" && tar -czf "$fixture/archives/$1.tar.gz" .)
 }
 
 # run <archive> — run the gate over an archive and capture stdout, stderr and
@@ -145,6 +183,49 @@ else
     printf 'not ok - mise registers the submission:check task\n'
     fail=1
 fi
+
+# Structural half of the gate: every member must be listed in MANIFEST.md and
+# every listed member must exist, all at the archive root with no
+# parent-directory segment.
+make_archive manifest-missing-member 200 4 4
+printf 'stray\n' > "$fixture/sources/manifest-missing-member/stray.txt"
+retar manifest-missing-member
+check_rule "archive member absent from MANIFEST.md" \
+    "$fixture/archives/manifest-missing-member.tar.gz" stray.txt
+
+make_archive manifest-ghost 200 4 4
+printf '| ghost.tex | Ghost |\n' >> "$fixture/sources/manifest-ghost/MANIFEST.md"
+retar manifest-ghost
+check_rule "MANIFEST.md entry absent from the archive" \
+    "$fixture/archives/manifest-ghost.tar.gz" ghost.tex
+
+make_archive nested-member 200 4 4
+mkdir -p "$fixture/sources/nested-member/sub"
+printf 'nested\n' > "$fixture/sources/nested-member/sub/extra.txt"
+printf '| sub/extra.txt | Extra |\n' >> "$fixture/sources/nested-member/MANIFEST.md"
+retar nested-member
+check_rule "archive member outside the root" \
+    "$fixture/archives/nested-member.tar.gz" 'sub/extra.txt'
+
+make_archive parent-member 200 4 4
+(cd "$fixture/sources/parent-member" && \
+    tar --transform='s|^\./|../|' -czf \
+    "$fixture/archives/parent-member.tar.gz" .)
+check_rule "archive member with a parent-directory segment" \
+    "$fixture/archives/parent-member.tar.gz" article.tex
+
+# The archive must compile with both engines; each failure names the engine.
+export STUB_PDFLATEX_FAIL=1
+make_archive compile-pdflatex 200 4 4
+check_rule "archive failing pdflatex" \
+    "$fixture/archives/compile-pdflatex.tar.gz" pdflatex
+unset STUB_PDFLATEX_FAIL
+
+export STUB_LUALATEX_FAIL=1
+make_archive compile-lualatex 200 4 4
+check_rule "archive failing lualatex" \
+    "$fixture/archives/compile-lualatex.tar.gz" lualatex
+unset STUB_LUALATEX_FAIL
 
 make_archive abstract-over 251 4 4
 check_rule "abstract over 250 words" \
