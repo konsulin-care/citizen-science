@@ -44,8 +44,8 @@ description = "Render a manuscript's cover letter when present; pass the manuscr
 depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh cover"
 
-[tasks.check-submission]
-description = "Check a rendered manuscript against the journal's length, citation-style and declaration rules; pass the manuscript directory relative to the repo root"
+[tasks."submission:check"]
+description = "Check a rendered submission archive against the journal's length, citation-style and declaration rules; pass the archive path"
 run = "sh src/shell/check-submission.sh"
 
 [tasks.build-submission]
