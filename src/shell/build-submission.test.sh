@@ -44,6 +44,7 @@ if [ "${BIBTEX_EXIT:-0}" -ne 0 ]; then
     exit "$BIBTEX_EXIT"
 fi
 printf '%% compiled bbl\n' > "${1}.bbl"
+printf 'This is BibTeX, Version 0.99e\n' > "${1}.blg"
 exit 0
 STUB
 chmod +x "$bin/bibtex"
@@ -249,6 +250,19 @@ if grep -qxF '% bbl' "$fixture/check/article.bbl"; then
 else
     printf 'ok - a stale manuscript article.bbl is never packaged\n'
 fi
+
+# bibtex leaves its synthesised aux and its own .blg beside the bbl.  Neither
+# may become a member: the gate compares MANIFEST.md to the member list
+# exactly, so a stray byproduct blocks publication.
+for byproduct in article.blg article.aux; do
+    if printf '%s\n' "$members" | grep -qxF "$byproduct"; then
+        printf 'not ok - the archive carries no %s\n' "$byproduct"
+        printf '  members: %s\n' "$members"
+        fail=1
+    else
+        printf 'ok - the archive carries no %s\n' "$byproduct"
+    fi
+done
 
 # The highlights reach the archive as one unwrapped line per bullet, the shape
 # check-submission.sh reads.

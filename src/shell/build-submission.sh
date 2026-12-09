@@ -153,7 +153,8 @@ prune_bibliography() {
 
 # compile_bibliography <bundle> <style> — compile article.bbl inside <bundle>
 # from the bundle's own article.bib.  The aux is written by hand because the
-# assembler must not run LaTeX, and it is removed again so it never becomes an
+# assembler must not run LaTeX.  Both byproducts bibtex leaves behind, that aux
+# and its own .blg log, are removed afterwards so only the bbl can become an
 # archive member.  Rendering leaves no article.bbl behind, so the archive
 # cannot depend on one.
 compile_bibliography() {
@@ -169,7 +170,7 @@ compile_bibliography() {
     if ! (cd "$bundle" && bibtex article) > "$tmp/bibtex.log" 2>&1; then
         fail "bibtex failed for article.bbl"
     fi
-    rm -f "$aux"
+    rm -f "$aux" "$bundle/article.blg"
     [ -s "$bundle/article.bbl" ] || fail "bibtex produced no article.bbl"
 }
 
