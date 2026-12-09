@@ -28,7 +28,12 @@ repeated measurement of the same people separates them [@bonanno2004a;
 are often assessed together. What is missing is time. Most studies are
 cross-sectional, taking both measurements at a single point, and one
 observation cannot tell recovery from chronic difficulty, or from never having
-been affected [@infurna2016].
+been affected [@infurna2016]. Trajectory studies exist, but mostly in
+high-income cohorts followed for years. Where such cohorts are thin, following
+the same people depends on relationships: on people staying in contact, on
+questions that matter to them, and on findings coming back to them.
+Community-embedded involvement is therefore often the practical way to measure
+a trajectory, not only the fairer one.
 
 Measurement is not the only thing that keeps this experience out of the record;
 so does what counts as knowledge. Long COVID is the clearest recent example of
@@ -73,16 +78,21 @@ personal strengths, and gave each participant personalised feedback in return
 research on distress and resilience more relevant, larger in scale and more
 reciprocal.
 
-Indonesia is ready for this approach but not yet familiar with it. In a
-nine-country study, 82.2% of Indonesian respondents had never heard of citizen
-science, yet 86.3% owned a smartphone and 91.6% had internet access; community
-support, including mental support, stood out as a way Indonesians wanted to
-contribute [@tan2024]. During the COVID-19 pandemic, grassroots groups began
-collecting and publishing health data themselves because official information
-was inadequate [@nadzir2020], and one such group documented health-worker
-deaths that no official source was counting [@ekawati2022]. The conditions for
-phone-based, citizen-centred mental health research exist; the practice does
-not yet.
+Indonesia is where such a design could start, if readiness is read carefully.
+In a nine-country study, 82.2% of Indonesian respondents had never heard of
+citizen science, yet 86.3% owned a smartphone and 91.6% had internet access;
+community support, including mental support, stood out as a way Indonesians
+wanted to contribute [@tan2024]. Read together, the figures point one way: the
+infrastructure for participation is in place, while the practice is
+unfamiliar. What is missing is awareness and structure, not devices or
+willingness. Readiness in Indonesia is material and motivational rather than
+conceptual, and the survey describes the connected part of the population
+rather than the country as a whole. During the COVID-19 pandemic, grassroots
+groups began collecting and publishing health data themselves because official
+information was inadequate [@nadzir2020], and one such group documented
+health-worker deaths that no official source was counting [@ekawati2022]. The
+conditions for phone-based, citizen-centred mental health research exist; the
+practice does not yet.
 
 The evidence base for that practice has three gaps. First, all nine studies in
 the systematic review of citizen science in mental health were conducted in
