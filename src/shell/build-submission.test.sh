@@ -93,7 +93,7 @@ point\item A second fixture highlight
 \item A third fixture highlight
 \item A fourth fixture highlight\item A fifth fixture highlight
 \end{highlights}
-Body text \citep{alpha2020}.
+Body text \citep{alpha2020, beta2021}.
 \bibliographystyle{elsarticle-num-names}
 \bibliography{../references.bib}
 \end{document}
@@ -116,6 +116,18 @@ TEX
   author = {Author, A.},
   title  = {A fixture reference},
   year   = {2020}
+}
+@article{beta2021,
+  author = {Second, B.},
+  title  = {A cited fixture reference},
+  note   = {Contact for the data request:
+first.author@example.org and second.author@example.org},
+  year   = {2021}
+}
+@article{orphan2021,
+  author = {Nobody, N.},
+  title  = {An uncited pool reference},
+  year   = {2021}
 }
 BIB
 }
@@ -252,6 +264,41 @@ if grep -qxF '| highlights.txt | Highlights |' "$fixture/check/MANIFEST.md"; the
 else
     printf 'not ok - MANIFEST.md lists highlights.txt as Highlights\n'
     printf '  MANIFEST.md: %s\n' "$(cat "$fixture/check/MANIFEST.md")"
+    fail=1
+fi
+
+# --- Case: the archive bibliography carries only the cited records ------
+# The pool is shared with other papers, so pruning happens in the bundle:
+# cited records survive, uncited pool records do not, and a field value whose
+# continuation line carries an @ is not mistaken for a record start.
+cited_bib=$fixture/check/article.bib
+if grep -qF '@article{alpha2020,' "$cited_bib" &&
+    grep -qF '@article{beta2021,' "$cited_bib"; then
+    printf 'ok - the archive bibliography keeps every cited record\n'
+else
+    printf 'not ok - the archive bibliography keeps every cited record\n'
+    printf '  article.bib: %s\n' "$(cat "$cited_bib")"
+    fail=1
+fi
+if grep -qF 'orphan2021' "$cited_bib"; then
+    printf 'not ok - the archive bibliography drops an uncited pool record\n'
+    fail=1
+else
+    printf 'ok - the archive bibliography drops an uncited pool record\n'
+fi
+if grep -qF 'first.author@example.org and second.author@example.org},' \
+    "$cited_bib" &&
+    grep -qF 'year   = {2021' "$cited_bib"; then
+    printf 'ok - a record with an @ in a field value survives intact\n'
+else
+    printf 'not ok - a record with an @ in a field value survives intact\n'
+    printf '  article.bib: %s\n' "$(cat "$cited_bib")"
+    fail=1
+fi
+if grep -qF '@article{orphan2021,' "$fixture/root/manuscripts/references.bib"; then
+    printf 'ok - the repository pool keeps its uncited record\n'
+else
+    printf 'not ok - the repository pool keeps its uncited record\n'
     fail=1
 fi
 

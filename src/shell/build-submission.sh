@@ -13,13 +13,14 @@
 # directory and publishes the archive last.
 #
 # Members, all at the archive root, are article.tex with its bibliography
-# rewritten to a local article.bib, the LaTeX class file, the author-year
-# bibliography style, article.bbl compiled from article.bib, article.pdf,
-# highlights.txt extracted from the rendered highlight bullets, and the
-# optional supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.
-# An optional PDF is included only when its source exists (supplementary.qmd,
-# cover-letter.md, graphical-abstract.tex); a stale PDF alone never qualifies.
-# MANIFEST.md maps every member to an Editorial Manager item type.
+# rewritten to a local article.bib pruned to the cited entries, the LaTeX class
+# file, the author-year bibliography style, article.bbl compiled from
+# article.bib, article.pdf, highlights.txt extracted from the rendered
+# highlight bullets, and the optional supplementary.pdf, cover-letter.pdf and
+# graphical-abstract.pdf.  An optional PDF is included only when its source
+# exists (supplementary.qmd, cover-letter.md, graphical-abstract.tex); a stale
+# PDF alone never qualifies.  MANIFEST.md maps every member to an Editorial
+# Manager item type.
 #
 # Exit status: 0 when the archive is written, otherwise 1.
 
@@ -108,6 +109,46 @@ cite_keys_from_rendered() {
             }
         }
     }' "$1"
+}
+
+# prune_bibliography <file> <cited-keys> — print <file> with only the entry
+# records whose key is listed in <cited-keys>.  Non-entry records (@comment,
+# @string, @preamble) and any text outside a record are kept verbatim.  A
+# record only starts on a line that opens with @type{key, so an @ inside a
+# field value, on a wrapped continuation line, is never mistaken for one.
+prune_bibliography() {
+    awk -v keys="$2" '
+        BEGIN {
+            while ((getline key < keys) > 0) cited[key] = 1
+            close(keys)
+        }
+        /^[ \t]*@/ {
+            if (open) {
+                if (keep) print record
+            }
+            open = 1
+            keep = 1
+            record = $0
+            if ($0 ~ /^[ \t]*@[ \t]*(comment|string|preamble)[ \t]*[\{\(]/) next
+            if ($0 ~ /^[ \t]*@[ \t]*[A-Za-z]+[ \t]*[\{\(][ \t]*[^,]+[ \t]*,/) {
+                key = $0
+                sub(/^[ \t]*@[ \t]*[A-Za-z]+[ \t]*[\{\(][ \t]*/, "", key)
+                sub(/[ \t]*,.*$/, "", key)
+                keep = (key in cited)
+            }
+            next
+        }
+        {
+            if (open) {
+                record = record "\n" $0
+            } else {
+                print $0
+            }
+        }
+        END {
+            if (open && keep) print record
+        }
+    ' "$1"
 }
 
 # compile_bibliography <bundle> <style> — compile article.bbl inside <bundle>
@@ -223,6 +264,13 @@ for name in $(bibliography_entries "$bundle/article.tex"); do
 done
 [ "$entries" -gt 0 ] || fail "article.tex declares no \\bibliography"
 [ -s "$bundle/article.bib" ] || fail "article.bib is empty for $id"
+
+# The declared pool is shared with other papers, so the archive carries only
+# the records this article cites.  The pool files themselves are never touched.
+cite_keys_from_rendered "$bundle/article.tex" | sort -u > "$tmp/cited-keys"
+prune_bibliography "$bundle/article.bib" "$tmp/cited-keys" > "$tmp/article.bib"
+mv "$tmp/article.bib" "$bundle/article.bib"
+[ -s "$bundle/article.bib" ] || fail "no cited bibliography entry for $id"
 
 sed \
     -e 's|\\bibliographystyle{[^}]*}|\\bibliographystyle{'"$style"'}|' \
