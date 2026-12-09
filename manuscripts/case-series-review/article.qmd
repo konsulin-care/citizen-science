@@ -4,6 +4,14 @@ metadata-files:
 - _abstract.yml
 - _frontmatter.yml
 bibliography: ../references.bib
+# The graphical abstract is this manuscript's build input, so the include lives
+# here and not in the project _quarto.yml: a manuscript without a graphical
+# abstract is not made to need graphical-abstract.pdf.
+format:
+  elsevier-pdf:
+    journal:
+      graphical-abstract: |
+        \includegraphics[width=\textwidth]{graphical-abstract.pdf}
 ---
 
 {{< include blocks/_introduction.qmd >}}

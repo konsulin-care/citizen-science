@@ -8,8 +8,6 @@ format:
       name: SSM - Mental Health
       formatting: preprint
       cite-style: authoryear
-      graphical-abstract: |
-        \includegraphics[width=\textwidth]{graphical-abstract.pdf}
       highlights:
         - "An 18-item appraisal framework scores citizen involvement in mental health research"
         - "Only two of eight cases involved citizens at every stage of research"
