@@ -1,16 +1,7 @@
 # Introduction {#sec-introduction .deo-introduction}
 
-Long COVID is the clearest recent example of collective experience becoming
-evidence. Patients named and documented the condition through online
-communities, and within months it moved from social media into clinical and
-policy channels, before most formal studies had begun [@callard2021]. Such
-knowledge is easily dismissed. Leaving people out of how knowledge about their
-own experience is produced has been described as epistemic injustice, a harm
-done to someone in their capacity as a knower [@okoroji2023]. This review
-starts from the claim that collective experience of distress is evidence
-awaiting structure.
-
-Most of that experience never reaches health services. Globally, the COVID-19
+Stress, depression, anxiety and burnout are widely shared, and most of the
+experience of them never reaches health services. Globally, the COVID-19
 pandemic was associated with an estimated 53.2 million additional cases of
 major depressive disorder (an increase of 27.6%) and 76.2 million additional
 cases of anxiety disorders (an increase of 25.6%) in 2020 alone
@@ -25,10 +16,24 @@ Malaysia, the Philippines and Singapore reported high or very high burnout in
 2022 [@abdulaziz2024], and a meta-analysis estimated burnout in 39% of the
 public health workforce worldwide [@nagarajan2024]. A national survey of 3,629
 Indonesian healthcare workers likewise found burnout syndrome in 37.5%
-[@lamuri2023]. Resilience, the capacity to cope and recover, is rarely
-measured alongside distress, so what helps people stay well is even less
-visible than what harms them. Service data therefore describe only a small,
-unrepresentative part of the problem.
+[@lamuri2023]. Service data therefore describe only a small, unrepresentative
+part of the problem.
+
+Resilience, the capacity to cope and recover, is rarely measured alongside
+distress, so what helps people stay well is even less visible than what harms
+them.
+
+Measurement is not the only thing that keeps this experience out of the record;
+so does what counts as knowledge. Long COVID is the clearest recent example of
+collective experience becoming evidence. Patients named and documented the
+condition through online communities, and within months it moved from social
+media into clinical and policy channels, before most formal studies had begun
+[@callard2021]. Such knowledge is easily dismissed. Leaving people out of how
+knowledge about their own experience is produced has been described as
+epistemic injustice, a harm done to someone in their capacity as a knower
+[@okoroji2023]. This review starts from the claim that collective experience of
+distress is evidence awaiting structure, provided that the people who hold it
+are partners in producing it.
 
 Conventional research is poorly placed to fill this gap. Questions are usually
 chosen by researchers or institutions, and members of the public take part
