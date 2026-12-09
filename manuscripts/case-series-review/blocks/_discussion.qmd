@@ -1,17 +1,18 @@
 # Discussion {#sec-discussion .deo-discussion}
 
-Citizen involvement changed the research more readily than it changed
-decisions. In our sources, documented use of findings by
-decision-makers was scarce, even in the two founder-led cases. LaporCovid-19's
-advocacy contributed to the withdrawal of a self-funded vaccination plan, but
-its data challenged official figures [@laporcovid2021]. Findings from the
-Patient-Led Research Collaborative drew attention, but we found no documented
-route into decisions. The only case with documented use was the Indonesian Red
-Cross community-based surveillance, whose alerts were fed into the national
-early-warning system [@ifrc2021]. Its volunteers, however, only reported to a
-protocol designed by others. These cases suggest a trade-off, where working
-inside government systems kept citizens at the reporting stage, while
-independent leadership by the founding group left its relationship with
+The transferable output of this review is the 18-item framework, and the three
+conditions below are what it implies for practice. Citizen involvement changed
+the research more readily than it changed decisions. In our sources, documented
+use of findings by decision-makers was scarce, even in the two founder-led
+cases. LaporCovid-19's advocacy contributed to the withdrawal of a self-funded
+vaccination plan, but its data challenged official figures [@laporcovid2021].
+Findings from the Patient-Led Research Collaborative drew attention, but we
+found no documented route into decisions. The only case with documented use was
+the Indonesian Red Cross community-based surveillance, whose alerts were fed
+into the national early-warning system [@ifrc2021]. Its volunteers, however,
+only reported to a protocol designed by others. These cases suggest a trade-off,
+where working inside government systems kept citizens at the reporting stage,
+while independent leadership by the founding group left its relationship with
 government contested. No case clearly combined citizen leadership with
 documented use of findings. The three conditions below are synthesized from the
 cases and have not been tested. They bear on a practical problem: how can
@@ -153,7 +154,10 @@ independent second coding, did not take place, and the steps taken to keep the
 scoring auditable are described in the Methods. Finally, we found no Indonesian
 citizen science project focused on mental health. This may reflect a true
 absence or the limits of our search, and the Indonesian recommendations
-therefore draw on benchmarks from other fields and countries.
+therefore draw on benchmarks from other fields and countries. The readiness
+argument for Indonesia likewise rests on a single nine-country survey that
+describes the connected part of the population, so readiness there is potential
+rather than documented practice.
 
 Notwithstanding these limitations, the review has several merits. All cases were
 scored on one common framework, with rules fixed before scoring, and each score
