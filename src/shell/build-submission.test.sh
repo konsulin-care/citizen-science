@@ -16,12 +16,16 @@ trap 'rm -rf "$fixture"' EXIT INT TERM
 
 script=src/shell/build-submission.sh
 bin=$fixture/bin
+bibtex_log=$fixture/bibtex.log
 fail=0
 
 mkdir -p "$bin"
 
 # Rendering tools must not run; each stub fails if the assembler calls it.
-for tool in mise quarto pdflatex lualatex bibtex; do
+# bibtex is the one exception: the assembler compiles the bibliography itself,
+# so its stub records the call and writes a bbl distinguishable from the
+# pre-rendered one in the manuscript fixture.
+for tool in mise quarto pdflatex lualatex; do
     cat > "$bin/$tool" <<'STUB'
 #!/bin/sh
 printf 'unexpected render tool: %s\n' "$0" >&2
@@ -29,6 +33,19 @@ exit 99
 STUB
     chmod +x "$bin/$tool"
 done
+
+cat > "$bin/bibtex" <<'STUB'
+#!/bin/sh
+printf 'bibtex %s\n' "$*" >> "$BIBTEX_LOG"
+printf 'cwd %s\n' "$(pwd)" >> "$BIBTEX_LOG"
+if [ "${BIBTEX_EXIT:-0}" -ne 0 ]; then
+    printf 'bibtex: stub failure\n' >&2
+    exit "$BIBTEX_EXIT"
+fi
+printf '%% compiled bbl\n' > "${1}.bbl"
+exit 0
+STUB
+chmod +x "$bin/bibtex"
 
 # check <name> <expected> <actual>
 check() {
@@ -125,7 +142,9 @@ extract_to() {
 # run_build <manuscript> <archive> — run the assembler with only the fixture
 # rendering stubs on PATH, capturing status and output.
 run_build() {
-    PATH="$bin:$PATH" sh "$script" "$1" "$2" \
+    : > "$bibtex_log"
+    PATH="$bin:$PATH" BIBTEX_LOG="$bibtex_log" BIBTEX_EXIT="${BIBTEX_EXIT:-0}" \
+        sh "$script" "$1" "$2" \
         > "$fixture/stdout" 2> "$fixture/stderr"
     status=$?
 }
@@ -200,6 +219,53 @@ else
     printf 'not ok - leaves the caller staging directory alone\n'
     fail=1
 fi
+
+# The archive bbl must be the one bibtex compiled in the bundle, never the
+# pre-rendered article.bbl the manuscript directory still carries.
+check "packages the bbl bibtex compiled in the bundle" \
+    '% compiled bbl' "$(cat "$fixture/check/article.bbl")"
+if grep -qxF '% bbl' "$fixture/check/article.bbl"; then
+    printf 'not ok - a stale manuscript article.bbl is never packaged\n'
+    fail=1
+else
+    printf 'ok - a stale manuscript article.bbl is never packaged\n'
+fi
+
+# A manuscript directory with no article.bbl at all must still assemble: the
+# renderer deletes the bbl it compiled, so requiring one would deadlock.
+mv "$manuscript/article.bbl" "$fixture/article.bbl.saved"
+no_bbl_archive=$fixture/archives/no-bbl.tar.gz
+run_build "$manuscript" "$no_bbl_archive"
+check "a manuscript without article.bbl still assembles" 0 "$status"
+if [ -f "$no_bbl_archive" ]; then
+    extract_to "$no_bbl_archive" "$fixture/no-bbl"
+    check "the bundle supplies article.bbl without a manuscript copy" \
+        '% compiled bbl' "$(cat "$fixture/no-bbl/article.bbl")"
+else
+    printf 'not ok - a manuscript without article.bbl still writes an archive\n'
+    fail=1
+fi
+mv "$fixture/article.bbl.saved" "$manuscript/article.bbl"
+
+# A failing bibtex fails the run, names the artifact and writes no archive.
+BIBTEX_EXIT=1
+failed_archive=$fixture/archives/bibtex-failed.tar.gz
+run_build "$manuscript" "$failed_archive"
+expect_fail "a failing bibtex fails the run"
+if grep -q 'article.bbl' "$fixture/stderr"; then
+    printf 'ok - a failing bibtex names article.bbl\n'
+else
+    printf 'not ok - a failing bibtex names article.bbl\n'
+    printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
+    fail=1
+fi
+if [ -f "$failed_archive" ]; then
+    printf 'not ok - a failing bibtex writes no archive\n'
+    fail=1
+else
+    printf 'ok - a failing bibtex writes no archive\n'
+fi
+BIBTEX_EXIT=0
 
 # Remove the optional sources but keep their stale rendered PDFs.  The second
 # archive must carry neither the PDFs nor their MANIFEST rows.

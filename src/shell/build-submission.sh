@@ -7,15 +7,16 @@
 #   $3   optional repo root override (used by tests); defaults to the repo
 #        inferred from this script's location
 #
-# The assembler only packages existing render output.  It never renders,
-# checks or stages a manuscript: the caller renders first, checks the archive
-# under its own staging directory and publishes the archive last.
+# The assembler packages existing render output and compiles the bibliography
+# inside its own bundle: it never runs LaTeX, checks nothing and stages
+# nothing.  The caller renders first, checks the archive under its own staging
+# directory and publishes the archive last.
 #
 # Members, all at the archive root, are article.tex with its bibliography
 # rewritten to a local article.bib, the LaTeX class file, the author-year
-# bibliography style, article.bbl, article.pdf, and the optional
-# supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.  An optional
-# PDF is included only when its source exists (supplementary.qmd,
+# bibliography style, article.bbl compiled from article.bib, article.pdf, and
+# the optional supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.
+# An optional PDF is included only when its source exists (supplementary.qmd,
 # cover-letter.md, graphical-abstract.tex); a stale PDF alone never qualifies.
 # MANIFEST.md maps every member to an Editorial Manager item type.
 #
@@ -88,6 +89,48 @@ author_year_style() {
     done
 }
 
+# cite_keys_from_rendered <file> — print every \cite-family key in <file>, one
+# per line.  Mirrors the extractor in check-submission.sh.
+cite_keys_from_rendered() {
+    [ -f "${1:-}" ] || return 0
+    awk '{
+        line = $0
+        while (match(line, /\\cite[a-zA-Z]*\*?(\[[^]]*\])*\{[^}]*\}/)) {
+            call = substr(line, RSTART, RLENGTH)
+            line = substr(line, RSTART + RLENGTH)
+            sub(/^\\cite[a-zA-Z]*\*?(\[[^]]*\])*\{/, "", call)
+            sub(/\}$/, "", call)
+            count = split(call, parts, ",")
+            for (i = 1; i <= count; i++) {
+                gsub(/^[ \t]+|[ \t]+$/, "", parts[i])
+                if (parts[i] != "" && parts[i] != "*") print parts[i]
+            }
+        }
+    }' "$1"
+}
+
+# compile_bibliography <bundle> <style> — compile article.bbl inside <bundle>
+# from the bundle's own article.bib.  The aux is written by hand because the
+# assembler must not run LaTeX, and it is removed again so it never becomes an
+# archive member.  Rendering leaves no article.bbl behind, so the archive
+# cannot depend on one.
+compile_bibliography() {
+    bundle=$1
+    style=$2
+    aux=$bundle/article.aux
+    : > "$aux"
+    for key in $(cite_keys_from_rendered "$bundle/article.tex" | sort -u); do
+        printf '\\citation{%s}\n' "$key" >> "$aux"
+    done
+    printf '\\bibdata{article.bib}\n' >> "$aux"
+    printf '\\bibstyle{%s}\n' "$style" >> "$aux"
+    if ! (cd "$bundle" && bibtex article) > "$tmp/bibtex.log" 2>&1; then
+        fail "bibtex failed for article.bbl"
+    fi
+    rm -f "$aux"
+    [ -s "$bundle/article.bbl" ] || fail "bibtex produced no article.bbl"
+}
+
 # has_source <component> — succeed when the component's authored source exists.
 # Membership follows the source, never a leftover rendered PDF.
 has_source() {
@@ -118,11 +161,8 @@ manifest_row() {
 
 [ -f "$manuscript/article.tex" ] || fail "no article.tex in $manuscript"
 [ -f "$manuscript/article.pdf" ] || fail "no article.pdf in $manuscript"
-[ -f "$manuscript/article.bbl" ] ||
-    fail "no article.bbl in $manuscript; render the manuscript first"
 
 cp "$manuscript/article.tex" "$bundle/article.tex"
-cp "$manuscript/article.bbl" "$bundle/article.bbl"
 cp "$manuscript/article.pdf" "$bundle/article.pdf"
 
 class=$(document_class "$bundle/article.tex")
@@ -170,6 +210,8 @@ mv "$bundle/article.tex.tmp" "$bundle/article.tex"
 if ! grep -Fq '\bibliography{article.bib}' "$bundle/article.tex"; then
     fail "failed to rewrite the bibliography path in article.tex"
 fi
+
+compile_bibliography "$bundle" "$style"
 
 if has_source supplementary; then
     [ -f "$manuscript/supplementary.pdf" ] ||
