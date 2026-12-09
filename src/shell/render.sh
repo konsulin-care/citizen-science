@@ -6,13 +6,14 @@
 #   <manuscript>     manuscript directory, for example manuscripts/<id>
 #   --dry-run        resolve presence and print the plan without running a tool
 #
-# Components are rendered in the fixed order article, supplementary, graphic,
-# cover.  article.qmd is mandatory; its absence is an error.  An absent
-# optional component is reported with one `[render] info:` line and skipped.
-# Every present component writes its full tool output to
-# <manuscript>/build/logs/<component>.log and prints one `[render] <component>`
-# status line.  The first failure prints the last 20 lines of that log and
-# stops the run, so a half-rendered manuscript never looks complete.
+# Components are rendered in dependency order: graphic, article,
+# supplementary, cover.  The graphical abstract is a build input of the article
+# (the Elsevier journal config embeds graphical-abstract.pdf), so it renders
+# first and the article always sees a fresh copy.  article.qmd is mandatory;
+# its absence is an error.  An absent optional component is reported with one
+# `[render] info:` line and skipped.  An article render without the compiled
+# graphical abstract is refused before any tool runs, so a missing include
+# never costs a TeX package update.
 #
 # Rendering is sequential on purpose: concurrent `quarto render` runs share the
 # project cache and race.
@@ -29,7 +30,9 @@ fail() {
 }
 
 usage='usage: sh src/shell/render.sh [--dry-run] [all|article|supplementary|graphic|cover] <manuscript directory>'
-components='article supplementary graphic cover'
+components='graphic article supplementary cover'
+
+graphical_abstract_error='article needs graphical-abstract.pdf; run the graphical-abstract component first'
 
 dry_run=no
 component=
@@ -116,6 +119,12 @@ source_for() {
     return 0
 }
 
+# has_graphic_source — succeed when the manuscript carries a graphical
+# abstract source, the same presence rule build-submission.sh uses.
+has_graphic_source() {
+    [ -n "$(source_for graphic)" ]
+}
+
 # compile_tex <file> <build-dir> <pdf-stem> — compile <file> with lualatex into
 # <build-dir> and copy the resulting PDF to <pdf-stem>.pdf beside the
 # manuscript.  Runs from the manuscript directory.  The status is the
@@ -190,6 +199,13 @@ for name in $components; do
     if [ "$dry_run" = yes ]; then
         printf '[render] %s\n' "$name"
     else
+        # The article embeds graphical-abstract.pdf, so refuse it early when
+        # the graphic component did not leave one behind.
+        if [ "$name" = article ] &&
+            has_graphic_source &&
+            [ ! -f "$manuscript/graphical-abstract.pdf" ]; then
+            fail "$graphical_abstract_error"
+        fi
         run_component "$name" "$source"
     fi
 done

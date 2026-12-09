@@ -168,20 +168,21 @@ count_line "single cover request reports the cover" \
 count_line "single cover request ignores supplementary" \
     '[render] info: supplementary is not found' 0
 
-# --- Case 3: components run in the fixed order --------------------------
+# --- Case 3: components run in dependency order -------------------------
+# The graphical abstract is a build input of the article, so it goes first.
 make_manuscript complete article supplementary graphic cover
 run_render --dry-run "$fixture/complete"
 check "complete manuscript exits 0" 0 "$status"
-check "dry run lists components in the fixed order" \
-    'article supplementary graphic cover' \
+check "dry run lists components in dependency order" \
+    'graphic article supplementary cover' \
     "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
 check "complete dry run invokes no tool" "" "$(cat "$stub_log")"
 
 # --- Case 4: a real run writes one log per component --------------------
 run_render "$fixture/complete"
 check "complete render exits 0" 0 "$status"
-check "real run lists components in the fixed order" \
-    'article supplementary graphic cover' \
+check "real run lists components in dependency order" \
+    'graphic article supplementary cover' \
     "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
 
 for component in article supplementary graphic cover; do
@@ -201,14 +202,33 @@ else
     fail=1
 fi
 
-# --- Case 5: the first failure stops the run with the log tail ----------
-STUB_FAIL=supplementary.qmd
+# --- Case 5: an article-only run refuses a missing graphical abstract ---
+# Dependency order means a full run always has the PDF before the article
+# needs it; an article-only run does not, so it stops instead of letting
+# lualatex spend a TinyTeX package update on the missing file.
+make_manuscript unrendered-graphic article graphic
+run_render article "$fixture/unrendered-graphic"
+expect_fail "an article without its graphical abstract PDF exits 1"
+contains "the missing graphical abstract PDF is named" \
+    '[render] error: article needs graphical-abstract.pdf; run the graphical-abstract component first'
+check "the missing graphical abstract PDF calls no tool" "" "$(cat "$stub_log")"
+
+# --- Case 6: the first failure stops the run with the log tail ----------
+# Graphic-first means a failing article proves both halves of the rule: the
+# components before it ran, the components after it did not.
+STUB_FAIL=article.qmd
 run_render "$fixture/complete"
 expect_fail "a failing component fails the run"
 contains "a failing component reports its failure" \
-    '[render] error: supplementary failed'
+    '[render] error: article failed'
 contains "a failing component prints its log tail" 'stub failure line 24'
 if grep -q '^lualatex ' "$stub_log"; then
+    printf 'ok - a failure keeps the components that already ran\n'
+else
+    printf 'not ok - a failure keeps the components that already ran\n'
+    fail=1
+fi
+if grep -q 'supplementary.qmd\|cover-letter.md' "$stub_log"; then
     printf 'not ok - a failure skips the remaining components\n'
     fail=1
 else
@@ -223,12 +243,12 @@ expect_fail "a failing lualatex fails the graphic component"
 contains "a failing lualatex reports the graphic" '[render] error: graphic failed'
 STUB_EXIT=0
 
-# --- Case 6: the manuscript path tolerates a trailing slash -------------
+# --- Case 7: the manuscript path tolerates a trailing slash -------------
 run_render --dry-run "$fixture/article-only/"
 check "a trailing slash is stripped" 0 "$status"
 contains "a trailing slash still plans the article" '[render] article'
 
-# --- Case 7: mise registers the render family ---------------------------
+# --- Case 8: mise registers the render family ---------------------------
 for task in render 'render:article' 'render:supplementary' 'render:graphic' 'render:cover'; do
     if grep -qxF "[tasks.\"$task\"]" mise.toml || grep -qxF "[tasks.$task]" mise.toml; then
         printf 'ok - mise registers %s\n' "$task"
