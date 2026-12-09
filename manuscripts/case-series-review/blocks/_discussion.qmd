@@ -107,9 +107,14 @@ respondents identified community support, including mental support, as a way the
 wanted to contribute [@tan2024]. Before data collection, projects should obtain
 opt-in, study-specific consent. Where feasible, they should also agree with a
 named institutional counterpart how the findings might be used. Results should
-then be returned to participants in a usable form. The study should be evaluated
-and reported against the 18 items, so readers can judge how it was run and
-whose experience it represents. Indonesia has a channel to build on in lay
+then be returned to participants in a usable form. Because resilience is a
+trajectory, one wave is not enough: consent should cover re-contact, and the
+same people should be asked again after the baseline. Returning results to
+participants is what makes that re-contact possible, and in our cases it was
+documented in only one of the eight, so the ethical gap and the methodological
+gap are the same gap. The study should be evaluated and reported against the
+18 items, so readers can judge how it was run and whose experience it
+represents. Indonesia has a channel to build on in lay
 mental health cadres. Evaluations of their training, however, have not measured
 outcomes for patients or communities, and support for volunteers appears uneven
 [@susanti2024; @sitorukmi2025]. Within this series, Paper 2 develops the consent
