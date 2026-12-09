@@ -100,14 +100,15 @@ high-income countries [@todowede2023]. Second, the same review found that
 studies rarely reported feedback to citizen scientists and none reported making
 their data publicly available, so it is hard to judge how projects were
 actually run [@todowede2023]. Third, failures are rarely written up, which
-biases lessons toward success. This review addresses these gaps by comparing
-successful and failed cases on a single scoring framework. It asks three
-questions: (1) What does citizen involvement look like at each stage of
-research, from choosing the question to acting on findings? (2) Which
-initiatives in Indonesia and elsewhere have done this, and what happened? (3)
-What do these cases teach for building citizen-centred mental health research?
-It is the first paper in a series: its lessons inform a set of principles for
-research-ready health data (Paper 2), an assessment of an open-source research
-platform against those principles (Paper 3), and a baseline study of
-depression, anxiety, burnout, resilience and functioning among adults in three
-Indonesian cities (Paper 4).
+biases lessons toward success. This narrative review compares successful and
+failed cases on one 18-item scoring framework, so that each practice can be
+appraised and reported explicitly. It asks three questions: (1) What does
+citizen involvement look like at each stage of research, from choosing the
+question to acting on findings? (2) Which initiatives in Indonesia and
+elsewhere have done this, and what happened? (3) What do these cases teach for
+building citizen-centred mental health research? It is the first paper in a
+series: its lessons inform a set of principles for research-ready health data
+(Paper 2), an assessment of an open-source research platform against those
+principles (Paper 3), and a baseline study of depression, anxiety, burnout,
+resilience and functioning among adults in three Indonesian cities (Paper 4),
+the first wave of a repeated-measures design.
