@@ -19,9 +19,16 @@ Indonesian healthcare workers likewise found burnout syndrome in 37.5%
 [@lamuri2023]. Service data therefore describe only a small, unrepresentative
 part of the problem.
 
-Resilience, the capacity to cope and recover, is rarely measured alongside
-distress, so what helps people stay well is even less visible than what harms
-them.
+Resilience is better understood as a dynamic adaptive trajectory than as a
+fixed capacity to cope and recover [@masten2014; @bonanno2012; @kalisch2017].
+It is defined by what happens before, during and after adversity: staying
+well, recovering, or deteriorating are different trajectories, and only
+repeated measurement of the same people separates them [@bonanno2004a;
+@infurna2018]. Resilience has not gone unmeasured alongside distress; the two
+are often assessed together. What is missing is time. Most studies are
+cross-sectional, taking both measurements at a single point, and one
+observation cannot tell recovery from chronic difficulty, or from never having
+been affected [@infurna2016].
 
 Measurement is not the only thing that keeps this experience out of the record;
 so does what counts as knowledge. Long COVID is the clearest recent example of
