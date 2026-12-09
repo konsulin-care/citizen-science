@@ -14,8 +14,9 @@
 #
 # Members, all at the archive root, are article.tex with its bibliography
 # rewritten to a local article.bib, the LaTeX class file, the author-year
-# bibliography style, article.bbl compiled from article.bib, article.pdf, and
-# the optional supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.
+# bibliography style, article.bbl compiled from article.bib, article.pdf,
+# highlights.txt extracted from the rendered highlight bullets, and the
+# optional supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.
 # An optional PDF is included only when its source exists (supplementary.qmd,
 # cover-letter.md, graphical-abstract.tex); a stale PDF alone never qualifies.
 # MANIFEST.md maps every member to an Editorial Manager item type.
@@ -131,6 +132,27 @@ compile_bibliography() {
     [ -s "$bundle/article.bbl" ] || fail "bibtex produced no article.bbl"
 }
 
+# highlights_from_rendered <file> — print each highlight bullet in <file>, one
+# per line, dropping the \item markers and joining the hard-wrapped lines.  The
+# rendered block puts \item inline inside text that wraps, for example
+# "\begin{highlights}\item First bullet that wraps" followed by
+# "across lines\item Second bullet\end{highlights}".
+highlights_from_rendered() {
+    [ -f "${1:-}" ] || return 0
+    awk '
+        /\\begin\{highlights\}/ { inside = 1; next }
+        /\\end\{highlights\}/ { inside = 0; next }
+        inside { block = block " " $0 }
+        END {
+            gsub(/[ \t\r\n]+/, " ", block)
+            gsub(/ *\\item */, "\n", block)
+            print block
+        }
+    ' "$1" |
+        sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' |
+        awk 'NF'
+}
+
 # has_source <component> — succeed when the component's authored source exists.
 # Membership follows the source, never a leftover rendered PDF.
 has_source() {
@@ -213,6 +235,11 @@ fi
 
 compile_bibliography "$bundle" "$style"
 
+# The gate always wants three to five bullets, so a manuscript without a
+# highlights block fails here, where the error can name its source.
+highlights_from_rendered "$bundle/article.tex" > "$bundle/highlights.txt"
+[ -s "$bundle/highlights.txt" ] || fail "article.tex declares no highlights"
+
 if has_source supplementary; then
     [ -f "$manuscript/supplementary.pdf" ] ||
         fail "supplementary.qmd exists but supplementary.pdf is missing"
@@ -241,6 +268,7 @@ fi
     manifest_row article.bib 'Bibliography'
     manifest_row article.bbl 'Bibliography (compiled)'
     manifest_row article.pdf 'Manuscript'
+    manifest_row highlights.txt 'Highlights'
     [ -f "$bundle/supplementary.pdf" ] &&
         manifest_row supplementary.pdf 'Supplementary material'
     [ -f "$bundle/cover-letter.pdf" ] &&

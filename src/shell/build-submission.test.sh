@@ -2,10 +2,11 @@
 # Fixture-based test suite for build-submission.sh.
 #
 # A fixture holds an already-rendered manuscript directory: article.tex with a
-# parent-directory bibliography path and a numbered style, the author-year
-# .bst, the class file, article.bbl and article.pdf plus the three optional
-# component PDFs.  Stubs for every rendering tool fail loudly if invoked, so
-# the suite proves the assembler only packages and never renders or checks.
+# parent-directory bibliography path, a hard-wrapped highlights block and a
+# numbered style, the author-year .bst, the class file, article.bbl and
+# article.pdf plus the three optional component PDFs.  Stubs for every
+# rendering tool fail loudly if invoked, so the suite proves the assembler only
+# packages and never renders or checks; bibtex is the one tool it does run.
 # A second run removes the optional sources while leaving their PDFs behind to
 # prove that membership follows the source, never a stale output file.
 
@@ -86,6 +87,12 @@ QMD
 \documentclass[
   preprint]{elsarticle}
 \begin{document}
+\begin{highlights}
+\item A first fixture highlight that runs past the wrap
+point\item A second fixture highlight
+\item A third fixture highlight
+\item A fourth fixture highlight\item A fifth fixture highlight
+\end{highlights}
 Body text \citep{alpha2020}.
 \bibliographystyle{elsarticle-num-names}
 \bibliography{../references.bib}
@@ -230,6 +237,47 @@ if grep -qxF '% bbl' "$fixture/check/article.bbl"; then
 else
     printf 'ok - a stale manuscript article.bbl is never packaged\n'
 fi
+
+# The highlights reach the archive as one unwrapped line per bullet, the shape
+# check-submission.sh reads.
+expected_highlights='A first fixture highlight that runs past the wrap point
+A second fixture highlight
+A third fixture highlight
+A fourth fixture highlight
+A fifth fixture highlight'
+check "packages highlights.txt unwrapped from the rendered block" \
+    "$expected_highlights" "$(cat "$fixture/check/highlights.txt")"
+if grep -qxF '| highlights.txt | Highlights |' "$fixture/check/MANIFEST.md"; then
+    printf 'ok - MANIFEST.md lists highlights.txt as Highlights\n'
+else
+    printf 'not ok - MANIFEST.md lists highlights.txt as Highlights\n'
+    printf '  MANIFEST.md: %s\n' "$(cat "$fixture/check/MANIFEST.md")"
+    fail=1
+fi
+
+# --- Case: an article without a highlights block cannot be assembled ----
+# The gate always wants three to five bullets, so a missing block fails here,
+# where the message can name the source, rather than at the check stage.
+cp "$manuscript/article.tex" "$fixture/article.tex.with-highlights"
+sed -e '/\\begin{highlights}/,/\\end{highlights}/d' \
+    "$fixture/article.tex.with-highlights" > "$manuscript/article.tex"
+no_highlights_archive=$fixture/archives/no-highlights.tar.gz
+run_build "$manuscript" "$no_highlights_archive"
+expect_fail "an article without highlights fails the run"
+if grep -q 'highlights' "$fixture/stderr"; then
+    printf 'ok - a missing highlights block names highlights\n'
+else
+    printf 'not ok - a missing highlights block names highlights\n'
+    printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
+    fail=1
+fi
+if [ -f "$no_highlights_archive" ]; then
+    printf 'not ok - a missing highlights block writes no archive\n'
+    fail=1
+else
+    printf 'ok - a missing highlights block writes no archive\n'
+fi
+cp "$fixture/article.tex.with-highlights" "$manuscript/article.tex"
 
 # A manuscript directory with no article.bbl at all must still assemble: the
 # renderer deletes the bbl it compiled, so requiring one would deadlock.
