@@ -20,12 +20,12 @@ description = "Ensure a TeX engine is available; install TinyTeX via Quarto when
 run = "sh src/shell/ensure-tex.sh"
 
 [tasks.render]
-description = "Render a manuscript component by component in order article, supplementary, graphic, cover; pass the manuscript directory relative to the repo root"
+description = "Render a manuscript component by component in order graphic, article, supplementary, cover; the graphical abstract renders first because the article embeds it; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh all"
 
 [tasks."render:article"]
-description = "Render a manuscript's article.qmd; pass the manuscript directory relative to the repo root"
+description = "Render a manuscript's article.qmd; the article embeds graphical-abstract.pdf, so run render:graphic first when the manuscript has a graphical abstract; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh article"
 
@@ -35,7 +35,7 @@ depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh supplementary"
 
 [tasks."render:graphic"]
-description = "Compile a manuscript's graphical abstract with lualatex; pass the manuscript directory relative to the repo root"
+description = "Compile a manuscript's graphical abstract with lualatex; it runs before the article, which embeds graphical-abstract.pdf; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh graphic"
 

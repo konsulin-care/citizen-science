@@ -78,14 +78,21 @@ mise run render:graphic manuscripts/<id>      # graphical-abstract.tex with lual
 mise run render:cover manuscripts/<id>        # cover letter when present
 ```
 
-`mise run render` renders the components in the order article, supplementary,
-graphic, cover. Rendering is sequential on purpose: concurrent
-`quarto render` runs share the project cache and race. `article.qmd` is
-mandatory and its absence is an error. An absent optional component is skipped
-with one `[render] info: <name> is not found` line. Every rendered component
-writes its full output to `manuscripts/<id>/build/logs/<component>.log` and
-prints one `[render] <component>` status line; the first failure stops the run
-and prints that component's log tail.
+`mise run render` renders the components in the order graphic, article,
+supplementary, cover. The graphical abstract goes first because the article
+embeds it: the manuscript's own frontmatter includes
+`graphical-abstract.pdf` in the Elsevier journal block, so the article is only
+renderable once that PDF exists. Rendering the article alone therefore
+requires `mise run render:graphic` to have run first; without the PDF the
+article component stops with one `[render] error` line instead of leaving
+lualatex to discover the missing file. Rendering is sequential on purpose:
+concurrent `quarto render` runs share the project cache and race. `article.qmd`
+is mandatory and its absence is an error. An absent optional component is
+skipped with one `[render] info: <name> is not found` line. Every rendered
+component writes its full output to
+`manuscripts/<id>/build/logs/<component>.log` and prints one
+`[render] <component>` status line; the first failure stops the run and prints
+that component's log tail.
 
 The rendered article PDF lands at `manuscripts/<id>/article.pdf`, a
 supplementary PDF at `manuscripts/<id>/supplementary.pdf`, the graphical
@@ -107,8 +114,9 @@ mise run submission:clean manuscripts/<id> # remove build/ logs and leftovers
 **Submission** — `mise run submission` is the single entry point. It works
 through these steps in order:
 
-1. render every component through `render` in the fixed order article,
-   supplementary, graphic, cover.
+1. render every component through `render` in the dependency order graphic,
+   article, supplementary, cover, so the graphical abstract exists before the
+   article that embeds it.
 2. assemble the archive in a staging directory under
    `manuscripts/<id>/build/`, so the final move stays on one filesystem. A
    component is included only when its authored source exists, never because
