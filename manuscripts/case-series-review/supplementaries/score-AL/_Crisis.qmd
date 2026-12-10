@@ -6,7 +6,7 @@ items are `N` and the case is classed as data subjects only. Sharing data with
 academic researchers under controlled access had ethics oversight, but consent
 was judged inadequate for the commercial use of the same data (B6 = `P`). The
 arrangement was discredited and ended under public pressure (C3 and D1 = `N`),
-which meets two failure criteria; the verdict is failure.
+which meets two failure criteria, so the verdict is failure.
 
 ::: {.list-table header-rows=1 widths="10,10,80" aligns="l,c,l"}
 - - Item

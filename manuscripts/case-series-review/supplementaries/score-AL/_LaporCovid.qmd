@@ -11,7 +11,7 @@ extreme citizen science. It counted health-worker deaths while no official
 figure was published (C1 and C2 = `Y`). Its contribution to policy on
 compensation is self-reported (C3 = `P`). The organisation continued after the
 emergency phase as LaporSehat and LaporIklim, but the status of the health-worker
-death database is not documented (D1 = `P`; rescored from `NR` after a follow-up
+death database is not documented (D1 = `P`, rescored from `NR` after a follow-up
 search on 16 November 2026, see S1.5 and S3). Under the verdict rules in S1.4,
 C3 = `P` and D1 = `P` give the verdict partial.
 
