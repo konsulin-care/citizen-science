@@ -20,7 +20,7 @@ The paper argues that citizen involvement in mental health research can be
 appraised and reported rather than merely praised. From eight cases, including
 two failures, we distil an 18-item appraisal framework covering what changed,
 where citizens took part, how a project was run, and its durability and harm.
-This framework is the transferable contribution: it gives projects, reviewers
+This framework is the transferable contribution. It gives projects, reviewers
 and funders a shared way to name practices that are otherwise left implicit,
 and it shows where involvement broke down at consent. The review also finds that
 returning results, credit, evaluation and consent were rarely documented, even
@@ -39,7 +39,7 @@ We confirm that this work is original, is not under consideration elsewhere,
 and has not been published previously. All authors have approved the manuscript
 and agree to its submission. The authors declare that they have no known
 competing financial interests or personal relationships that could have
-appeared to influence the work reported in this paper; no competing interests
+appeared to influence the work reported in this paper. No competing interests
 exist. Ethical approval was not required because the review used only publicly
 available documents. The manuscript and its supplementary material are prepared
 as a Review within the journal's 15,000-word limit, including the abstract,
