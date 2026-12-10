@@ -24,8 +24,8 @@ fixed capacity to cope and recover [@masten2014; @bonanno2012; @kalisch2017].
 It is defined by what happens before, during and after adversity: staying
 well, recovering, or deteriorating are different trajectories, and only
 repeated measurement of the same people separates them [@bonanno2004a;
-@infurna2018]. Resilience has not gone unmeasured alongside distress; the two
-are often assessed together. What is missing is time. Most studies are
+@infurna2018]. Resilience has not gone unmeasured alongside distress, because
+the two are often assessed together. What is missing is time. Most studies are
 cross-sectional, taking both measurements at a single point, and one
 observation cannot tell recovery from chronic difficulty, or from never having
 been affected [@infurna2016]. Trajectory studies exist, but mostly in
@@ -35,9 +35,9 @@ questions that matter to them, and on findings coming back to them.
 Community-embedded involvement is therefore often the practical way to measure
 a trajectory, not only the fairer one.
 
-Measurement is not the only thing that keeps this experience out of the record;
-so does what counts as knowledge. Long COVID is the clearest recent example of
-collective experience becoming evidence. Patients named and documented the
+Measurement is not the only thing that keeps this experience out of the record.
+What counts as knowledge does too. Long COVID is the clearest recent example
+of collective experience becoming evidence. Patients named and documented the
 condition through online communities, and within months it moved from social
 media into clinical and policy channels, before most formal studies had begun
 [@callard2021]. Such knowledge is easily dismissed. Leaving people out of how
@@ -51,7 +51,7 @@ Conventional research is poorly placed to fill this gap. Questions are usually
 chosen by researchers or institutions, and members of the public take part
 mainly by filling in forms. In a regional study that included Indonesia,
 community members said they did not know how the information they gave was used
-[@kumar2025]. This matters for quality as well as fairness: in a longitudinal
+[@kumar2025]. This matters for quality as well as fairness. In a longitudinal
 study of mental health research in England, studies with greater patient
 involvement were more likely to reach their recruitment targets, although the
 association does not prove cause [@ennis2013]. When lived-experience roles are
@@ -71,7 +71,7 @@ describe what good practice looks like [@robinson2018]. In mental health
 specifically, a systematic review found that citizen scientists with lived
 experience reported empowerment, social connection and improved wellbeing and
 self-esteem, and that the main cost was the time and energy the work required
-[@todowede2023]. Citizen science can also reach scale: a Dutch crowdsourcing
+[@todowede2023]. Citizen science can also reach scale. A Dutch crowdsourcing
 study recruited 12,503 members of the public to report both symptoms and
 personal strengths, and gave each participant personalised feedback in return
 [@vanderkrieke2016]. Citizen science therefore has the potential to make
@@ -80,10 +80,10 @@ reciprocal.
 
 Indonesia is where such a design could start, if readiness is read carefully.
 In a nine-country study, 82.2% of Indonesian respondents had never heard of
-citizen science, yet 86.3% owned a smartphone and 91.6% had internet access;
-community support, including mental support, stood out as a way Indonesians
-wanted to contribute [@tan2024]. Read together, the figures point one way: the
-infrastructure for participation is in place, while the practice is
+citizen science, yet 86.3% owned a smartphone and 91.6% had internet access.
+Community support, including mental support, stood out as a way Indonesians
+wanted to contribute [@tan2024]. Read together, the figures describe a country
+where the infrastructure for participation is in place and the practice is
 unfamiliar. What is missing is awareness and structure, not devices or
 willingness. Readiness in Indonesia is material and motivational rather than
 conceptual, and the survey describes the connected part of the population
@@ -91,8 +91,8 @@ rather than the country as a whole. During the COVID-19 pandemic, grassroots
 groups began collecting and publishing health data themselves because official
 information was inadequate [@nadzir2020], and one such group documented
 health-worker deaths that no official source was counting [@ekawati2022]. The
-conditions for phone-based, citizen-centred mental health research exist; the
-practice does not yet.
+conditions for phone-based, citizen-centred mental health research exist, but
+the practice does not.
 
 The evidence base for that practice has three gaps. First, all nine studies in
 the systematic review of citizen science in mental health were conducted in
@@ -107,8 +107,8 @@ citizen involvement look like at each stage of research, from choosing the
 question to acting on findings? (2) Which initiatives in Indonesia and
 elsewhere have done this, and what happened? (3) What do these cases teach for
 building citizen-centred mental health research? It is the first paper in a
-series: its lessons inform a set of principles for research-ready health data
-(Paper 2), an assessment of an open-source research platform against those
+series, and its lessons inform a set of principles for research-ready health
+data (Paper 2), an assessment of an open-source research platform against those
 principles (Paper 3), and a baseline study of depression, anxiety, burnout,
 resilience and functioning among adults in three Indonesian cities (Paper 4),
 the first wave of a repeated-measures design.
