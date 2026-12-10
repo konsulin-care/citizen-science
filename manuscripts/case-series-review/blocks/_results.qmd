@@ -29,7 +29,7 @@ experience of mental health problems and family members as co-researchers in
 2020 [@casanovas2026]. They shaped the research questions on social support
 networks, a need identified by the communities themselves, co-designed a
 chatbot on Telegram and wrote its micro-stories. The
-chatbot reached up to 900 people; the analysed dataset held 11,002 interactions
+chatbot reached up to 900 people. The analysed dataset held 11,002 interactions
 from 394 participants, interpreted collectively with co-researchers and a wider
 coalition. In November 2022 a community assembly approved 14 recommendations,
 presented to Barcelona City Council and the regional mental health pact
@@ -123,7 +123,7 @@ Overview of included cases
 HoeGekIsNL was a national crowdsourcing study by an academic research centre in
 Groningen mapping mental strengths and vulnerabilities [@vanderkrieke2016;
 @mindwise2016]. Members of the public enrolled through a website and completed
-questionnaires on symptoms and strengths; a subgroup reported by smartphone
+questionnaires on symptoms and strengths. A subgroup reported by smartphone
 three times a day for 30 days. In total 12,503 people took part
 [@vanderkrieke2016]. Instead of payment, participants received personalised
 feedback and could compare themselves with others [@mindwise2016]. We found no
@@ -181,7 +181,7 @@ obituaries, social media and family testimonies [@ekawati2022]. An analysis
 with ethics approval documented 1,545 health-worker deaths and estimated a
 mortality rate 4.92 times that of the general population, when no official
 count existed [@ekawati2022]. Data were made public and the group advocated for
-family compensation; civil-society pressure contributed to withdrawing a
+family compensation. Civil-society pressure contributed to withdrawing a
 self-funded vaccination plan [@laporcovid2021]. Its relationship with government
 was contested, and we found no documentation that the death database is still
 maintained or of volunteer protections. The case shows that citizen data can
@@ -510,9 +510,10 @@ form, and three did not report how. A formal evaluation was published in one
 case [@ifrc2021]. Openness of both data and results was documented in one case
 [@ekawati2022], and ethics review together with a consent approach in two
 [@ekawati2022; @davis2020preprint]. Across these lacking items, most cases
-scored `NR` rather than `N`: the sources did not say whether the practice took
-place. The exception was consent in the failure cases, where sources documented
-its absence or inadequacy [@eysenbach2025; @responsibledata_radar].
+scored `NR` rather than `N`, because the sources did not say whether the
+practice took place. The exception was consent in the failure cases, where
+sources documented its absence or inadequacy [@eysenbach2025;
+@responsibledata_radar].
 
 ### Durability and harm
 
