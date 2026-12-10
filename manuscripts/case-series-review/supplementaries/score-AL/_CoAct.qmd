@@ -1,7 +1,7 @@
 ## CoAct for Mental Health
 
 The scores rest mainly on a conference proceedings paper written by the project
-team [@casanovas2026]; C3 also draws on a university news item, the project's
+team [@casanovas2026]. C3 also draws on a university news item, the project's
 policy brief and a city council announcement [@ub2022assembly; @mitats2022;
 @bcn2023plan]. Co-researchers with lived experience
 helped formulate the questions and co-designed the chatbot, and a community
@@ -9,10 +9,11 @@ assembly approved 14 recommendations and presented them to Barcelona City
 Council and the regional mental health pact. The research group ran data
 collection and analysis, so the remaining stages were scored as contributed.
 Because citizens took part in choosing the question (A1 = `P`), the case is
-classed as participatory science. The verdict is partial: public commitments were made at the assembly but
-adoption of the recommendations was not documented (C3 = `P`), and the funded project ended in
-2022 without a documented hand-over (D1 = `P`). Except for the C3 follow-up, the scores have not
-been checked against an independent source.
+classed as participatory science. The verdict is partial. Public commitments
+were made at the assembly, but adoption of the recommendations was not
+documented (C3 = `P`), and the funded project ended in 2022 without a
+documented hand-over (D1 = `P`). Except for the C3 follow-up, the scores have
+not been checked against an independent source.
 
 ::: {.list-table header-rows=1 widths="10,10,80" aligns="l,c,l"}
 - - Item
