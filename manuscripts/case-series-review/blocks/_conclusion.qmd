@@ -3,7 +3,7 @@
 Treat the 18 items as a working checklist rather than a verdict. Before a
 project starts, agree with the people affected which questions it will answer,
 how consent will be sought and renewed, how results will be returned, and with
-which named institution findings will be shared; then publish the scores so
+which named institution findings will be shared. Then publish the scores so
 others can check the account. Where a practice was not reported, record it as
 not reported instead of assuming it happened. In Indonesia, the next step is a
 pilot that tests this sequence against a pre-agreed institutional pathway.
