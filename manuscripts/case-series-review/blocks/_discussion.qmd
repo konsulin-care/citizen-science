@@ -109,7 +109,7 @@ wanted to contribute [@tan2024]. Before data collection, projects should obtain
 opt-in, study-specific consent. Where feasible, they should also agree with a
 named institutional counterpart how the findings might be used. Results should
 then be returned to participants in a usable form. Because resilience is a
-trajectory, one wave is not enough: consent should cover re-contact, and the
+trajectory, one wave is not enough. Consent should cover re-contact, and the
 same people should be asked again after the baseline. Returning results to
 participants is what makes that re-contact possible, and in our cases it was
 documented in only one of the eight, so the ethical gap and the methodological
@@ -142,14 +142,14 @@ score was revised from not reported to partly met after a follow-up search on
 16 November 2026. The scoring framework is new and unvalidated beyond this
 review. Only one reviewer scored the cases. A second
 coder was invited but none was available, so inter-rater agreement could not be
-calculated; every score reflects a single judgement, and the risk of systematic
+calculated. Every score reflects a single judgement, and the risk of systematic
 bias is higher than in a double-coded review. The per-item citations and justifications in Supplement S2 allow
 readers to check and re-score any cell, and a second coder is the first
 addition a revision of this work should make. Defining the unit of analysis
 and who counts as a citizen also required judgement, particularly for the
 failure cases, in which the people whose data were used had no research role.
 In addition, the lead author founded a company that develops a research
-platform evaluated later in this series; the intended check on that conflict,
+platform evaluated later in this series. The intended check on that conflict,
 independent second coding, did not take place, and the steps taken to keep the
 scoring auditable are described in the Methods. Finally, we found no Indonesian
 citizen science project focused on mental health. This may reflect a true
