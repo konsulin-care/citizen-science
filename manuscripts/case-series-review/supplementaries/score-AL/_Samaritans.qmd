@@ -2,12 +2,12 @@
 
 Scores draw on a grey-literature case study [@responsibledata_radar] and a
 contemporary news report [@irishtimes2014]. People whose tweets were scanned
-had no role and were not informed (A1–A5 and B2 = `N`); the only role belonged to
-app users, who were prompted to reach out to the people flagged (A6 = `P`). The
-case is therefore classed as data subjects only. Monitoring was opt-out by
-default with no consent from the people monitored (B6 = `N`). The app was
-withdrawn after public objection, suspended after nine days and closed after
-five months (C3 and D1 = `N`), so the verdict is failure.
+had no role and were not informed (A1–A5 and B2 = `N`). The only role
+belonged to app users, who were prompted to reach out to the people flagged
+(A6 = `P`). The case is therefore classed as data subjects only. Monitoring was
+opt-out by default with no consent from the people monitored (B6 = `N`). The
+app was withdrawn after public objection, suspended after nine days and closed
+after five months (C3 and D1 = `N`), so the verdict is failure.
 
 ::: {.list-table header-rows=1 widths="10,10,80" aligns="l,c,l"}
 - - Item
