@@ -17,7 +17,7 @@ A *citizen* was anyone acting outside a paid research or government role.
 Because this includes civil-society professionals who volunteer their expertise,
 we recorded for each case whether leading roles were held by lay members of the
 public, patient-researchers, civil-society experts or institutions. The *unit
-of analysis* was the citizen-data activity rather than the organisation; for
+of analysis* was the citizen-data activity rather than the organisation. For
 example, we scored a data-sharing programme rather than the service that ran
 it. We use the term citizen-data activity for any project in which citizens
 generate, share or act on health-related data.
@@ -31,7 +31,7 @@ PubMed, Scopus, Europe PMC (which also indexes preprints), Google Scholar
 citizen-science directories (EU-Citizen.Science and SciStarter), in English and
 Bahasa Indonesia. Three query sets covered citizen science in mental health,
 participatory mental-health research in Indonesia, and controversies over
-mental-health data use; exact queries, filters, result counts and dates are in
+mental-health data use. Exact queries, filters, result counts and dates are in
 Supplement S4, following the PRISMA-S items that apply to a narrative review
 [@rethlefsen2021]. Records were not deduplicated or screened in duplicate.
 Candidate cases came from these searches and from reference lists, and
@@ -55,7 +55,7 @@ a peer-reviewed article, preprint or organisational report. We sought a mix of
 Indonesian and international cases, of successes and failures, and of
 citizen-led and institution-led projects. These criteria were applied before
 scoring and were not changed afterwards. @tbl-cases lists the candidate cases
-and the reason for including or excluding each; the ten candidates were the
+and the reason for including or excluding each. The ten candidates were the
 full set identified by the searches, and no further cases were added after
 scoring began.
 
@@ -132,7 +132,7 @@ whether findings came before the official route, and whether findings were
 trusted and used. Domain D covers durability and protection from harm. The
 items were derived from the stages of the research lifecycle, Haklay's typology
 of participation [@haklay2013], and the ten principles of citizen science of
-the European Citizen Science Association [@robinson2018]; principles 1, 2 and 4
+the European Citizen Science Association [@robinson2018]. Principles 1, 2 and 4
 are covered by Domains A and C, and the remaining principles each map to one
 item in Domain B. Full item definitions, the crosswalk to source frameworks,
 and the codebook, including the evidence required for each item and worked
@@ -140,12 +140,12 @@ examples, are in Supplement S1. Item scores are reported per case in
 Supplement S2.
 
 Each item was scored `Y` met, `P` partly met, `N` not met, or `NR` not
-reported. A score of `N` required evidence that the practice did not happen;
-where sources were silent, the item was scored `NR`, because an unreported
+reported. A score of `N` required evidence that the practice did not happen.
+Where sources were silent, the item was scored `NR`, because an unreported
 practice may still have taken place.
 
 In Domain A, `Y` means citizens led or co-decided a stage, `P` means they
-contributed or were consulted, and `N` means they had no role; each stage was
+contributed or were consulted, and `N` means they had no role. Each stage was
 scored at the highest role documented. People sampled as survey respondents or
 who used a service were not counted as contributing to data collection, whereas
 members of the public who enrolled themselves in an open crowdsourcing study
@@ -169,22 +169,22 @@ before scoring.
 
 The lead author (AL) scored each case against the framework, using the codebook
 in Supplement S1 and the per-case evidence in Supplement S2. The framework was
-piloted on two cases, after which definitions were refined; the refinements are
+piloted on two cases, after which definitions were refined. The refinements are
 listed in Supplement S1. A second coder was invited and agreed to take part,
 but none was ultimately available, so inter-rater agreement could not be
 calculated and every score is a single judgement. Three things limit the effect
-of that gap: item definitions, thresholds and verdict rules were fixed before
-scoring; every score carries a citation and a one-line justification in
-Supplement S2, so any cell can be checked or re-scored; and the lead author's
-role in a research platform assessed later in this series is stated under
-Strengths and limitations rather than offset by an independent coder. This
-makes the evidence trail auditable even though the scores are not independently
+of that gap. Item definitions, thresholds and verdict rules were fixed before
+scoring. Every score carries a citation and a one-line justification in
+Supplement S2, so any cell can be checked or re-scored. The lead author's role
+in a research platform assessed later in this series is stated under Strengths
+and limitations rather than offset by an independent coder. This makes the
+evidence trail auditable even though the scores are not independently
 replicated.
 
 ## Synthesis
 
 For each item we counted the number of cases scored `Y`. Before scoring, we set
-the thresholds: an item was *done well across cases* if it was met in at least
+the thresholds. An item was *done well across cases* if it was met in at least
 six of eight cases, and *consistently lacking* if it was met in two or fewer.
 Consistently lacking items were divided by whether cases mostly scored `N` (not
 done) or `NR` (not reported). We compared cases by leadership (citizen-led
