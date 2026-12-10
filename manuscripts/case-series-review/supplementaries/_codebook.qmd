@@ -71,7 +71,7 @@ Crosswalk between items and source frameworks
 5. **Borderline cases.** When evidence falls between two levels, the lower
    level is assigned and the reason is noted in S2.
 6. **Conflicting sources.** Independent and peer-reviewed sources take
-   precedence; the conflict is noted in S2.
+   precedence. The conflict is noted in S2.
 7. **Time frame.** Scores reflect the latest source available on 4 November
    2026.
 8. **Data collection (A3).** People sampled as survey respondents, or who used
@@ -239,7 +239,7 @@ citizens contributed (did the work to a plan set by others) or were consulted
   - Data subjects only
 :::
 
-Rules are applied from the top of the table down; the first matching row is
+Rules are applied from the top of the table down. The first matching row is
 used.
 
 **Verdict** (Domain C weighted most):
