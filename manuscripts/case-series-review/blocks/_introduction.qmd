@@ -1,114 +1,117 @@
 # Introduction {#sec-introduction .deo-introduction}
 
-Stress, depression, anxiety and burnout are widely shared, and most of the
-experience of them never reaches health services. Globally, the COVID-19
-pandemic was associated with an estimated 53.2 million additional cases of
-major depressive disorder (an increase of 27.6%) and 76.2 million additional
-cases of anxiety disorders (an increase of 25.6%) in 2020 alone
-[@covidmental2021]. In Indonesia, analysis of the 2018 national basic health
-survey found depression in 5.1% of adolescents aged 15 to 17 and 5.6% of young
-adults aged 18 to 24 [@suryaputri2022]. The first national adolescent mental
-health survey found that about one in twenty adolescents aged 10 to 17 had a
-mental disorder in the previous year, while only about one in fifty had used
-any service for emotional or behavioural problems [@inamhs2022]. Burnout is
-similarly widespread: 62.9% of 4,338 full-time employees in Indonesia,
-Malaysia, the Philippines and Singapore reported high or very high burnout in
-2022 [@abdulaziz2024], and a meta-analysis estimated burnout in 39% of the
-public health workforce worldwide [@nagarajan2024]. A national survey of 3,629
-Indonesian healthcare workers likewise found burnout syndrome in 37.5%
-[@lamuri2023]. Service data therefore describe only a small, unrepresentative
-part of the problem.
+Stress, depression, anxiety and burnout are common, and most people who
+experience them never reach health services. The COVID-19 pandemic was
+associated with an estimated 53.2 million additional cases of major depressive
+disorder (an increase of 27.6%) and 76.2 million additional cases of anxiety
+disorders (an increase of 25.6%) in 2020 alone [@covidmental2021]. In
+Indonesia, analysis of the 2018 national basic health survey found depression
+in 5.1% of adolescents aged 15 to 17 and 5.6% of young adults aged 18 to 24
+[@suryaputri2022]. The first national adolescent mental health survey found
+that about one in twenty adolescents aged 10 to 17 had a mental disorder in the
+previous year, while only about one in fifty had used any service for emotional
+or behavioural problems [@inamhs2022]. Burnout is similarly widespread. A 2022
+survey of 4,338 full-time employees in Indonesia, Malaysia, the Philippines and
+Singapore found high or very high burnout in 62.9% of them [@abdulaziz2024],
+and a meta-analysis estimated burnout in 39% of the public health workforce
+worldwide [@nagarajan2024]. A national survey of 3,629 Indonesian healthcare
+workers likewise found burnout syndrome in 37.5% [@lamuri2023]. Each of these
+figures is a single observation of a population. None of them follows the same
+people, so none can say whether distress resolves, persists or returns.
 
-Resilience is better understood as a dynamic adaptive trajectory than as a
-fixed capacity to cope and recover [@masten2014; @bonanno2012; @kalisch2017].
-It is defined by what happens before, during and after adversity: staying
-well, recovering, or deteriorating are different trajectories, and only
-repeated measurement of the same people separates them [@bonanno2004a;
-@infurna2018]. Resilience has not gone unmeasured alongside distress, because
-the two are often assessed together. What is missing is time. Most studies are
-cross-sectional, taking both measurements at a single point, and one
-observation cannot tell recovery from chronic difficulty, or from never having
-been affected [@infurna2016]. Trajectory studies exist, but mostly in
+Following the same people over time is what separates resilience from distress
+that never lifts. Resilience is a dynamic adaptive trajectory through adversity
+[@masten2014; @bonanno2012; @kalisch2017]. What happens before, during and after
+adversity separates staying well, recovering and deteriorating, and only
+repeated measurement of the same people tells those trajectories apart
+[@bonanno2004a; @infurna2018]. Resilience has not gone unmeasured alongside
+distress, because the two are often assessed together. What is missing is time.
+Most studies are cross-sectional, taking both measurements at a single point,
+and one observation cannot tell recovery from chronic difficulty, or from never
+having been affected [@infurna2016]. Trajectory studies exist, but mostly in
 high-income cohorts followed for years. Where such cohorts are thin, following
 the same people depends on relationships: on people staying in contact, on
 questions that matter to them, and on findings coming back to them.
 Community-embedded involvement is therefore often the practical way to measure
-a trajectory, not only the fairer one.
+a trajectory.
 
-Measurement is not the only thing that keeps this experience out of the record.
-What counts as knowledge does too. Long COVID is the clearest recent example
-of collective experience becoming evidence. Patients named and documented the
+Measurement is not the only limit on what the record holds. Whose knowledge
+counts as evidence is the other. Long COVID is the clearest recent example of
+collective experience becoming evidence. Patients named and documented the
 condition through online communities, and within months it moved from social
 media into clinical and policy channels, before most formal studies had begun
 [@callard2021]. Such knowledge is easily dismissed. Leaving people out of how
 knowledge about their own experience is produced has been described as
 epistemic injustice, a harm done to someone in their capacity as a knower
-[@okoroji2023]. This review starts from the claim that collective experience of
-distress is evidence awaiting structure, provided that the people who hold it
-are partners in producing it.
+[@okoroji2023]. What would correct it is not a better questionnaire but a
+different arrangement, in which the people who hold the experience decide what
+evidence is worth collecting about it.
 
-Conventional research is poorly placed to fill this gap. Questions are usually
-chosen by researchers or institutions, and members of the public take part
-mainly by filling in forms. In a regional study that included Indonesia,
-community members said they did not know how the information they gave was used
-[@kumar2025]. This matters for quality as well as fairness. In a longitudinal
-study of mental health research in England, studies with greater patient
-involvement were more likely to reach their recruitment targets, although the
-association does not prove cause [@ennis2013]. When lived-experience roles are
-filled by a small, well-connected group, or when people share painful
-experience without fair support and pay, involvement risks "elite capture" and
-"epistemic exploitation" [@okoroji2023]. Research done on people, rather than
-with them, therefore risks asking the wrong questions, recruiting the wrong
-people and losing their trust.
+Most health research is not arranged that way. Questions are usually chosen by
+researchers or institutions, and members of the public take part mainly by
+filling in forms. In a regional study that included Indonesia, community
+members said they did not know how the information they gave was used
+[@kumar2025]. That affects the quality of the evidence as much as the fairness
+of the arrangement. In a longitudinal study of mental health research in
+England, studies with greater patient involvement were more likely to reach
+their recruitment targets, although the association does not prove cause
+[@ennis2013]. When lived-experience roles are filled by a small, well-connected
+group, or when people share painful experience without fair support and pay,
+involvement risks "elite capture" and "epistemic exploitation" [@okoroji2023].
+Research done on people, rather than with them, therefore risks asking the
+wrong questions, recruiting the wrong people and losing their trust.
 
-Citizen science offers a different arrangement. In this paper, it means
-research in which members of the public take part as partners by choosing
-questions, designing methods, collecting or interpreting data, and sharing
-results. Participation ranges from contributing data (crowdsourcing) to
-defining the problem and leading the research (extreme citizen science)
-[@haklay2013], and the European Citizen Science Association's ten principles
-describe what good practice looks like [@robinson2018]. In mental health
-specifically, a systematic review found that citizen scientists with lived
-experience reported empowerment, social connection and improved wellbeing and
-self-esteem, and that the main cost was the time and energy the work required
-[@todowede2023]. Citizen science can also reach scale. A Dutch crowdsourcing
-study recruited 12,503 members of the public to report both symptoms and
-personal strengths, and gave each participant personalised feedback in return
-[@vanderkrieke2016]. Citizen science therefore has the potential to make
-research on distress and resilience more relevant, larger in scale and more
-reciprocal.
+Citizen science is research done with people. Members of the public take part
+as partners, choosing questions, designing methods, collecting or interpreting
+data, and sharing results. Participation ranges from contributing data
+(crowdsourcing) to defining the problem and leading the research (extreme
+citizen science) [@haklay2013], and the European Citizen Science Association's
+ten principles describe what good practice looks like [@robinson2018]. In
+mental health specifically, a systematic review found that citizen scientists
+with lived experience reported empowerment, social connection and improved
+wellbeing and self-esteem, and that the main cost was the time and energy the
+work required [@todowede2023]. Citizen science can also reach scale. A Dutch
+crowdsourcing study recruited 12,503 members of the public to report both
+symptoms and personal strengths, and gave each participant personalised
+feedback in return [@vanderkrieke2016]. Citizen science therefore has the
+potential to make research on distress and resilience more relevant, larger in
+scale and more reciprocal. That is the claim this review examines.
 
-Indonesia is where such a design could start, if readiness is read carefully.
-In a nine-country study, 82.2% of Indonesian respondents had never heard of
-citizen science, yet 86.3% owned a smartphone and 91.6% had internet access.
-Community support, including mental support, stood out as a way Indonesians
-wanted to contribute [@tan2024]. Read together, the figures describe a country
-where the infrastructure for participation is in place and the practice is
-unfamiliar. What is missing is awareness and structure, not devices or
-willingness. Readiness in Indonesia is material and motivational rather than
-conceptual, and the survey describes the connected part of the population
-rather than the country as a whole. During the COVID-19 pandemic, grassroots
-groups began collecting and publishing health data themselves because official
-information was inadequate [@nadzir2020], and one such group documented
-health-worker deaths that no official source was counting [@ekawati2022]. The
-conditions for phone-based, citizen-centred mental health research exist, but
-the practice does not.
+Indonesia is where the series is set, and one survey is the only direct
+evidence of whether citizen-centred mental health research would work there. In
+a nine-country study, 82.2% of Indonesian respondents had never heard of
+citizen science, yet 86.3% owned a smartphone and 91.6% had internet access,
+and community support, including mental support, stood out as a way Indonesians
+wanted to contribute [@tan2024]. The survey covers the connected part of the
+population rather than the country as a whole, and it describes a country where
+the infrastructure for participation is in place and the practice is
+unfamiliar: what is missing is awareness and structure rather than devices or
+willingness.
 
-The evidence base for that practice has three gaps. First, all nine studies in
-the systematic review of citizen science in mental health were conducted in
-high-income countries [@todowede2023]. Second, the same review found that
-studies rarely reported feedback to citizen scientists and none reported making
-their data publicly available, so it is hard to judge how projects were
-actually run [@todowede2023]. Third, failures are rarely written up, which
-biases lessons toward success. This narrative review compares successful and
-failed cases on one 18-item scoring framework, so that each practice can be
-appraised and reported explicitly. It asks three questions: (1) What does
-citizen involvement look like at each stage of research, from choosing the
-question to acting on findings? (2) Which initiatives in Indonesia and
+The precedent is isolated rather than routine. During the COVID-19 pandemic,
+grassroots groups began collecting and publishing health data themselves
+because official information was inadequate [@nadzir2020], and one such group
+documented health-worker deaths that no official source was counting
+[@ekawati2022]. The conditions for phone-based, citizen-centred mental health
+research exist, but the practice does not.
+
+Three gaps in the evidence base for citizen science in mental health follow.
+First, all nine studies in the systematic review of citizen science in mental
+health were conducted in high-income countries [@todowede2023]. Second, the
+same review found that studies rarely reported feedback to citizen scientists
+and none reported making their data publicly available, so it is hard to judge
+how projects were actually run [@todowede2023]. Third, failures are rarely
+written up, which biases lessons toward success.
+
+This narrative review takes those three gaps as its design: it compares
+successful and failed cases on one 18-item scoring framework, so that each
+practice can be appraised and reported explicitly. It asks three questions: (1)
+What does citizen involvement look like at each stage of research, from choosing
+the question to acting on findings? (2) Which initiatives in Indonesia and
 elsewhere have done this, and what happened? (3) What do these cases teach for
 building citizen-centred mental health research? It is the first paper in a
-series, and its lessons inform a set of principles for research-ready health
-data (Paper 2), an assessment of an open-source research platform against those
+series. Its lessons inform a set of principles for research-ready health data
+(Paper 2), an assessment of an open-source research platform against those
 principles (Paper 3), and a baseline study of depression, anxiety, burnout,
 resilience and functioning among adults in three Indonesian cities (Paper 4),
 the first wave of a repeated-measures design.
