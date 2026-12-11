@@ -62,9 +62,9 @@ reflowed to 80 columns, Quarto files start with YAML frontmatter, and
 - One directory per paper: `manuscripts/<id>/article.qmd` is the entry point.
   Split sections into `blocks/_*.qmd` and include them from `article.qmd`.
 - Cite with `@citekey`; keys live in the shared `manuscripts/references.bib`.
-- A manuscript directory may also contain an optional `supplementary.qmd`,
-  `graphical-abstract.tex` and `cover-letter.qmd` (or `cover-letter.md` /
-  `cover-letter.tex`) beside `article.qmd`.
+- A manuscript directory may also contain an optional `title-page.qmd`,
+  `supplementary.qmd`, `graphical-abstract.tex` and `cover-letter.qmd` (or
+  `cover-letter.md` / `cover-letter.tex`) beside `article.qmd`.
 
 Render locally before pushing. Every render task takes the manuscript
 directory, not the `.qmd` path, and the manuscript is identified by that
@@ -73,14 +73,15 @@ directory:
 ```bash
 mise run render manuscripts/<id>              # all components, in fixed order
 mise run render:article manuscripts/<id>      # article.qmd, mandatory
+mise run render:titlepage manuscripts/<id>    # title-page.qmd when present
 mise run render:supplementary manuscripts/<id> # supplementary.qmd when present
 mise run render:graphic manuscripts/<id>      # graphical-abstract.tex with lualatex
 mise run render:cover manuscripts/<id>        # cover letter when present
 ```
 
-`mise run render` renders the components in the order graphic, article,
-supplementary, cover. The graphical abstract goes first because the article
-embeds it: the manuscript's own frontmatter includes
+`mise run render` renders the components in the order graphic, titlepage,
+article, supplementary, cover. The graphical abstract goes first because the
+article embeds it: the manuscript's own frontmatter includes
 `graphical-abstract.pdf` in the Elsevier journal block, so the article is only
 renderable once that PDF exists. Rendering the article alone therefore
 requires `mise run render:graphic` to have run first; without the PDF the
@@ -94,11 +95,15 @@ component writes its full output to
 `[render] <component>` status line; the first failure stops the run and prints
 that component's log tail.
 
-The rendered article PDF lands at `manuscripts/<id>/article.pdf`, a
-supplementary PDF at `manuscripts/<id>/supplementary.pdf`, the graphical
-abstract at `manuscripts/<id>/graphical-abstract.pdf` and the cover letter at
+The rendered article PDF lands at `manuscripts/<id>/article.pdf`, the separate
+title page at `manuscripts/<id>/title-page.pdf`, a supplementary PDF at
+`manuscripts/<id>/supplementary.pdf`, the graphical abstract at
+`manuscripts/<id>/graphical-abstract.pdf` and the cover letter at
 `manuscripts/<id>/cover-letter.pdf`. The graphical abstract is compiled at the
-14 x 5.5 cm size Elsevier accepts.
+14 x 5.5 cm size Elsevier accepts. The title page is rendered from the shared
+author metadata and is submitted as the Editorial Manager Title Page item
+type; it never inherits the article's review model, so it always carries the
+author names, affiliations and corresponding-author e-mail.
 
 ## 5. Submitting a manuscript
 
@@ -115,12 +120,13 @@ mise run submission:clean manuscripts/<id> # remove build/ logs and leftovers
 through these steps in order:
 
 1. render every component through `render` in the dependency order graphic,
-   article, supplementary, cover, so the graphical abstract exists before the
-   article that embeds it.
+   titlepage, article, supplementary, cover, so the graphical abstract exists
+   before the article that embeds it.
 2. assemble the archive in a staging directory under
    `manuscripts/<id>/build/`, so the final move stays on one filesystem. A
    component is included only when its authored source exists, never because
-   a stale rendered PDF is lying around.
+   a stale rendered PDF is lying around. `title-page.pdf` is packaged as the
+   Title Page item type whenever `title-page.qmd` exists.
 3. check the staged archive with `submission:check`. The check reads the
    archive alone: the rendered article source carries the abstract, keywords
    and bibliography style, so a downloaded release archive can be validated
@@ -161,8 +167,9 @@ checkout even though it exists on your machine. Add the narrowest pattern that
 covers the file.
 
 Generated render output must stay ignored after widening the whitelist:
-`article.tex`, `supplementary.tex`, `*.pdf`, `*.cls` and `*.bst` are listed
-explicitly after the whitelist patterns, so they remain untracked.
+`article.tex`, `supplementary.tex`, `title-page.tex`, `*.pdf`, `*.cls` and
+`*.bst` are listed explicitly after the whitelist patterns, so they remain
+untracked.
 
 ## 6. What a pull request must pass
 

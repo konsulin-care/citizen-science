@@ -56,6 +56,12 @@ jobs:
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
+          name: ${{ matrix.manuscript }}-title-page
+          path: manuscripts/${{ matrix.manuscript }}/title-page.pdf
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
           name: ${{ matrix.manuscript }}-tarball
           path: submissions/${{ matrix.manuscript }}.tar.gz
           retention-days: 7
