@@ -139,7 +139,7 @@ writing. Verdict: insufficient evidence.
 The Patient-Led Research Collaborative formed in May 2020 among people with
 Long COVID from an online support group [@mccorkell2021]. Patients designed a
 survey from their own and their communities' experience, translated it into
-eight languages and analysed 3,762 responses [@davis2020preprint; @davis2021].
+eight languages and analysed 3,762 responses [@davis2021].
 Fatigue, post-exertional malaise (worsening after effort) and cognitive
 dysfunction were most common, reported by 98.3%, 89.0% and 85.1% respectively.
 The study had ethics approval
@@ -509,7 +509,7 @@ choose how they were credited; five cases acknowledged contributors in some
 form, and three did not report how. A formal evaluation was published in one
 case [@ifrc2021]. Openness of both data and results was documented in one case
 [@ekawati2022], and ethics review together with a consent approach in two
-[@ekawati2022; @davis2020preprint]. Across these lacking items, most cases
+[@ekawati2022]. Across these lacking items, most cases
 scored `NR` rather than `N`, because the sources did not say whether the
 practice took place. The exception was consent in the failure cases, where
 sources documented its absence or inadequacy [@eysenbach2025;
