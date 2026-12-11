@@ -134,6 +134,17 @@ through these steps in order:
 4. publish the archive as `submissions/<id>.tar.gz` only after the check
    passes.
 
+**Archive contents** — every member sits at the archive root: `article.tex`,
+`article.pdf`, the LaTeX class file, the author-year `.bst`, the pruned
+`references.bib` and, when their sources exist, the title page, supplementary,
+cover letter and graphical abstract PDFs. The archive ships no compiled
+`.bbl`. Editorial Manager refuses several LaTeX source files that share one
+basename, so `article.tex`, `article.pdf` and `references.bib` keep distinct
+stems, and the bibliography is built by the journal from the `.bib` plus the
+bundled `.bst`. The assembler still runs BibTeX over the pruned `.bib` before
+packaging, so a malformed bibliography fails here instead of at the journal,
+and the `.bbl` it produces is discarded.
+
 A trap on exit, interrupt and termination removes the staging directory, so a
 failed run leaves no partial state. A failed check is reported with its log
 tail and the full log is preserved at

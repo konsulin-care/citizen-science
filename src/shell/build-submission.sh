@@ -13,15 +13,17 @@
 # directory and publishes the archive last.
 #
 # Members, all at the archive root, are article.tex with its bibliography
-# rewritten to a local article.bib pruned to the cited entries, the LaTeX class
-# file, the author-year bibliography style, article.bbl compiled from
-# article.bib, article.pdf, highlights.txt extracted from the rendered
-# highlight bullets, the optional title-page.pdf, and the optional
-# supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.  An optional
-# PDF is included only when its source exists (title-page.qmd, supplementary.qmd,
-# cover-letter.md, graphical-abstract.tex); a stale
-# PDF alone never qualifies.  MANIFEST.md maps every member to an Editorial
-# Manager item type.
+# rewritten to a local references.bib pruned to the cited entries, the LaTeX
+# class file, the author-year bibliography style, article.pdf, highlights.txt
+# extracted from the rendered highlight bullets, the optional title-page.pdf,
+# and the optional supplementary.pdf, cover-letter.pdf and
+# graphical-abstract.pdf.  An optional PDF is included only when its source
+# exists (title-page.qmd, supplementary.qmd, cover-letter.md,
+# graphical-abstract.tex); a stale PDF alone never qualifies.  The archive
+# carries no compiled .bbl: Editorial Manager refuses LaTeX source files that
+# share one basename, so article.tex, article.pdf and references.bib keep
+# distinct stems and the journal builds the bibliography from the .bib.
+# MANIFEST.md maps every member to an Editorial Manager item type.
 #
 # Exit status: 0 when the archive is written, otherwise 1.
 
@@ -152,12 +154,12 @@ prune_bibliography() {
     ' "$1"
 }
 
-# compile_bibliography <bundle> <style> — compile article.bbl inside <bundle>
-# from the bundle's own article.bib.  The aux is written by hand because the
-# assembler must not run LaTeX.  Both byproducts bibtex leaves behind, that aux
-# and its own .blg log, are removed afterwards so only the bbl can become an
-# archive member.  Rendering leaves no article.bbl behind, so the archive
-# cannot depend on one.
+# compile_bibliography <bundle> <style> - validate references.bib inside
+# <bundle> and leave no member behind.  The aux is written by hand because the
+# assembler must not run LaTeX.  Every byproduct bibtex leaves behind, that aux
+# and its own .blg log, is removed afterwards together with the compiled .bbl,
+# so the archive ships bibliography source only.  Rendering leaves no
+# article.bbl behind either, so nothing depends on one.
 compile_bibliography() {
     bundle=$1
     style=$2
@@ -166,13 +168,16 @@ compile_bibliography() {
     for key in $(cite_keys_from_rendered "$bundle/article.tex" | sort -u); do
         printf '\\citation{%s}\n' "$key" >> "$aux"
     done
-    printf '\\bibdata{article.bib}\n' >> "$aux"
+    printf '\\bibdata{references.bib}\n' >> "$aux"
     printf '\\bibstyle{%s}\n' "$style" >> "$aux"
     if ! (cd "$bundle" && bibtex article) > "$tmp/bibtex.log" 2>&1; then
-        fail "bibtex failed for article.bbl"
+        fail "bibtex rejected references.bib for $id"
     fi
     rm -f "$aux" "$bundle/article.blg"
-    [ -s "$bundle/article.bbl" ] || fail "bibtex produced no article.bbl"
+    [ -s "$bundle/article.bbl" ] || fail "bibtex produced no article.bbl for $id"
+    # The compiled bibliography must not become a member: article.tex and
+    # article.pdf already share a stem and Editorial Manager refuses a third.
+    rm -f "$bundle/article.bbl"
 }
 
 # highlights_from_rendered <file> — print each highlight bullet in <file>, one
@@ -252,7 +257,7 @@ fi
 [ -f "$style_source" ] || fail "bibliography style $style.bst not found for $id"
 cp "$style_source" "$bundle/$style.bst"
 
-: > "$bundle/article.bib"
+: > "$bundle/references.bib"
 entries=0
 for name in $(bibliography_entries "$bundle/article.tex"); do
     case $name in
@@ -264,25 +269,25 @@ for name in $(bibliography_entries "$bundle/article.tex"); do
     *) candidate=$manuscript/$file ;;
     esac
     [ -f "$candidate" ] || fail "bibliography $file not found for $id"
-    cat "$candidate" >> "$bundle/article.bib"
+    cat "$candidate" >> "$bundle/references.bib"
     entries=$((entries + 1))
 done
 [ "$entries" -gt 0 ] || fail "article.tex declares no \\bibliography"
-[ -s "$bundle/article.bib" ] || fail "article.bib is empty for $id"
+[ -s "$bundle/references.bib" ] || fail "references.bib is empty for $id"
 
 # The declared pool is shared with other papers, so the archive carries only
 # the records this article cites.  The pool files themselves are never touched.
 cite_keys_from_rendered "$bundle/article.tex" | sort -u > "$tmp/cited-keys"
-prune_bibliography "$bundle/article.bib" "$tmp/cited-keys" > "$tmp/article.bib"
-mv "$tmp/article.bib" "$bundle/article.bib"
-[ -s "$bundle/article.bib" ] || fail "no cited bibliography entry for $id"
+prune_bibliography "$bundle/references.bib" "$tmp/cited-keys" > "$tmp/references.bib"
+mv "$tmp/references.bib" "$bundle/references.bib"
+[ -s "$bundle/references.bib" ] || fail "no cited bibliography entry for $id"
 
 sed \
     -e 's|\\bibliographystyle{[^}]*}|\\bibliographystyle{'"$style"'}|' \
-    -e 's|\\bibliography{[^}]*}|\\bibliography{article.bib}|' \
+    -e 's|\\bibliography{[^}]*}|\\bibliography{references.bib}|' \
     "$bundle/article.tex" > "$bundle/article.tex.tmp"
 mv "$bundle/article.tex.tmp" "$bundle/article.tex"
-if ! grep -Fq '\bibliography{article.bib}' "$bundle/article.tex"; then
+if ! grep -Fq '\bibliography{references.bib}' "$bundle/article.tex"; then
     fail "failed to rewrite the bibliography path in article.tex"
 fi
 
@@ -323,8 +328,7 @@ fi
     manifest_row article.tex 'Manuscript (LaTeX source)'
     manifest_row "$class.cls" 'LaTeX class file'
     manifest_row "$style.bst" 'Bibliography style (author-year)'
-    manifest_row article.bib 'Bibliography'
-    manifest_row article.bbl 'Bibliography (compiled)'
+    manifest_row references.bib 'Bibliography'
     manifest_row article.pdf 'Manuscript'
     manifest_row highlights.txt 'Highlights'
     [ -f "$bundle/title-page.pdf" ] &&

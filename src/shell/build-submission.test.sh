@@ -3,10 +3,11 @@
 #
 # A fixture holds an already-rendered manuscript directory: article.tex with a
 # parent-directory bibliography path, a hard-wrapped highlights block and a
-# numbered style, the author-year .bst, the class file, article.bbl and
+# numbered style, the author-year .bst, the class file, a stale article.bbl and
 # article.pdf plus the three optional component PDFs.  Stubs for every
 # rendering tool fail loudly if invoked, so the suite proves the assembler only
-# packages and never renders or checks; bibtex is the one tool it does run.
+# packages and never renders or checks; bibtex is the one tool it does run, and
+# only to validate the bibliography, never to ship a compiled .bbl.
 # A second run removes the optional sources while leaving their PDFs behind to
 # prove that membership follows the source, never a stale output file.
 
@@ -209,10 +210,10 @@ fi
 
 extract_to "$archive" "$fixture/check"
 
-if grep -q '\\bibliography{article.bib}' "$fixture/check/article.tex"; then
-    printf 'ok - article.tex reads its bibliography from article.bib\n'
+if grep -q '\\bibliography{references.bib}' "$fixture/check/article.tex"; then
+    printf 'ok - article.tex reads its bibliography from references.bib\n'
 else
-    printf 'not ok - article.tex reads its bibliography from article.bib\n'
+    printf 'not ok - article.tex reads its bibliography from references.bib\n'
     printf '  article.tex: %s\n' "$(cat "$fixture/check/article.tex")"
     fail=1
 fi
@@ -224,7 +225,7 @@ else
     printf 'ok - article.tex keeps no parent-directory bibliography path\n'
 fi
 
-for member in article.tex article.bib article.bbl article.pdf \
+for member in article.tex references.bib article.pdf \
     elsarticle.cls elsarticle-harv.bst MANIFEST.md \
     supplementary.pdf cover-letter.pdf graphical-abstract.pdf title-page.pdf; do
     if [ -f "$fixture/check/$member" ]; then
@@ -242,15 +243,23 @@ else
     fail=1
 fi
 
-# The archive bbl must be the one bibtex compiled in the bundle, never the
-# pre-rendered article.bbl the manuscript directory still carries.
-check "packages the bbl bibtex compiled in the bundle" \
-    '% compiled bbl' "$(cat "$fixture/check/article.bbl")"
-if grep -qxF '% bbl' "$fixture/check/article.bbl"; then
-    printf 'not ok - a stale manuscript article.bbl is never packaged\n'
+# Editorial Manager refuses LaTeX source files that share one basename, so a
+# compiled .bbl beside article.tex must never reach the archive; bibtex runs
+# only to validate the bibliography.  The manuscript directory still carries a
+# stale article.bbl, which the archive must ignore.
+if printf '%s\n' "$members" | grep -q '\.bbl$'; then
+    printf 'not ok - the archive carries no .bbl member\n'
+    printf '  members: %s\n' "$members"
     fail=1
 else
-    printf 'ok - a stale manuscript article.bbl is never packaged\n'
+    printf 'ok - the archive carries no .bbl member\n'
+fi
+if grep -q '\.bbl' "$fixture/check/MANIFEST.md"; then
+    printf 'not ok - MANIFEST.md lists no .bbl row\n'
+    printf '  MANIFEST.md: %s\n' "$(cat "$fixture/check/MANIFEST.md")"
+    fail=1
+else
+    printf 'ok - MANIFEST.md lists no .bbl row\n'
 fi
 
 # bibtex leaves its synthesised aux and its own .blg beside the bbl.  Neither
@@ -294,13 +303,13 @@ fi
 # The pool is shared with other papers, so pruning happens in the bundle:
 # cited records survive, uncited pool records do not, and a field value whose
 # continuation line carries an @ is not mistaken for a record start.
-cited_bib=$fixture/check/article.bib
+cited_bib=$fixture/check/references.bib
 if grep -qF '@article{alpha2020,' "$cited_bib" &&
     grep -qF '@article{beta2021,' "$cited_bib"; then
     printf 'ok - the archive bibliography keeps every cited record\n'
 else
     printf 'not ok - the archive bibliography keeps every cited record\n'
-    printf '  article.bib: %s\n' "$(cat "$cited_bib")"
+    printf '  references.bib: %s\n' "$(cat "$cited_bib")"
     fail=1
 fi
 if grep -qF 'orphan2021' "$cited_bib"; then
@@ -315,7 +324,7 @@ if grep -qF 'first.author@example.org and second.author@example.org},' \
     printf 'ok - a record with an @ in a field value survives intact\n'
 else
     printf 'not ok - a record with an @ in a field value survives intact\n'
-    printf '  article.bib: %s\n' "$(cat "$cited_bib")"
+    printf '  references.bib: %s\n' "$(cat "$cited_bib")"
     fail=1
 fi
 if grep -qF '@article{orphan2021,' "$fixture/root/manuscripts/references.bib"; then
@@ -349,31 +358,45 @@ else
 fi
 cp "$fixture/article.tex.with-highlights" "$manuscript/article.tex"
 
-# A manuscript directory with no article.bbl at all must still assemble: the
-# renderer deletes the bbl it compiled, so requiring one would deadlock.
+# A manuscript directory with no article.bbl at all must assemble the same
+# way: the assembler validates the bibliography with bibtex, and still ships no
+# .bbl because Editorial Manager would reject the name collision.
 mv "$manuscript/article.bbl" "$fixture/article.bbl.saved"
 no_bbl_archive=$fixture/archives/no-bbl.tar.gz
 run_build "$manuscript" "$no_bbl_archive"
 check "a manuscript without article.bbl still assembles" 0 "$status"
 if [ -f "$no_bbl_archive" ]; then
     extract_to "$no_bbl_archive" "$fixture/no-bbl"
-    check "the bundle supplies article.bbl without a manuscript copy" \
-        '% compiled bbl' "$(cat "$fixture/no-bbl/article.bbl")"
+    if printf '%s\n' "$(members_of "$no_bbl_archive")" | grep -q '\.bbl$'; then
+        printf 'not ok - a manuscript without a bbl yields an archive without one\n'
+        fail=1
+    else
+        printf 'ok - a manuscript without a bbl yields an archive without one\n'
+    fi
+    if grep -q '\\bibliography{references.bib}' "$fixture/no-bbl/article.tex"; then
+        printf 'ok - the bbl-free archive still names references.bib\n'
+    else
+        printf 'not ok - the bbl-free archive still names references.bib\n'
+        printf '  article.tex: %s\n' "$(cat "$fixture/no-bbl/article.tex")"
+        fail=1
+    fi
 else
     printf 'not ok - a manuscript without article.bbl still writes an archive\n'
     fail=1
 fi
 mv "$fixture/article.bbl.saved" "$manuscript/article.bbl"
 
-# A failing bibtex fails the run, names the artifact and writes no archive.
+# A failing bibtex fails the run, names the bibliography it rejected and
+# writes no archive: shipping unchecked bibliography source would fail at the
+# journal, which builds the bibliography itself.
 BIBTEX_EXIT=1
 failed_archive=$fixture/archives/bibtex-failed.tar.gz
 run_build "$manuscript" "$failed_archive"
 expect_fail "a failing bibtex fails the run"
-if grep -q 'article.bbl' "$fixture/stderr"; then
-    printf 'ok - a failing bibtex names article.bbl\n'
+if grep -q 'references.bib' "$fixture/stderr"; then
+    printf 'ok - a failing bibtex names references.bib\n'
 else
-    printf 'not ok - a failing bibtex names article.bbl\n'
+    printf 'not ok - a failing bibtex names references.bib\n'
     printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
     fail=1
 fi
