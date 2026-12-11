@@ -22,10 +22,12 @@ public, commercial or not-for-profit sectors.
 
 ## Declaration of competing interest {-}
 
-The authors declare that they have no known competing financial interests or
-personal relationships that could have appeared to influence the work reported
-in this paper. No competing interests exist for this research on behalf of any
-of the authors.
+The lead author (AL) is the founder of PT Teman Konsulin Sejawat, which is
+listed among the affiliations. The company develops and operates a free,
+open-source platform for longitudinal surveys and has no revenue. The platform
+and its data were not used in, assessed by, or cited in this review, and the
+company had no role in the design, analysis or writing of this paper. No author
+declares any competing interest beyond the affiliations listed.
 
 ## Generative AI {-}
 

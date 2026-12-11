@@ -70,9 +70,8 @@ personal data protection is regulated by Law 27/2022 [@uupdp2022], and the
 Health Law of 2023 contains provisions on health information systems
 [@uu17_2023]. Without analysing their provisions, these cases suggest that
 consent for mental-health data should be specific to each study and recorded so
-that it can be checked. It should be renewed when the purpose
-changes, and opt-in by default. These requirements are developed as principles
-in Paper 2 of this series.
+that it can be checked. It should be renewed when the purpose changes, and
+opt-in by default.
 
 The third condition is credibility, which depends on being able to see how a
 project was run. Reporting guidance already exists. The GRIPP2 checklists
@@ -118,15 +117,10 @@ gap are the same gap. The study should be evaluated and reported against the
 represents. Indonesia has a channel to build on in lay
 mental health cadres. Evaluations of their training, however, have not measured
 outcomes for patients or communities, and support for volunteers appears uneven
-[@susanti2024; @sitorukmi2025]. Within this series, Paper 2 develops the consent
-and reporting lessons into principles for research-ready health data. Paper 3
-assesses an open-source research platform against those principles. Paper 4 is a
-baseline study of depression, anxiety, burnout, resilience and functioning among
-adults in three Indonesian cities. Beyond the series, the scoring framework
-needs validation, and interviews with project teams could show whether
-unreported practices took place. A pilot mental-health study in Indonesia, with
-a pre-agreed pathway to a named institution, would test whether the sequence
-makes findings actionable.
+[@susanti2024; @sitorukmi2025]. The scoring framework needs validation, and
+interviews with project teams could show whether unreported practices took
+place. A pilot mental-health study in Indonesia, with a pre-agreed pathway to a
+named institution, would test whether the sequence makes findings actionable.
 
 ## Strengths and limitations
 
@@ -148,16 +142,13 @@ readers to check and re-score any cell, and a second coder is the first
 addition a revision of this work should make. Defining the unit of analysis
 and who counts as a citizen also required judgement, particularly for the
 failure cases, in which the people whose data were used had no research role.
-In addition, the lead author founded a company that develops a research
-platform evaluated later in this series. The intended check on that conflict,
-independent second coding, did not take place, and the steps taken to keep the
-scoring auditable are described in the Methods. Finally, we found no Indonesian
-citizen science project focused on mental health. This may reflect a true
-absence or the limits of our search, and the Indonesian recommendations
-therefore draw on benchmarks from other fields and countries. The readiness
-argument for Indonesia likewise rests on a single nine-country survey that
-describes the connected part of the population, so readiness there is potential
-rather than documented practice.
+The steps taken to keep the scoring auditable are described in the Methods.
+Finally, we found no Indonesian citizen science project focused on mental
+health. This may reflect a true absence or the limits of our search, and the
+Indonesian recommendations therefore draw on benchmarks from other fields and
+countries. The readiness argument for Indonesia likewise rests on a single
+nine-country survey that describes the connected part of the population, so
+readiness there is potential rather than documented practice.
 
 Notwithstanding these limitations, the review has several merits. All cases were
 scored on one common framework, with rules fixed before scoring, and each score

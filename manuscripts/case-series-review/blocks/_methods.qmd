@@ -172,14 +172,11 @@ in Supplement S1 and the per-case evidence in Supplement S2. The framework was
 piloted on two cases, after which definitions were refined. The refinements are
 listed in Supplement S1. A second coder was invited and agreed to take part,
 but none was ultimately available, so inter-rater agreement could not be
-calculated and every score is a single judgement. Three things limit the effect
+calculated and every score is a single judgement. Two things limit the effect
 of that gap. Item definitions, thresholds and verdict rules were fixed before
 scoring. Every score carries a citation and a one-line justification in
-Supplement S2, so any cell can be checked or re-scored. The lead author's role
-in a research platform assessed later in this series is stated under Strengths
-and limitations rather than offset by an independent coder. This makes the
-evidence trail auditable even though the scores are not independently
-replicated.
+Supplement S2, so any cell can be checked or re-scored. This makes the evidence
+trail auditable even though the scores are not independently replicated.
 
 ## Synthesis
 
