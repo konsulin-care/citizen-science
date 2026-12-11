@@ -3,6 +3,7 @@ metadata-files:
 - _author.yml
 - _abstract.yml
 - _frontmatter.yml
+- _journal.yml
 bibliography: ../references.bib
 # The graphical abstract is this manuscript's build input, so the include lives
 # here and not in the project _quarto.yml: a manuscript without a graphical
