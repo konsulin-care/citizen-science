@@ -157,9 +157,9 @@
 % Stage column labels.
 \foreach \gastage [count=\gacol from 0] in {A1,A2,A3,A4,A5,A6} {%
     \pgfmathsetmacro{\gastagex}{\gagridleft+\gacellwidth/2+\gacol*\gacellwidth}%
-    \node[ga stage label] at (\gastagex,-0.58) {\gastage};%
+    \node[ga stage label] at (\gastagex,-0.64) {\gastage};%
 }
-\node[anchor=south, font=\sffamily\bfseries\tiny] at (6.55,-0.58) {Four lessons};
+\node[ga stage label] at (6.55,-0.64) {Four lessons};
 
 % Case labels, in the order of the cross-case table.
 \gacase{0}{CoAct}

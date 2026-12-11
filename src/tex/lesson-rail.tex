@@ -42,41 +42,31 @@
 \providecommand{\lessonrailspinecolor}{okabeLightGray}
 \providecolor{okabeLightGray}{HTML}{EEEEEE}
 
-\ifdefined\lessonrailcount\else
-    \newcount\lessonrailcount
-\fi
-\ifdefined\lessonrailindex\else
-    \newcount\lessonrailindex
-\fi
-
 % \lessonrail{<lessons>} -- draw a vertical rail of lessons.  The full list is
 % supplied by the caller, so a new figure only has to name its lessons.
 \providecommand{\lessonrail}[1]{%
     \begin{tikzpicture}[lesson rail picture]
-        % Count the lessons first so the spine reaches the last marker.
-        \lessonrailcount=0
-        \foreach \lessonrailtext in {#1} {%
-            \advance\lessonrailcount by 1
-        }%
-        \ifnum\lessonrailcount>0
-            \draw[line width=0.8pt, draw=\lessonrailspinecolor]
-                (0, 0) --
-                (0, -\the\lessonrailcount*\lessonrailrowheight
-                    +\lessonrailrowheight);
-        \fi
-
-        \lessonrailindex=0
-        \foreach \lessonrailtext in {#1} {%
+        % pgffor runs every loop body inside a group, so an index advanced with
+        % \advance inside the body never persists: every row would collapse onto
+        % row zero.  The row index comes from the count option instead, and that
+        % macro holds a number, so it is used without \the.  No total survives
+        % the loop, so the spine is drawn segment by segment.
+        \foreach \lessonrailtext [count=\lessonrailindex from 0] in {#1} {%
+            \ifnum\lessonrailindex>0
+                \draw[line width=0.8pt, draw=\lessonrailspinecolor]
+                    (0, -\lessonrailindex*\lessonrailrowheight) --
+                    (0, -\lessonrailindex*\lessonrailrowheight
+                        +\lessonrailrowheight);
+            \fi
             \fill[\lessonrailcolor]
-                (0, -\the\lessonrailindex*\lessonrailrowheight)
+                (0, -\lessonrailindex*\lessonrailrowheight)
                 circle (\lessonrailmarkersize);
             \node[anchor=west, align=left,
                   text width=\lessonrailwidth,
                   font=\sffamily\scriptsize, inner sep=1pt]
                 at (\lessonrailtextoffset,
-                    -\the\lessonrailindex*\lessonrailrowheight)
+                    -\lessonrailindex*\lessonrailrowheight)
                 {\lessonrailtext};%
-            \advance\lessonrailindex by 1
         }%
     \end{tikzpicture}%
 }
