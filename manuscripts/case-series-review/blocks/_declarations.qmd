@@ -24,7 +24,8 @@ public, commercial or not-for-profit sectors.
 
 The lead author (AL) is the founder of PT Teman Konsulin Sejawat, which is
 listed among the affiliations. The company develops and operates a free,
-open-source platform for longitudinal surveys and has no revenue. The platform
+open-source research platform for longitudinal surveys and has no revenue. The
+platform
 and its data were not used in, assessed by, or cited in this review, and the
 company had no role in the design, analysis or writing of this paper. No author
 declares any competing interest beyond the affiliations listed.
