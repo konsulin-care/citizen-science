@@ -22,13 +22,18 @@ public, commercial or not-for-profit sectors.
 
 ## Declaration of competing interest {-}
 
-The lead author (AL) is the founder of PT Teman Konsulin Sejawat, which is
-listed among the affiliations. The company develops and operates a free,
-open-source research platform for longitudinal surveys and has no revenue. The
-platform
-and its data were not used in, assessed by, or cited in this review, and the
-company had no role in the design, analysis or writing of this paper. No author
-declares any competing interest beyond the affiliations listed.
+AL reports a relationship with PT Teman Konsulin Sejawat that includes board
+membership and equity or stocks. HHA reports a relationship with PT Atensi Kini
+that includes board membership, employment and equity or stocks. AL is the
+founder of PT Teman Konsulin Sejawat, listed among the authors' affiliations.
+PT Teman Konsulin Sejawat develops a free, open-source platform for
+longitudinal surveys and health-data access, and neither company's platform,
+data nor staff had any role in the design, analysis or writing of this review.
+No author currently serves, or has served, as an editor, associate editor or
+editorial board member of SSM - Mental Health. No other relationship or
+activity could be perceived as influencing this work. All other authors declare
+that they have no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
 
 ## Generative AI {-}
 

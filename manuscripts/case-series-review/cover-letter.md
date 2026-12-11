@@ -37,10 +37,6 @@ agree to its submission. The manuscript is prepared as a Review within the
 Ethical approval was not required; the review used only publicly available
 documents.
 
-One author is the founder of PT Teman Konsulin Sejawat, which is listed among
-the affiliations and develops a free, open-source research platform with no
-revenue and no role in this review. No other competing interests exist.
-
 We do not offer suggested reviewers. Aly Lamuri is the corresponding author,
 writing on behalf of all six authors. Please address correspondence to
 Aly Lamuri at <aly.lamuri@ui.ac.id>.
