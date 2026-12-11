@@ -2,7 +2,7 @@ format:
   elsevier-pdf:
     journal:
       name: SSM - Mental Health
-      formatting: doubleblind
+      formatting: preprint
       cite-style: authoryear
       highlights:
         - "An 18-item appraisal framework scores citizen involvement in mental health research"
