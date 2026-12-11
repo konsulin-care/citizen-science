@@ -126,6 +126,7 @@ make_manuscript() {
     for component in "$@"; do
         case $component in
         article) printf -- '---\ntitle: Fixture\n---\n' > "$dir/article.qmd" ;;
+        titlepage) printf -- '---\ntitle: Title page\n---\n' > "$dir/title-page.qmd" ;;
         supplementary) printf -- '---\ntitle: Supplementary\n---\n' > "$dir/supplementary.qmd" ;;
         graphic) printf '%% graphical abstract\n' > "$dir/graphical-abstract.tex" ;;
         cover) printf -- '---\ntitle: Cover\n---\n' > "$dir/cover-letter.md" ;;
@@ -152,6 +153,8 @@ make_manuscript article-only article
 run_render --dry-run "$fixture/article-only"
 check "article-only manuscript exits 0" 0 "$status"
 contains "article-only manuscript plans the article" '[render] article'
+count_line "titlepage absence reported once" \
+    '[render] info: titlepage is not found' 1
 count_line "supplementary absence reported once" \
     '[render] info: supplementary is not found' 1
 count_line "graphic absence reported once" \
@@ -170,22 +173,30 @@ count_line "single cover request ignores supplementary" \
 
 # --- Case 3: components run in dependency order -------------------------
 # The graphical abstract is a build input of the article, so it goes first.
-make_manuscript complete article supplementary graphic cover
+make_manuscript complete article supplementary graphic cover titlepage
 run_render --dry-run "$fixture/complete"
 check "complete manuscript exits 0" 0 "$status"
 check "dry run lists components in dependency order" \
-    'graphic article supplementary cover' \
+    'graphic titlepage article supplementary cover' \
     "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
 check "complete dry run invokes no tool" "" "$(cat "$stub_log")"
+
+# A single-component request plans only that component.
+run_render --dry-run titlepage "$fixture/complete"
+check "single titlepage request exits 0" 0 "$status"
+check "single titlepage request plans only the title page" \
+    'titlepage' \
+    "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
+check "single titlepage dry run invokes no tool" "" "$(cat "$stub_log")"
 
 # --- Case 4: a real run writes one log per component --------------------
 run_render "$fixture/complete"
 check "complete render exits 0" 0 "$status"
 check "real run lists components in dependency order" \
-    'graphic article supplementary cover' \
+    'graphic titlepage article supplementary cover' \
     "$(grep -F '[render] ' "$fixture/out" | sed 's/^\[render\] //' | tr '\n' ' ' | sed 's/ $//')"
 
-for component in article supplementary graphic cover; do
+for component in article titlepage supplementary graphic cover; do
     log=$fixture/complete/build/logs/$component.log
     if [ -s "$log" ]; then
         printf 'ok - %s writes a non-empty log\n' "$component"
@@ -249,7 +260,7 @@ check "a trailing slash is stripped" 0 "$status"
 contains "a trailing slash still plans the article" '[render] article'
 
 # --- Case 8: mise registers the render family ---------------------------
-for task in render 'render:article' 'render:supplementary' 'render:graphic' 'render:cover'; do
+for task in render 'render:article' 'render:titlepage' 'render:supplementary' 'render:graphic' 'render:cover'; do
     if grep -qxF "[tasks.\"$task\"]" mise.toml || grep -qxF "[tasks.$task]" mise.toml; then
         printf 'ok - mise registers %s\n' "$task"
     else

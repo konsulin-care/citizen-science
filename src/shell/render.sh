@@ -2,14 +2,17 @@
 # Render a manuscript component by component.
 #
 # Usage: sh src/shell/render.sh [--dry-run] [<component>] <manuscript directory>
-#   <component>      all (default), article, supplementary, graphic or cover
+#   <component>      all (default), article, titlepage, supplementary, graphic or
+#                    cover
 #   <manuscript>     manuscript directory, for example manuscripts/<id>
 #   --dry-run        resolve presence and print the plan without running a tool
 #
-# Components are rendered in dependency order: graphic, article,
+# Components are rendered in dependency order: graphic, titlepage, article,
 # supplementary, cover.  The graphical abstract is a build input of the article
 # (the Elsevier journal config embeds graphical-abstract.pdf), so it renders
-# first and the article always sees a fresh copy.  article.qmd is mandatory;
+# first and the article always sees a fresh copy.  The title page is a separate
+# artifact rendered from the shared author metadata; it carries no build input
+# of its own and never feeds the article.  article.qmd is mandatory;
 # its absence is an error.  An absent optional component is reported with one
 # `[render] info:` line and skipped.  An article render without the compiled
 # graphical abstract is refused before any tool runs, so a missing include
@@ -29,8 +32,8 @@ fail() {
     exit 1
 }
 
-usage='usage: sh src/shell/render.sh [--dry-run] [all|article|supplementary|graphic|cover] <manuscript directory>'
-components='graphic article supplementary cover'
+usage='usage: sh src/shell/render.sh [--dry-run] [all|article|titlepage|supplementary|graphic|cover] <manuscript directory>'
+components='graphic titlepage article supplementary cover'
 
 graphical_abstract_error='article needs graphical-abstract.pdf; run the graphical-abstract component first'
 
@@ -52,7 +55,7 @@ for arg in "$@"; do
         ;;
     *)
         case $arg in
-        all | article | supplementary | graphic | cover)
+        all | article | titlepage | supplementary | graphic | cover)
             if [ -z "$component" ]; then
                 component=$arg
                 continue
@@ -89,6 +92,11 @@ source_for() {
     article)
         if [ -f "$manuscript/article.qmd" ]; then
             printf '%s\n' "$manuscript/article.qmd"
+        fi
+        ;;
+    titlepage)
+        if [ -f "$manuscript/title-page.qmd" ]; then
+            printf '%s\n' "$manuscript/title-page.qmd"
         fi
         ;;
     supplementary)
