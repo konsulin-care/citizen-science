@@ -109,6 +109,8 @@ TEX
     printf '%% pdf\n' > "$dir/supplementary.pdf"
     printf -- '---\ntitle: Cover\n---\n' > "$dir/cover-letter.md"
     printf '%% pdf\n' > "$dir/cover-letter.pdf"
+    printf -- '---\ntitle: Title page\n---\n' > "$dir/title-page.qmd"
+    printf '%% pdf\n' > "$dir/title-page.pdf"
     printf '%% graphical abstract\n' > "$dir/graphical-abstract.tex"
     printf '%% pdf\n' > "$dir/graphical-abstract.pdf"
 
@@ -224,7 +226,7 @@ fi
 
 for member in article.tex article.bib article.bbl article.pdf \
     elsarticle.cls elsarticle-harv.bst MANIFEST.md \
-    supplementary.pdf cover-letter.pdf graphical-abstract.pdf; do
+    supplementary.pdf cover-letter.pdf graphical-abstract.pdf title-page.pdf; do
     if [ -f "$fixture/check/$member" ]; then
         printf 'ok - packages %s\n' "$member"
     else
@@ -277,6 +279,13 @@ if grep -qxF '| highlights.txt | Highlights |' "$fixture/check/MANIFEST.md"; the
     printf 'ok - MANIFEST.md lists highlights.txt as Highlights\n'
 else
     printf 'not ok - MANIFEST.md lists highlights.txt as Highlights\n'
+    printf '  MANIFEST.md: %s\n' "$(cat "$fixture/check/MANIFEST.md")"
+    fail=1
+fi
+if grep -qxF '| title-page.pdf | Title Page |' "$fixture/check/MANIFEST.md"; then
+    printf 'ok - MANIFEST.md lists title-page.pdf as Title Page\n'
+else
+    printf 'not ok - MANIFEST.md lists title-page.pdf as Title Page\n'
     printf '  MANIFEST.md: %s\n' "$(cat "$fixture/check/MANIFEST.md")"
     fail=1
 fi
@@ -376,11 +385,33 @@ else
 fi
 BIBTEX_EXIT=0
 
+# A title-page.qmd without its rendered PDF fails before packaging, so the
+# archive never ships a title page that does not match its source.
+mv "$manuscript/title-page.pdf" "$fixture/title-page.pdf.saved"
+missing_title_archive=$fixture/archives/title-page-missing.tar.gz
+run_build "$manuscript" "$missing_title_archive"
+expect_fail "a title page source without its PDF fails the run"
+if grep -q 'title-page.pdf' "$fixture/stderr"; then
+    printf 'ok - a missing title page PDF is named\n'
+else
+    printf 'not ok - a missing title page PDF is named\n'
+    printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
+    fail=1
+fi
+if [ -f "$missing_title_archive" ]; then
+    printf 'not ok - a missing title page PDF writes no archive\n'
+    fail=1
+else
+    printf 'ok - a missing title page PDF writes no archive\n'
+fi
+mv "$fixture/title-page.pdf.saved" "$manuscript/title-page.pdf"
+
 # Remove the optional sources but keep their stale rendered PDFs.  The second
 # archive must carry neither the PDFs nor their MANIFEST rows.
 rm -f "$manuscript/supplementary.qmd" \
     "$manuscript/cover-letter.md" \
-    "$manuscript/graphical-abstract.tex"
+    "$manuscript/graphical-abstract.tex" \
+    "$manuscript/title-page.qmd"
 
 stale_archive=$fixture/archives/stale.tar.gz
 run_build "$manuscript" "$stale_archive"
@@ -392,7 +423,8 @@ if [ -f "$stale_archive" ]; then
     check "stale archive members equal its MANIFEST.md listing" \
         "$stale_manifest" "$stale_members"
     missed=
-    for member in supplementary.pdf cover-letter.pdf graphical-abstract.pdf; do
+    for member in supplementary.pdf cover-letter.pdf graphical-abstract.pdf \
+        title-page.pdf; do
         if printf '%s\n' "$stale_members" | grep -qxF "$member"; then
             missed="$missed $member"
         fi

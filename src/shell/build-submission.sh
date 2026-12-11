@@ -16,9 +16,10 @@
 # rewritten to a local article.bib pruned to the cited entries, the LaTeX class
 # file, the author-year bibliography style, article.bbl compiled from
 # article.bib, article.pdf, highlights.txt extracted from the rendered
-# highlight bullets, and the optional supplementary.pdf, cover-letter.pdf and
-# graphical-abstract.pdf.  An optional PDF is included only when its source
-# exists (supplementary.qmd, cover-letter.md, graphical-abstract.tex); a stale
+# highlight bullets, the optional title-page.pdf, and the optional
+# supplementary.pdf, cover-letter.pdf and graphical-abstract.pdf.  An optional
+# PDF is included only when its source exists (title-page.qmd, supplementary.qmd,
+# cover-letter.md, graphical-abstract.tex); a stale
 # PDF alone never qualifies.  MANIFEST.md maps every member to an Editorial
 # Manager item type.
 #
@@ -199,6 +200,9 @@ highlights_from_rendered() {
 # Membership follows the source, never a leftover rendered PDF.
 has_source() {
     case $1 in
+    titlepage)
+        [ -f "$manuscript/title-page.qmd" ] && return 0
+        ;;
     supplementary)
         for candidate in supplementary.qmd supplementary.tex; do
             [ -f "$manuscript/$candidate" ] && return 0
@@ -289,6 +293,11 @@ compile_bibliography "$bundle" "$style"
 highlights_from_rendered "$bundle/article.tex" > "$bundle/highlights.txt"
 [ -s "$bundle/highlights.txt" ] || fail "article.tex declares no highlights"
 
+if has_source titlepage; then
+    [ -f "$manuscript/title-page.pdf" ] ||
+        fail "title-page.qmd exists but title-page.pdf is missing"
+    cp "$manuscript/title-page.pdf" "$bundle/title-page.pdf"
+fi
 if has_source supplementary; then
     [ -f "$manuscript/supplementary.pdf" ] ||
         fail "supplementary.qmd exists but supplementary.pdf is missing"
@@ -318,6 +327,8 @@ fi
     manifest_row article.bbl 'Bibliography (compiled)'
     manifest_row article.pdf 'Manuscript'
     manifest_row highlights.txt 'Highlights'
+    [ -f "$bundle/title-page.pdf" ] &&
+        manifest_row title-page.pdf 'Title Page'
     [ -f "$bundle/supplementary.pdf" ] &&
         manifest_row supplementary.pdf 'Supplementary material'
     [ -f "$bundle/cover-letter.pdf" ] &&
