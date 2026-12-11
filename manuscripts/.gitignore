@@ -17,6 +17,7 @@
 # Generated render output stays ignored even if a whitelist above matches it
 article.tex
 supplementary.tex
+title-page.tex
 *.pdf
 *.cls
 *.bst
