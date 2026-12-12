@@ -16,7 +16,7 @@ description = "Lint markdown and Quarto markdown with rumdl; pass files or direc
 run = "rumdl check"
 
 [tasks."setup:tinytex"]
-description = "Ensure a TeX engine is available; install TinyTeX via Quarto when none is found"
+description = "Ensure a TeX engine is reachable; accept an engine on PATH or under a TinyTeX root and only otherwise install TinyTeX via Quarto"
 run = "sh src/shell/ensure-tex.sh"
 
 [tasks.render]
@@ -40,7 +40,7 @@ depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh supplementary"
 
 [tasks."render:graphic"]
-description = "Compile a manuscript's graphical abstract with lualatex; it runs before the article, which embeds graphical-abstract.pdf; pass the manuscript directory relative to the repo root"
+description = "Compile a manuscript's graphical abstract with the resolved lualatex, from PATH or the TinyTeX root the scripts add to PATH themselves; it runs before the article, which embeds graphical-abstract.pdf; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
 run = "sh src/shell/render.sh graphic"
 

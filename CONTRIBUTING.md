@@ -209,12 +209,22 @@ The selection logic itself is covered by
 `sh src/shell/affected-manuscripts.test.sh`.
 
 **TeX** — the render tasks first run the `setup:tinytex` task
-(`src/shell/ensure-tex.sh`) so a PDF engine is always available. It uses an
-existing TeX installation when `lualatex` is on `PATH`, or when Quarto already
-manages a TinyTeX installation, and otherwise installs TinyTeX through Quarto.
-CI caches `~/.TinyTeX` so the install happens at most once per lockfile change.
-The TinyTeX version is not pinned. The behaviour is covered by
-`sh src/shell/ensure-tex.test.sh`.
+(`src/shell/ensure-tex.sh`) so a PDF engine is always available. It accepts an
+existing TeX installation when `lualatex` is on `PATH`, accepts a TinyTeX
+installation under a known root (`~/.TinyTeX`, `~/Library/TinyTeX` or Quarto's
+data directory) and only otherwise installs TinyTeX through Quarto, verifying
+afterwards that the install really produced an engine. Quarto installs TinyTeX
+*off* `PATH` on purpose, so the scripts that compile TeX directly — `render.sh`
+for the graphical abstract, `check-submission.sh` for the both-engine check —
+add its `bin/<arch>` directory to `PATH` themselves through
+`src/shell/tex-path.sh` when no engine is already on `PATH`. The check reads
+the engine binary rather than `quarto list tools`, so it reports only what a
+compile would actually find. CI caches `~/.TinyTeX` as an optimisation, not as
+a source of `PATH`; the install would happen at most once per lockfile change.
+The TinyTeX version is not pinned: `quarto install` has no version flag, and
+`mise.toml` has no TeX tool to pin. The behaviour is covered by
+`sh src/shell/ensure-tex.test.sh`, `sh src/shell/tex-path.test.sh`,
+`sh src/shell/render.test.sh` and `sh src/shell/check-submission.test.sh`.
 
 ## Releases
 
