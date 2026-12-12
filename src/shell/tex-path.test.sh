@@ -18,6 +18,8 @@ empty_root=$fixture/empty-root
 empty_path=$fixture/empty-path
 probe_home=$fixture/home
 probe=$fixture/probe.sh
+tool=fixture-bibtex
+tool_probe=$fixture/tool-probe.sh
 helper_log=$fixture/helper.log
 out=$fixture/out
 fail=0
@@ -31,6 +33,14 @@ cat > "$engine_dir/$engine" <<'STUB'
 printf 'engine-run\n'
 STUB
 chmod +x "$engine_dir/$engine"
+
+# A second binary in the same bin directory: the tool resolver has to look the
+# requested name up rather than hand back whichever root happens to match.
+cat > "$engine_dir/$tool" <<'STUB'
+#!/bin/sh
+printf 'tool-run\n'
+STUB
+chmod +x "$engine_dir/$tool"
 
 # A home with its own TinyTeX root, so case 3 proves TINYTEX_ROOT is the only
 # root probed rather than the first one that happens to win.
@@ -55,6 +65,26 @@ else
 fi
 printf 'path: %s\n' "$PATH"
 if ran=$("$engine" 2>/dev/null); then
+    :
+else
+    ran='not found'
+fi
+printf 'run: %s\n' "$ran"
+PROBE
+
+# The tool probe resolves a non-engine binary the same way, so a suite can
+# prove the helper is not hardwired to TEX_ENGINE.
+cat > "$tool_probe" <<'PROBE'
+. src/shell/tex-path.sh
+: > "$STUB_HELPER_LOG"
+tex_tool_on_path "$PROBE_TOOL" >> "$STUB_HELPER_LOG" 2>&1
+if [ "$?" -eq 0 ]; then
+    printf 'status: ok\n'
+else
+    printf 'status: fail\n'
+fi
+printf 'path: %s\n' "$PATH"
+if ran=$("$PROBE_TOOL" 2>/dev/null); then
     :
 else
     ran='not found'
@@ -92,6 +122,18 @@ run_probe() {
     status=$?
 }
 
+# run_tool_probe <path> <tinytex-root> — run the tool probe with the same
+# fixed PATH and root, resolving $tool instead of the fixture engine.
+run_tool_probe() {
+    PATH="$1" \
+        HOME="$probe_home" \
+        TINYTEX_ROOT="$2" \
+        PROBE_TOOL="$tool" \
+        STUB_HELPER_LOG="$helper_log" \
+        "$shell" "$tool_probe" > "$out" 2>&1
+    status=$?
+}
+
 # Case 1: the engine exists only under TINYTEX_ROOT and nowhere on PATH.
 run_probe "$empty_path" "$root"
 check "a TinyTeX root alone satisfies tex_on_path" 'status: ok' \
@@ -124,6 +166,26 @@ fi
 check "an unreachable engine leaves PATH unchanged" "path: $empty_path" \
     "$(printf 'path: %s' "$(field path)")"
 check "an unreachable engine does not run" 'run: not found' \
+    "$(printf 'run: %s' "$(field run)")"
+
+# Case 4: a non-engine tool that exists only under TINYTEX_ROOT resolves the
+# same way the engine does.
+run_tool_probe "$empty_path" "$root"
+check "a TinyTeX root alone satisfies tex_tool_on_path" 'status: ok' \
+    "$(printf 'status: %s' "$(field status)")"
+check "the resolved tool runs as a bare command" 'run: tool-run' \
+    "$(printf 'run: %s' "$(field run)")"
+check "the tool's bin directory is prepended to PATH" \
+    "path: $engine_dir:$empty_path" \
+    "$(printf 'path: %s' "$(field path)")"
+
+# Case 5: no root carries the tool — the helper fails and leaves PATH alone.
+run_tool_probe "$empty_path" "$empty_root"
+check "an unreachable tool fails" 'status: fail' \
+    "$(printf 'status: %s' "$(field status)")"
+check "an unreachable tool leaves PATH unchanged" "path: $empty_path" \
+    "$(printf 'path: %s' "$(field path)")"
+check "an unreachable tool does not run" 'run: not found' \
     "$(printf 'run: %s' "$(field run)")"
 
 if [ "$fail" -ne 0 ]; then
