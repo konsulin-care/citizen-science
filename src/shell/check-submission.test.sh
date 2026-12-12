@@ -14,6 +14,7 @@ trap 'rm -rf "$fixture"' EXIT INT TERM
 
 script=src/shell/check-submission.sh
 fail=0
+shell=$(command -v sh)
 
 mkdir -p "$fixture/sources" "$fixture/archives" "$fixture/bin"
 
@@ -39,6 +40,26 @@ STUB
 done
 PATH=$fixture/bin:$PATH
 export PATH
+
+# A PATH with the shell tools the gate shells out to but no TeX engine, so a
+# machine that installed TinyTeX through Quarto (off PATH) is reproduced: only
+# a TinyTeX root can supply pdflatex and lualatex.
+sysbin=$fixture/sysbin
+mkdir -p "$sysbin"
+for tool in mktemp rm mkdir tar gzip sed grep sort awk tail wc tr cat dirname; do
+    tool_path=$(command -v "$tool") || continue
+    ln -s "$tool_path" "$sysbin/$tool"
+done
+
+empty_root=$fixture/empty-tinytex
+mkdir -p "$empty_root"
+tinytex_root=$fixture/tinytex
+tinytex_bin=$tinytex_root/bin/x86_64-linux
+mkdir -p "$tinytex_bin"
+for engine in pdflatex lualatex; do
+    cp "$fixture/bin/$engine" "$tinytex_bin/$engine"
+    chmod +x "$tinytex_bin/$engine"
+done
 
 # check <name> <expected> <actual>
 check() {
@@ -156,6 +177,14 @@ run() {
     status=$?
 }
 
+# run_without_engines <tinytex-root> <archive> — run the gate where the given
+# TinyTeX root is the only place an engine can come from.
+run_without_engines() {
+    PATH="$sysbin" TINYTEX_ROOT="$1" "$shell" "$script" "$2" \
+        > "$fixture/out" 2> "$fixture/err"
+    status=$?
+}
+
 # check_rule <name> <archive> <needle> — assert exit 1 and a rule name on
 # stderr.
 check_rule() {
@@ -226,6 +255,25 @@ make_archive compile-lualatex 200 4 4
 check_rule "archive failing lualatex" \
     "$fixture/archives/compile-lualatex.tar.gz" lualatex
 unset STUB_LUALATEX_FAIL
+
+# The engines a submission is compiled with often live under a Quarto-managed
+# TinyTeX that is not on PATH, so the gate resolves them itself.
+run_without_engines "$tinytex_root" "$fixture/archives/valid.tar.gz"
+check "an archive compiles when only a TinyTeX root provides the engines" \
+    0 "$status"
+check "a resolved engine run prints no stderr" "" "$(cat "$fixture/err")"
+
+run_without_engines "$empty_root" "$fixture/archives/valid.tar.gz"
+check "an archive with no reachable engine exits 1" 1 "$status"
+for engine in pdflatex lualatex; do
+    if grep -q "compile: $engine is not available" "$fixture/err"; then
+        printf 'ok - an unreachable %s is named as a rule violation\n' "$engine"
+    else
+        printf 'not ok - an unreachable %s is named as a rule violation\n' "$engine"
+        printf '  stderr: %s\n' "$(cat "$fixture/err")"
+        fail=1
+    fi
+done
 
 make_archive abstract-over 251 4 4
 check_rule "abstract over 250 words" \

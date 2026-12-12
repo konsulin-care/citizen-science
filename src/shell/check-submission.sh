@@ -12,8 +12,14 @@
 #
 # Every violation prints one line naming its rule on stderr; exit status is 1
 # when any rule fails.
+#
+# The engines are resolved through tex-path.sh before the compile checks, so a
+# machine whose only TeX is the TinyTeX that Quarto installed off PATH still
+# gates the archive; an engine no root provides stays a rule violation.
 
 set -eu
+
+. "$(dirname "$0")/tex-path.sh"
 
 archive=${1:?usage: sh src/shell/check-submission.sh <archive>}
 
@@ -293,6 +299,7 @@ else
     fi
 fi
 if [ "$structure_ok" -eq 1 ] && [ -f "$article" ]; then
+    tex_on_path || true
     compile_archive pdflatex
     compile_archive lualatex
 fi
