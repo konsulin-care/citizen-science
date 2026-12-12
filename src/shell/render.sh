@@ -21,10 +21,18 @@
 # Rendering is sequential on purpose: concurrent `quarto render` runs share the
 # project cache and race.
 #
+# The components that compile TeX directly (graphic, and a cover letter that is
+# already .tex) call lualatex themselves, and Quarto deliberately leaves its
+# TinyTeX off PATH, so the engine is resolved through tex-path.sh before the
+# first compile; a manuscript with no reachable engine fails with one line that
+# names the setup task instead of a bare `lualatex: not found`.
+#
 # Exit status: 0 when every selected component rendered (or was skipped),
 # otherwise 1.
 
 set -eu
+
+. "$(dirname "$0")/tex-path.sh"
 
 # fail <message> — print one error line on stderr and exit 1.
 fail() {
@@ -138,6 +146,11 @@ has_graphic_source() {
 # manuscript.  Runs from the manuscript directory.  The status is the
 # compiler's, so a failed compile is never masked by the copy.
 compile_tex() {
+    if ! tex_on_path; then
+        printf '[render] error: no %s on PATH and no TinyTeX root provides it; run mise run setup:tinytex\n' \
+            "$(tex_engine_name)" >&2
+        return 1
+    fi
     mkdir -p "$2"
     if ! lualatex \
         -interaction=nonstopmode \

@@ -15,8 +15,24 @@ script=src/shell/render.sh
 bin=$fixture/bin
 stub_log=$fixture/stub.log
 fail=0
+shell=$(command -v sh)
 
 mkdir -p "$bin"
+
+# A PATH with no TeX engine: only the externals render.sh itself shells out
+# to, so a lualatex under $tinytex_root is the only one a run can find.
+sysbin=$fixture/sysbin
+mkdir -p "$sysbin"
+for tool in dirname mkdir cp tail; do
+    ln -s "$(command -v "$tool")" "$sysbin/$tool"
+done
+
+# An empty TinyTeX root and one holding the same lualatex stub as $bin.
+empty_root=$fixture/empty-tinytex
+mkdir -p "$empty_root"
+tinytex_root=$fixture/tinytex
+tinytex_bin=$tinytex_root/bin/x86_64-linux
+mkdir -p "$tinytex_bin"
 
 cat > "$bin/quarto" <<'STUB'
 #!/bin/sh
@@ -66,6 +82,8 @@ exit "${STUB_EXIT:-0}"
 STUB
 
 chmod +x "$bin/quarto" "$bin/lualatex"
+cp "$bin/lualatex" "$tinytex_bin/lualatex"
+chmod +x "$tinytex_bin/lualatex"
 
 # check <name> <expected> <actual>
 check() {
@@ -114,6 +132,18 @@ run_render() {
     PATH="$bin:$PATH" STUB_LOG="$stub_log" STUB_FAIL="${STUB_FAIL:-}" \
         STUB_EXIT="${STUB_EXIT:-0}" sh "$script" "$@" \
         > "$fixture/out" 2>&1
+    status=$?
+}
+
+# run_render_no_engine <tinytex-root> [args...] — run the script with a PATH
+# that carries no TeX engine and no quarto, only the externals render.sh needs,
+# so nothing but the given TinyTeX root can supply lualatex.
+run_render_no_engine() {
+    engine_root=$1
+    shift
+    : > "$stub_log"
+    PATH="$sysbin" TINYTEX_ROOT="$engine_root" STUB_LOG="$stub_log" \
+        "$shell" "$script" "$@" > "$fixture/out" 2>&1
     status=$?
 }
 
@@ -254,12 +284,36 @@ expect_fail "a failing lualatex fails the graphic component"
 contains "a failing lualatex reports the graphic" '[render] error: graphic failed'
 STUB_EXIT=0
 
-# --- Case 7: the manuscript path tolerates a trailing slash -------------
+# --- Case 7: the engine is resolved from a TinyTeX root -----------------
+# A machine that installed TinyTeX through Quarto has no lualatex on PATH, so
+# the graphic component has to find it under the distribution root itself.
+make_manuscript resolved-graphic article graphic
+run_render_no_engine "$empty_root" graphic "$fixture/resolved-graphic"
+expect_fail "no reachable engine fails the graphic component"
+if grep -qF 'mise run setup:tinytex' "$fixture/out"; then
+    printf 'ok - a missing engine names the setup task\n'
+else
+    printf 'not ok - a missing engine names the setup task\n'
+    printf '  output:\n%s\n' "$(cat "$fixture/out")"
+    fail=1
+fi
+
+run_render_no_engine "$tinytex_root" graphic "$fixture/resolved-graphic"
+check "a TinyTeX root alone renders the graphic" 0 "$status"
+if grep -q '^lualatex ' "$stub_log"; then
+    printf 'ok - the resolved engine compiles the graphic\n'
+else
+    printf 'not ok - the resolved engine compiles the graphic\n'
+    printf '  stub log: %s\n' "$(cat "$stub_log")"
+    fail=1
+fi
+
+# --- Case 8: the manuscript path tolerates a trailing slash -------------
 run_render --dry-run "$fixture/article-only/"
 check "a trailing slash is stripped" 0 "$status"
 contains "a trailing slash still plans the article" '[render] article'
 
-# --- Case 8: mise registers the render family ---------------------------
+# --- Case 9: mise registers the render family ---------------------------
 for task in render 'render:article' 'render:titlepage' 'render:supplementary' 'render:graphic' 'render:cover'; do
     if grep -qxF "[tasks.\"$task\"]" mise.toml || grep -qxF "[tasks.$task]" mise.toml; then
         printf 'ok - mise registers %s\n' "$task"
