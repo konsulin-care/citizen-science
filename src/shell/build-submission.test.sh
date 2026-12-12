@@ -466,6 +466,15 @@ else
     printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
     fail=1
 fi
+# The one-line error alone cannot say why: the tool's own message has to reach
+# stderr, or a rejection and a missing tool would read exactly the same.
+if grep -q 'bibtex: stub failure' "$fixture/stderr"; then
+    printf 'ok - a failing bibtex prints its log tail\n'
+else
+    printf 'not ok - a failing bibtex prints its log tail\n'
+    printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
+    fail=1
+fi
 if [ -f "$failed_archive" ]; then
     printf 'not ok - a failing bibtex writes no archive\n'
     fail=1

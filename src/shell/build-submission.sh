@@ -181,6 +181,7 @@ compile_bibliography() {
     printf '\\bibdata{references.bib}\n' >> "$aux"
     printf '\\bibstyle{%s}\n' "$style" >> "$aux"
     if ! (cd "$bundle" && bibtex article) > "$tmp/bibtex.log" 2>&1; then
+        tail -n 20 "$tmp/bibtex.log" >&2 || true
         fail "bibtex rejected references.bib for $id"
     fi
     rm -f "$aux" "$bundle/article.blg"
