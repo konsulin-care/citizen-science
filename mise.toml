@@ -15,6 +15,10 @@ depends = ["lint:*"]
 description = "Lint markdown and Quarto markdown with rumdl; pass files or directories to narrow the scope"
 run = "rumdl check"
 
+[tasks."test:shell"]
+description = "Run the shell test suites for every script under src/shell; each suite builds its own fixtures and needs no TeX engine"
+run = "sh -c 'for t in src/shell/*.test.sh; do sh \"$t\" || exit 1; done'"
+
 [tasks."setup:tinytex"]
 description = "Ensure a TeX engine is reachable and the declared LaTeX packages are installed; accept an engine on PATH or under a TinyTeX root, install TinyTeX via Quarto only otherwise, then probe src/tex/tex-packages.txt and install what is missing"
 run = "sh src/shell/ensure-tex.sh"

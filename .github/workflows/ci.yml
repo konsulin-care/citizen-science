@@ -10,6 +10,15 @@ jobs:
       - uses: jdx/mise-action@v2
       - run: mise run lint:md
 
+  # The shell suites stub every external tool and need no TeX engine, so they
+  # gate a pull request without the TinyTeX install the render matrix pays for.
+  shell-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run test:shell
+
   changes:
     runs-on: ubuntu-latest
     outputs:
