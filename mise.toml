@@ -16,7 +16,7 @@ description = "Lint markdown and Quarto markdown with rumdl; pass files or direc
 run = "rumdl check"
 
 [tasks."setup:tinytex"]
-description = "Ensure a TeX engine is reachable; accept an engine on PATH or under a TinyTeX root and only otherwise install TinyTeX via Quarto"
+description = "Ensure a TeX engine is reachable and the declared LaTeX packages are installed; accept an engine on PATH or under a TinyTeX root, install TinyTeX via Quarto only otherwise, then probe src/tex/tex-packages.txt and install what is missing"
 run = "sh src/shell/ensure-tex.sh"
 
 [tasks.render]
