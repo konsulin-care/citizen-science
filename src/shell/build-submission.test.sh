@@ -50,6 +50,28 @@ exit 0
 STUB
 chmod +x "$bin/bibtex"
 
+# A TinyTeX root that carries bibtex and one that carries nothing, so a case
+# can decide whether the tool is reachable through a root or not at all.
+tex_root=$fixture/tinytex
+tex_bin=$tex_root/bin/x86_64-linux
+empty_root=$fixture/empty-root
+mkdir -p "$tex_bin" "$empty_root"
+cp "$bin/bibtex" "$tex_bin/bibtex"
+
+# A hermetic PATH for the cases that care where bibtex comes from: every core
+# utility the assembler needs is linked into one directory, the rendering tools
+# stay stubbed, and no TeX tool is reachable, so a host installation can never
+# decide a case.
+nobib_bin=$fixture/nobib-bin
+mkdir -p "$nobib_bin"
+for util in awk basename cat chmod cp dirname grep gzip head mkdir mktemp mv rm \
+    sed sh sort tail tar tr wc; do
+    origin=$(command -v "$util" 2>/dev/null) || continue
+    [ -n "$origin" ] || continue
+    ln -s "$origin" "$nobib_bin/$util"
+done
+cp "$bin/mise" "$bin/quarto" "$bin/pdflatex" "$bin/lualatex" "$nobib_bin/"
+
 # check <name> <expected> <actual>
 check() {
     if [ "$3" = "$2" ]; then
@@ -162,14 +184,22 @@ extract_to() {
     tar -xzf "$1" -C "$2"
 }
 
-# run_build <manuscript> <archive> — run the assembler with only the fixture
-# rendering stubs on PATH, capturing status and output.
-run_build() {
+# run_build_variant <manuscript> <archive> <path> <tinytex-root> — run the
+# assembler with an explicit PATH and TeX root, capturing status and output.
+run_build_variant() {
     : > "$bibtex_log"
-    PATH="$bin:$PATH" BIBTEX_LOG="$bibtex_log" BIBTEX_EXIT="${BIBTEX_EXIT:-0}" \
+    PATH="$3" TINYTEX_ROOT="$4" BIBTEX_LOG="$bibtex_log" \
+        BIBTEX_EXIT="${BIBTEX_EXIT:-0}" \
         sh "$script" "$1" "$2" \
         > "$fixture/stdout" 2> "$fixture/stderr"
     status=$?
+}
+
+# run_build <manuscript> <archive> — the fixture default: the tool stubs on
+# PATH, bibtex included, and a TeX root that carries nothing, so the host's own
+# TinyTeX can never decide a case.
+run_build() {
+    run_build_variant "$1" "$2" "$bin:$PATH" "$empty_root"
 }
 
 make_manuscript "$fixture/root"
@@ -385,6 +415,42 @@ else
     fail=1
 fi
 mv "$fixture/article.bbl.saved" "$manuscript/article.bbl"
+
+# Quarto keeps TinyTeX off PATH, so the assembler has to resolve bibtex itself:
+# a bibliography compile that only works when the tool happens to be on PATH
+# fails every CI run while passing on a workstation that has TeX installed.
+root_archive=$fixture/archives/bibtex-root.tar.gz
+run_build_variant "$manuscript" "$root_archive" "$nobib_bin" "$tex_root"
+check "bibtex reachable only through a TinyTeX root assembles" 0 "$status"
+if [ -f "$root_archive" ] && [ -s "$bibtex_log" ]; then
+    printf 'ok - the resolved bibtex still validates the bibliography\n'
+else
+    printf 'not ok - the resolved bibtex still validates the bibliography\n'
+    printf '  archive: %s\n  bibtex log: %s\n' \
+        "$(cat "$bibtex_log" 2>/dev/null)" "$(cat "$fixture/stderr" 2>/dev/null)"
+    fail=1
+fi
+
+# No bibtex on PATH and none in any probed root: the validation is never
+# skipped, the run fails and names the setup task that would fix it.
+missing_bibtex_archive=$fixture/archives/bibtex-missing.tar.gz
+run_build_variant "$manuscript" "$missing_bibtex_archive" "$nobib_bin" \
+    "$empty_root"
+expect_fail "an unreachable bibtex fails the run"
+if grep -q 'bibtex' "$fixture/stderr" &&
+    grep -q 'setup:tinytex' "$fixture/stderr"; then
+    printf 'ok - an unreachable bibtex names bibtex and the setup task\n'
+else
+    printf 'not ok - an unreachable bibtex names bibtex and the setup task\n'
+    printf '  stderr: %s\n' "$(cat "$fixture/stderr")"
+    fail=1
+fi
+if [ -f "$missing_bibtex_archive" ]; then
+    printf 'not ok - an unreachable bibtex writes no archive\n'
+    fail=1
+else
+    printf 'ok - an unreachable bibtex writes no archive\n'
+fi
 
 # A failing bibtex fails the run, names the bibliography it rejected and
 # writes no archive: shipping unchecked bibliography source would fail at the

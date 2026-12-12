@@ -7,10 +7,13 @@
 #   $3   optional repo root override (used by tests); defaults to the repo
 #        inferred from this script's location
 #
-# The assembler packages existing render output and compiles the bibliography
-# inside its own bundle: it never runs LaTeX, checks nothing and stages
-# nothing.  The caller renders first, checks the archive under its own staging
-# directory and publishes the archive last.
+# The assembler packages existing render output and validates the bibliography
+# with bibtex inside its own bundle: it never runs LaTeX, checks nothing and
+# stages nothing.  Quarto keeps its TinyTeX off PATH and a mise task dependency
+# cannot export PATH to the tasks that follow it, so bibtex is resolved through
+# tex-path.sh like every other TeX tool this pipeline calls.  The caller renders
+# first, checks the archive under its own staging directory and publishes the
+# archive last.
 #
 # Members, all at the archive root, are article.tex with its bibliography
 # rewritten to a local references.bib pruned to the cited entries, the LaTeX
@@ -28,6 +31,8 @@
 # Exit status: 0 when the archive is written, otherwise 1.
 
 set -eu
+
+. "$(dirname "$0")/tex-path.sh"
 
 manuscript=${1:?usage: sh src/shell/build-submission.sh <manuscript directory> <archive path> [root]}
 archive=${2:?usage: sh src/shell/build-submission.sh <manuscript directory> <archive path> [root]}
@@ -155,7 +160,10 @@ prune_bibliography() {
 }
 
 # compile_bibliography <bundle> <style> - validate references.bib inside
-# <bundle> and leave no member behind.  The aux is written by hand because the
+# <bundle> and leave no member behind.  bibtex is resolved through tex-path.sh
+# first: an unreachable bibtex fails the run with one line that names the setup
+# task instead of reporting a rejected bibliography, and the validation never
+# degrades into a skipped check.  The aux is written by hand because the
 # assembler must not run LaTeX.  Every byproduct bibtex leaves behind, that aux
 # and its own .blg log, is removed afterwards together with the compiled .bbl,
 # so the archive ships bibliography source only.  Rendering leaves no
@@ -163,6 +171,8 @@ prune_bibliography() {
 compile_bibliography() {
     bundle=$1
     style=$2
+    tex_tool_on_path bibtex ||
+        fail "no bibtex on PATH and no TinyTeX root provides it for $id; run mise run setup:tinytex"
     aux=$bundle/article.aux
     : > "$aux"
     for key in $(cite_keys_from_rendered "$bundle/article.tex" | sort -u); do
