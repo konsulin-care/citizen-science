@@ -1,0 +1,44 @@
+# Declarations {#sec-declarations .doco-section .unnumbered}
+
+## Ethics approval and consent to participate {-}
+
+Ethical approval was not required; the review used only publicly available
+documents.
+
+## Consent for publication {-}
+
+Not applicable.
+
+## Availability of data and materials {-}
+
+All sources analysed are publicly available and cited in the text. The
+codebook, search log and per-case score sheets are provided as supplementary
+material, and the manuscript source files are held in the project repository.
+
+## Funding {-}
+
+This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors.
+
+## Declaration of competing interest {-}
+
+AL reports a relationship with PT Teman Konsulin Sejawat that includes board
+membership and equity or stocks. HHA reports a relationship with PT Atensi Kini
+that includes board membership, employment and equity or stocks. AL is the
+founder of PT Teman Konsulin Sejawat, listed among the authors' affiliations.
+PT Teman Konsulin Sejawat develops a free, open-source platform for
+longitudinal surveys and health-data access, and neither company's platform,
+data nor staff had any role in the design, analysis or writing of this review.
+No author currently serves, or has served, as an editor, associate editor or
+editorial board member of SSM - Mental Health. No other relationship or
+activity could be perceived as influencing this work. All other authors declare
+that they have no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
+
+## Generative AI {-}
+
+During the preparation of this work the authors used a large language model to
+suggest grammatical and language improvements to text written by the authors.
+The tool did not generate text, data or analysis. The authors reviewed and
+edited the output and take full responsibility for the content of the
+publication.

@@ -1,0 +1,189 @@
+% Score-matrix drawing macro.
+%
+% \scorematrix{<rows>}{<columns>}{<cell scores>}
+%
+%   <rows>        comma-separated row labels, top to bottom
+%   <columns>     comma-separated column labels, left to right
+%   <cell scores> comma-separated scores, row-major, one per cell
+%
+% A score is rendered as a filled cell with its code in the middle.  The
+% recognised codes are Y (met), P (partly met), N (not met) and NR (not
+% reported); any other value, including an empty one, gets the neutral
+% unknown style.  The matrix needs only TikZ/pgf.
+%
+% Geometry can be changed before the call, for example:
+%   \setlength{\scorematrixcellwidth}{0.8cm}
+%   \setlength{\scorematrixcellheight}{0.6cm}
+%   \renewcommand{\scorematrixcolumnlabelangle}{45}
+%
+% Codes can be hidden with \scorematrixshowcodesfalse.
+
+\RequirePackage{tikz}
+
+% Semantic score colours.  Provided here as well as in the palette file so
+% this macro compiles with pgf alone.
+\providecolor{scoreYes}{HTML}{009E73}
+\providecolor{scorePartial}{HTML}{E69F00}
+\providecolor{scoreNo}{HTML}{D55E00}
+\providecolor{scoreNotReported}{HTML}{999999}
+\providecolor{scoreUnknown}{HTML}{EEEEEE}
+\providecolor{scoreYesText}{HTML}{FFFFFF}
+\providecolor{scorePartialText}{HTML}{000000}
+\providecolor{scoreNoText}{HTML}{FFFFFF}
+\providecolor{scoreNotReportedText}{HTML}{FFFFFF}
+\providecolor{scoreUnknownText}{HTML}{666666}
+
+\ifdefined\scorematrixcellwidth\else
+    \newlength{\scorematrixcellwidth}
+\fi
+\ifdefined\scorematrixcellheight\else
+    \newlength{\scorematrixcellheight}
+\fi
+\ifdefined\scorematrixrowlabelwidth\else
+    \newlength{\scorematrixrowlabelwidth}
+\fi
+\ifdefined\scorematrixlabelsep\else
+    \newlength{\scorematrixlabelsep}
+\fi
+\ifdefined\scorematrixcolumnlabelsep\else
+    \newlength{\scorematrixcolumnlabelsep}
+\fi
+\setlength{\scorematrixcellwidth}{0.68cm}
+\setlength{\scorematrixcellheight}{0.46cm}
+\setlength{\scorematrixrowlabelwidth}{3.2cm}
+\setlength{\scorematrixlabelsep}{0.16cm}
+\setlength{\scorematrixcolumnlabelsep}{0.12cm}
+
+\providecommand{\scorematrixcolumnlabelangle}{0}
+
+\ifdefined\ifscorematrixshowcodes\else
+    \newif\ifscorematrixshowcodes
+    \scorematrixshowcodestrue
+\fi
+
+\ifdefined\scorematrixcolumncount\else
+    \newcount\scorematrixcolumncount
+\fi
+\ifdefined\scorematrixcolumnindex\else
+    \newcount\scorematrixcolumnindex
+\fi
+\ifdefined\scorematrixrowindex\else
+    \newcount\scorematrixrowindex
+\fi
+
+% Score -> fill and text colour lookup tables.
+\expandafter\def\csname scorematrixfill@Y\endcsname{scoreYes}
+\expandafter\def\csname scorematrixfill@P\endcsname{scorePartial}
+\expandafter\def\csname scorematrixfill@N\endcsname{scoreNo}
+\expandafter\def\csname scorematrixfill@NR\endcsname{scoreNotReported}
+\expandafter\def\csname scorematrixtext@Y\endcsname{scoreYesText}
+\expandafter\def\csname scorematrixtext@P\endcsname{scorePartialText}
+\expandafter\def\csname scorematrixtext@N\endcsname{scoreNoText}
+\expandafter\def\csname scorematrixtext@NR\endcsname{scoreNotReportedText}
+
+\tikzset{
+    scorematrix picture/.style={
+        line cap=round,
+        line join=round,
+        baseline=(current bounding box.center)
+    },
+    scorematrix row label/.style={
+        anchor=east,
+        align=right,
+        text width=\scorematrixrowlabelwidth,
+        font=\sffamily\scriptsize,
+        inner sep=1pt
+    },
+    scorematrix column label/.style={
+        anchor=south,
+        align=center,
+        rotate=\scorematrixcolumnlabelangle,
+        font=\sffamily\scriptsize,
+        inner sep=1pt
+    },
+    scorematrix cell label/.style={
+        font=\sffamily\bfseries\scriptsize,
+        inner sep=0pt
+    },
+    scorematrix cell border/.style={
+        draw=white,
+        line width=0.4pt
+    }
+}
+
+% \scorematrix{<rows>}{<columns>}{<cell scores>} -- draw a labelled score
+% matrix.  All data, including labels and scores, comes from the arguments.
+\providecommand{\scorematrix}[3]{%
+    \begin{tikzpicture}[scorematrix picture]
+        % Count the column labels so that the flat score list can wrap.
+        \scorematrixcolumncount=0
+        \foreach \scorematrixcolumnlabel in {#2} {%
+            \advance\scorematrixcolumncount by 1
+        }%
+        \ifnum\scorematrixcolumncount<1
+            \scorematrixcolumncount=1
+        \fi
+
+        % Column labels above the grid.
+        \foreach \scorematrixcolumnlabel [count=\scorematrixcolumn from 0] in {#2} {%
+            \node[scorematrix column label]
+            at (\scorematrixcolumn*\scorematrixcellwidth,
+                0.5\scorematrixcellheight+\scorematrixcolumnlabelsep)
+            {\scorematrixcolumnlabel};%
+        }%
+
+        % Row labels to the left of the grid.
+        \foreach \scorematrixrowlabel [count=\scorematrixrow from 0] in {#1} {%
+            \node[scorematrix row label]
+            at (-\scorematrixlabelsep, -\scorematrixrow*\scorematrixcellheight)
+            {\scorematrixrowlabel};%
+        }%
+
+        % Cells, consumed row-major from the flat score list.
+        \scorematrixcolumnindex=0
+        \scorematrixrowindex=0
+        \foreach \scorematrixscore in {#3} {%
+            \ifcsname scorematrixfill@\scorematrixscore\endcsname
+                \edef\scorematrixfill{\csname scorematrixfill@\scorematrixscore\endcsname}%
+            \else
+                \def\scorematrixfill{scoreUnknown}%
+            \fi
+            \ifcsname scorematrixtext@\scorematrixscore\endcsname
+                \edef\scorematrixtext{\csname scorematrixtext@\scorematrixscore\endcsname}%
+            \else
+                \def\scorematrixtext{scoreUnknownText}%
+            \fi
+            \path[fill=\scorematrixfill]
+                (\the\scorematrixcolumnindex*\scorematrixcellwidth
+                    -0.5\scorematrixcellwidth,
+                 -\the\scorematrixrowindex*\scorematrixcellheight
+                    +0.5\scorematrixcellheight)
+                rectangle
+                (\the\scorematrixcolumnindex*\scorematrixcellwidth
+                    +0.5\scorematrixcellwidth,
+                 -\the\scorematrixrowindex*\scorematrixcellheight
+                    -0.5\scorematrixcellheight);
+            \draw[scorematrix cell border]
+                (\the\scorematrixcolumnindex*\scorematrixcellwidth
+                    -0.5\scorematrixcellwidth,
+                 -\the\scorematrixrowindex*\scorematrixcellheight
+                    +0.5\scorematrixcellheight)
+                rectangle
+                (\the\scorematrixcolumnindex*\scorematrixcellwidth
+                    +0.5\scorematrixcellwidth,
+                 -\the\scorematrixrowindex*\scorematrixcellheight
+                    -0.5\scorematrixcellheight);
+            \ifscorematrixshowcodes
+                \node[scorematrix cell label, text=\scorematrixtext]
+                at (\the\scorematrixcolumnindex*\scorematrixcellwidth,
+                    -\the\scorematrixrowindex*\scorematrixcellheight)
+                {\scorematrixscore};%
+            \fi
+            \advance\scorematrixcolumnindex by 1
+            \ifnum\scorematrixcolumnindex=\scorematrixcolumncount
+                \scorematrixcolumnindex=0
+                \advance\scorematrixrowindex by 1
+            \fi
+        }%
+    \end{tikzpicture}%
+}

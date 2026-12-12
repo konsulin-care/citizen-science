@@ -1,0 +1,221 @@
+% Graphical abstract for the case-series review.
+%
+% This file is the data: every cell below is one explicit score transcribed
+% from the eight score sheets in supplementaries/score-AL.  There is no
+% parser and no generated data file.
+%
+% Compile from the repository root with:
+%   mise run render:graphic manuscripts/case-series-review
+%
+% The page is fixed at 14 x 5.5 cm, the size Elsevier accepts for a graphical
+% abstract.  The drawing uses the shared Okabe-Ito palette, the shared score
+% fill tables and the shared lesson rail; it deliberately avoids
+% \scorematrix so that not-reported cells can carry a hatch pattern and the
+% two failures can carry a verdict glyph.
+
+\documentclass[border=0pt]{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+
+% Resolve the shared drawing layers from the repository root, or from this
+% directory when TeX is run next to the manuscript.
+\makeatletter
+\providecommand{\gafigureinput}[1]{%
+    \IfFileExists{src/tex/#1.tex}{\input{src/tex/#1}}{%
+        \IfFileExists{#1.tex}{\input{#1}}{\input{../../src/tex/#1}}}%
+}
+\makeatother
+
+\gafigureinput{okabe-ito}
+\gafigureinput{score-matrix}
+\gafigureinput{lesson-rail}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Geometry of the matrix.  Eight case rows of 0.46 cm and six stage columns
+% of 0.56 cm fit inside the 14 x 5.5 cm page.
+\newcommand{\gacellwidth}{0.56}
+\newcommand{\gacellheight}{0.46}
+\newcommand{\gagridleft}{2.55}
+\newcommand{\gagridtop}{-0.85}
+
+\setlength{\lessonrailrowheight}{0.9cm}
+\setlength{\lessonrailwidth}{6.9cm}
+
+\tikzset{
+    ga case label/.style={
+        anchor=east,
+        font=\sffamily\tiny,
+        inner sep=1pt
+    },
+    ga stage label/.style={
+        anchor=south,
+        font=\sffamily\bfseries\tiny,
+        inner sep=1pt
+    },
+    ga cell code/.style={
+        font=\sffamily\bfseries\tiny,
+        inner sep=0pt
+    },
+    ga legend label/.style={
+        anchor=west,
+        font=\sffamily\tiny,
+        inner sep=1pt
+    }
+}
+
+% \gacell{<column 0-5>}{<row 0-7>}{<score>} -- draw one score cell.
+% Scores come from the shared lookup tables.  NR is hatched; anything not in
+% the tables gets the neutral unknown style.
+\newcommand{\gacell}[3]{%
+    \pgfmathsetmacro{\gacellx}{\gagridleft+\gacellwidth/2+#1*\gacellwidth}%
+    \pgfmathsetmacro{\gacelly}{\gagridtop-#2*\gacellheight}%
+    \ifcsname scorematrixfill@#3\endcsname
+        \edef\gafill{\csname scorematrixfill@#3\endcsname}%
+    \else
+        \def\gafill{scoreUnknown}%
+    \fi
+    \ifcsname scorematrixtext@#3\endcsname
+        \edef\gacodetext{\csname scorematrixtext@#3\endcsname}%
+    \else
+        \def\gacodetext{scoreUnknownText}%
+    \fi
+    \def\gacellscore{#3}%
+    \def\ganotreportNR{NR}%
+    \begin{scope}
+        \clip
+            (\gacellx-\gacellwidth/2, \gacelly+\gacellheight/2)
+            rectangle
+            (\gacellx+\gacellwidth/2, \gacelly-\gacellheight/2);
+        \fill[\gafill]
+            (\gacellx-\gacellwidth/2, \gacelly+\gacellheight/2)
+            rectangle
+            (\gacellx+\gacellwidth/2, \gacelly-\gacellheight/2);
+        \ifx\gacellscore\ganotreportNR
+            \fill[pattern=north east lines, pattern color=white]
+                (\gacellx-\gacellwidth/2, \gacelly+\gacellheight/2)
+                rectangle
+                (\gacellx+\gacellwidth/2, \gacelly-\gacellheight/2);
+            \gdef\gacodetext{black}%
+        \fi
+    \end{scope}
+    \draw[draw=white, line width=0.4pt]
+        (\gacellx-\gacellwidth/2, \gacelly+\gacellheight/2)
+        rectangle
+        (\gacellx+\gacellwidth/2, \gacelly-\gacellheight/2);
+    \node[ga cell code, text=\gacodetext] at (\gacellx,\gacelly) {#3};%
+}
+
+% \gacase{<row 0-7>}{<case label>} -- place the case label for one row.
+\newcommand{\gacase}[2]{%
+    \pgfmathsetmacro{\gacasey}{\gagridtop-#1*\gacellheight}%
+    \node[ga case label] at (\gagridleft-0.1,\gacasey) {#2};%
+}
+
+% \gaverdict{<row 0-7>} -- mark a failure row with its verdict glyph.
+\newcommand{\gaverdict}[1]{%
+    \pgfmathsetmacro{\gaverdictx}{\gagridleft+6*\gacellwidth+0.24}%
+    \pgfmathsetmacro{\gaverdicty}{\gagridtop-#1*\gacellheight}%
+    \node[circle, fill=scoreNo, text=white, inner sep=0.5pt,
+          font=\sffamily\bfseries\tiny]
+        at (\gaverdictx,\gaverdicty) {$\times$};%
+}
+
+% \galegend{<x>}{<score>}{<label>} -- one legend entry.
+\newcommand{\galegend}[3]{%
+    \ifcsname scorematrixfill@#2\endcsname
+        \edef\gafill{\csname scorematrixfill@#2\endcsname}%
+    \else
+        \def\gafill{scoreUnknown}%
+    \fi
+    \def\galegendscore{#2}%
+    \def\galegendNR{NR}%
+    \fill[\gafill] (#1,-4.52) rectangle (#1+0.18,-4.70);
+    \ifx\galegendscore\galegendNR
+        \fill[pattern=north east lines, pattern color=white]
+            (#1,-4.52) rectangle (#1+0.18,-4.70);
+    \fi
+    \draw[draw=white, line width=0.4pt] (#1,-4.52) rectangle (#1+0.18,-4.70);
+    \node[ga legend label] at (#1+0.22,-4.61) {#3};%
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, line cap=round, line join=round]
+
+% Fixed page: the standalone class crops to this bounding box exactly.
+\useasboundingbox (0,0) rectangle (14cm,-5.5cm);
+
+% Claim line.
+\node[anchor=north west, align=left, text width=13.8cm,
+      font=\sffamily\bfseries\small]
+    at (0,-0.02)
+    {Citizen involvement changed the research more readily than it changed
+     decisions};
+
+% Stage column labels.
+\foreach \gastage [count=\gacol from 0] in {A1,A2,A3,A4,A5,A6} {%
+    \pgfmathsetmacro{\gastagex}{\gagridleft+\gacellwidth/2+\gacol*\gacellwidth}%
+    \node[ga stage label] at (\gastagex,-0.64) {\gastage};%
+}
+\node[ga stage label] at (6.55,-0.64) {Four lessons};
+
+% Case labels, in the order of the cross-case table.
+\gacase{0}{CoAct}
+\gacase{1}{HoeGekIsNL}
+\gacase{2}{PLRC}
+\gacase{3}{Youth-GEMS}
+\gacase{4}{LaporCovid-19}
+\gacase{5}{Red Cross (CBS)}
+\gacase{6}{Crisis Text Line}
+\gacase{7}{Samaritans Radar}
+
+% Domain A scores, row-major, transcribed from the eight score sheets.
+% A1 choosing the question; A2 designing methods and tools; A3 collecting
+% data; A4 analysing and interpreting data; A5 writing and sharing results;
+% A6 acting on findings.
+% CoAct
+\gacell{0}{0}{P}\gacell{1}{0}{Y}\gacell{2}{0}{P}\gacell{3}{0}{P}\gacell{4}{0}{P}\gacell{5}{0}{Y}
+% HoeGekIsNL
+\gacell{0}{1}{N}\gacell{1}{1}{NR}\gacell{2}{1}{P}\gacell{3}{1}{NR}\gacell{4}{1}{NR}\gacell{5}{1}{NR}
+% Patient-Led Research Collaborative
+\gacell{0}{2}{Y}\gacell{1}{2}{Y}\gacell{2}{2}{Y}\gacell{3}{2}{Y}\gacell{4}{2}{Y}\gacell{5}{2}{Y}
+% Youth-GEMS
+\gacell{0}{3}{N}\gacell{1}{3}{P}\gacell{2}{3}{NR}\gacell{3}{3}{N}\gacell{4}{3}{P}\gacell{5}{3}{NR}
+% LaporCovid-19
+\gacell{0}{4}{Y}\gacell{1}{4}{Y}\gacell{2}{4}{Y}\gacell{3}{4}{Y}\gacell{4}{4}{Y}\gacell{5}{4}{Y}
+% Community-based surveillance (Indonesian Red Cross)
+\gacell{0}{5}{N}\gacell{1}{5}{P}\gacell{2}{5}{P}\gacell{3}{5}{N}\gacell{4}{5}{N}\gacell{5}{5}{P}
+% Crisis Text Line
+\gacell{0}{6}{N}\gacell{1}{6}{N}\gacell{2}{6}{N}\gacell{3}{6}{N}\gacell{4}{6}{N}\gacell{5}{6}{N}
+% Samaritans Radar
+\gacell{0}{7}{N}\gacell{1}{7}{N}\gacell{2}{7}{N}\gacell{3}{7}{N}\gacell{4}{7}{N}\gacell{5}{7}{P}
+
+% Verdict glyphs: the two failures.
+\gaverdict{6}
+\gaverdict{7}
+
+% Four lessons with their fractions.
+\node[anchor=north west, inner sep=0pt] at (6.55,-1.1) {%
+    \lessonrail{%
+        Citizens set the question in \mbox{2/8} cases,%
+        Findings reached decisions in \mbox{1/8} cases,%
+        Contributors chose their credit in \mbox{0/8} cases,%
+        Both failures broke down at consent in \mbox{2/2}%
+    }%
+};
+
+% Legend and stage key.
+\galegend{0}{Y}{met}
+\galegend{1.7}{P}{partly met}
+\galegend{3.4}{N}{not met}
+\galegend{5.1}{NR}{not reported (hatched)}
+\node[ga legend label] at (8.9,-4.61) {$\times$ failure verdict};
+
+\node[anchor=west, font=\sffamily\tiny] at (0,-4.98)
+    {A1 question $\cdot$ A2 design $\cdot$ A3 collect $\cdot$
+     A4 analyse $\cdot$ A5 write $\cdot$ A6 act on findings};
+
+\end{tikzpicture}
+\end{document}

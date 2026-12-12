@@ -2,7 +2,7 @@
 
 Scores draw on the consortium's website and project pages [@prbb2023;
 @youthgems_research; @youthgems_decisions2025; @youthgems_expert2025] and one
-conference abstract [@youthgems_earma2024]; no peer-reviewed output exists yet.
+conference abstract [@youthgems_earma2024]. No peer-reviewed output exists yet.
 Young Experts shaped the app's wording and visuals (A2 = `P`) and help create
 social-media content, but the consortium set the research questions and
 explicitly excluded them from building and validating the AI model (A4 = `N`).

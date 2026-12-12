@@ -15,11 +15,59 @@ depends = ["lint:*"]
 description = "Lint markdown and Quarto markdown with rumdl; pass files or directories to narrow the scope"
 run = "rumdl check"
 
+[tasks."test:shell"]
+description = "Run the shell test suites for every script under src/shell; each suite builds its own fixtures and needs no TeX engine"
+run = "sh -c 'for t in src/shell/*.test.sh; do sh \"$t\" || exit 1; done'"
+
 [tasks."setup:tinytex"]
-description = "Ensure a TeX engine is available; install TinyTeX via Quarto when none is found"
+description = "Ensure a TeX engine is reachable and the declared LaTeX packages are installed; accept an engine on PATH or under a TinyTeX root, install TinyTeX via Quarto only otherwise, then probe src/tex/tex-packages.txt and install what is missing"
 run = "sh src/shell/ensure-tex.sh"
 
 [tasks.render]
-description = "Render a Quarto manuscript; pass a .qmd path relative to the repo root"
+description = "Render a manuscript component by component in order graphic, titlepage, article, supplementary, cover; the graphical abstract renders first because the article embeds it; pass the manuscript directory relative to the repo root"
 depends = ["setup:tinytex"]
-run = "quarto render"
+run = "sh src/shell/render.sh all"
+
+[tasks."render:article"]
+description = "Render a manuscript's article.qmd; the article embeds graphical-abstract.pdf, so run render:graphic first when the manuscript has a graphical abstract; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh article"
+
+[tasks."render:titlepage"]
+description = "Render a manuscript's separate title page with author details; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh titlepage"
+
+[tasks."render:supplementary"]
+description = "Render a manuscript's supplementary.qmd when present; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh supplementary"
+
+[tasks."render:graphic"]
+description = "Compile a manuscript's graphical abstract with the resolved lualatex, from PATH or the TinyTeX root the scripts add to PATH themselves; it runs before the article, which embeds graphical-abstract.pdf; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh graphic"
+
+[tasks."render:cover"]
+description = "Render a manuscript's cover letter when present; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/render.sh cover"
+
+[tasks."submission:check"]
+description = "Check a rendered submission archive against the journal's structural, length, citation-style and declaration rules and compile it with both TeX engines; pass the archive path"
+depends = ["setup:tinytex"]
+run = "sh src/shell/check-submission.sh"
+
+[tasks.submission]
+description = "Render, assemble, check and publish a manuscript as submissions/<id>.tar.gz; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/submission.sh"
+
+[tasks."submission:clean"]
+description = "Remove a manuscript's build directory, including render logs and leftovers; pass the manuscript directory relative to the repo root"
+run = "sh -c 'rm -rf \"$1/build\"' _"
+
+[tasks.build-submission]
+description = "Package a rendered manuscript into a self-contained submission tarball; pass the manuscript directory relative to the repo root"
+depends = ["setup:tinytex"]
+run = "sh src/shell/build-submission.sh"

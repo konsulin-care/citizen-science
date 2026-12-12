@@ -3,7 +3,16 @@ metadata-files:
 - _author.yml
 - _abstract.yml
 - _frontmatter.yml
+- _journal.yml
 bibliography: ../references.bib
+# The graphical abstract is this manuscript's build input, so the include lives
+# here and not in the project _quarto.yml: a manuscript without a graphical
+# abstract is not made to need graphical-abstract.pdf.
+format:
+  elsevier-pdf:
+    journal:
+      graphical-abstract: |
+        \includegraphics[width=\textwidth]{graphical-abstract.pdf}
 ---
 
 {{< include blocks/_introduction.qmd >}}
@@ -15,6 +24,10 @@ bibliography: ../references.bib
 {{< include blocks/_discussion.qmd >}}
 
 {{< include blocks/_conclusion.qmd >}}
+
+{{< include blocks/_declarations.qmd >}}
+
+{{< include blocks/_author-contribution.qmd >}}
 
 # References {-}
 

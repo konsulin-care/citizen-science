@@ -22,7 +22,7 @@ jobs:
           echo "manuscripts=$ids" >> "$GITHUB_OUTPUT"
           echo "release tag $TAG -> $ids"
 
-  render:
+  build:
     needs: resolve
     if: needs.resolve.outputs.manuscripts != '[]'
     runs-on: ubuntu-latest
@@ -36,29 +36,46 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.TinyTeX
-          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
-      - run: mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
+          # The setup step verifies and repairs the declared LaTeX packages, so
+          # the cache stays an optimisation: keying it on the package list only
+          # means a list edit buys a clean install instead of a repair.
+          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml', 'src/tex/tex-packages.txt') }}
+      - name: Render, check and package the submission
+        run: mise run submission "manuscripts/${{ matrix.manuscript }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Stage PDF under its manuscript id
-        run: cp "manuscripts/${{ matrix.manuscript }}/article.pdf" "${{ matrix.manuscript }}.pdf"
+      - name: Stage release assets under their manuscript id
+        run: |
+          cp "manuscripts/${{ matrix.manuscript }}/article.pdf" "${{ matrix.manuscript }}.pdf"
+          cp "manuscripts/${{ matrix.manuscript }}/supplementary.pdf" "${{ matrix.manuscript }}-supplementary.pdf"
+          cp "submissions/${{ matrix.manuscript }}.tar.gz" "${{ matrix.manuscript }}.tar.gz"
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.manuscript }}-pdf
+          name: ${{ matrix.manuscript }}-article-pdf
           path: ${{ matrix.manuscript }}.pdf
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-supplementary-pdf
+          path: ${{ matrix.manuscript }}-supplementary.pdf
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-tarball
+          path: ${{ matrix.manuscript }}.tar.gz
           if-no-files-found: error
 
   upload:
-    needs: render
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: '*-pdf'
+          pattern: '*'
           merge-multiple: true
-      - name: Attach PDFs to the published release
+      - name: Attach article, supplementary and tarball to the published release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" ./*.pdf --clobber
+        run: gh release upload "$TAG" ./*.pdf ./*.tar.gz --clobber

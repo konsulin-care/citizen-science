@@ -6,12 +6,14 @@ authors:
     affiliations:
       - ref: ui
       - ref: rug
+      - ref: konsulin
     corresponding: true
     email: aly.lamuri@ui.ac.id
     roles:
       - conceptualization
       - formal-analysis
       - investigation
+      - methodology
       - project-administration
       - resources
       - writing-original-draft
@@ -23,6 +25,7 @@ authors:
     affiliations:
       - ref: binus
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Feri
@@ -31,6 +34,7 @@ authors:
     affiliations:
       - ref: binus
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Haykal Hafidzul
@@ -40,6 +44,7 @@ authors:
       - ref: ui
       - ref: attentive
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Firas Farisi
@@ -48,6 +53,7 @@ authors:
     affiliations:
       - ref: umcg
     roles:
+      - conceptualization
       - writing-review-editing
   - name:
       given: Novika Purnama
@@ -56,6 +62,7 @@ authors:
     affiliations:
       - ref: rug
     roles:
+      - conceptualization
       - writing-review-editing
 affiliations:
   - id: ui
@@ -68,6 +75,10 @@ affiliations:
     ror: https://ror.org/012p63287
     city: Groningen
     country: Netherlands
+  - id: konsulin
+    name: PT Teman Konsulin Sejawat
+    city: Jakarta
+    country: ID
   - id: binus
     name: Binus University
     ror: https://ror.org/03zmf4s77

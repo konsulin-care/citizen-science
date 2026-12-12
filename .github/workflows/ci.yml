@@ -10,6 +10,15 @@ jobs:
       - uses: jdx/mise-action@v2
       - run: mise run lint:md
 
+  # The shell suites stub every external tool and need no TeX engine, so they
+  # gate a pull request without the TinyTeX install the render matrix pays for.
+  shell-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run test:shell
+
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -37,13 +46,35 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.TinyTeX
-          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
-      - run: mise run render "manuscripts/${{ matrix.manuscript }}/article.qmd"
+          # The setup step verifies and repairs the declared LaTeX packages, so
+          # the cache stays an optimisation: keying it on the package list only
+          # means a list edit buys a clean install instead of a repair.
+          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml', 'src/tex/tex-packages.txt') }}
+      - name: Render, check and package the submission
+        run: mise run submission "manuscripts/${{ matrix.manuscript }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.manuscript }}-pdf
           path: manuscripts/${{ matrix.manuscript }}/article.pdf
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-supplementary-pdf
+          path: manuscripts/${{ matrix.manuscript }}/supplementary.pdf
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-title-page
+          path: manuscripts/${{ matrix.manuscript }}/title-page.pdf
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.manuscript }}-tarball
+          path: submissions/${{ matrix.manuscript }}.tar.gz
           retention-days: 7
           if-no-files-found: error

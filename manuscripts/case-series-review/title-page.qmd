@@ -1,0 +1,11 @@
+---
+metadata-files:
+  - _author.yml
+  - _frontmatter.yml
+keywords: []
+format:
+  elsevier-pdf:
+    keep-tex: false
+    journal:
+      formatting: preprint
+---

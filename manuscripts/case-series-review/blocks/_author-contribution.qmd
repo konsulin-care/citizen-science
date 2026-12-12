@@ -1,0 +1,7 @@
+# Author Contribution {#sec-author-contribution .deo-author-contribution .unnumbered}
+
+AL conceived and designed the review, developed the scoring framework, selected
+and scored all cases, analysed the scores and wrote the manuscript. NA, FS, HHA,
+FFA and NPS contributed to the conceptualization of the review and critically
+reviewed the manuscript. All authors approved the final version and agree to be
+accountable for all aspects of the work.
