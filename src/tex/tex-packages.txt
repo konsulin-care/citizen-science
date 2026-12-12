@@ -1,0 +1,34 @@
+# LaTeX packages the manuscripts need beyond a bare TinyTeX.
+#
+# Quarto installs TinyTeX as scheme-infraonly plus a curated package list, so a
+# fresh TinyTeX carries the engine but not necessarily every package our
+# documents load.  A cold install therefore fails the graphical abstract at
+# standalone.cls with "File `luatex85.sty' not found": standalone.cls requires
+# luatex85 whenever it runs under LuaTeX, and the TinyTeX bundle leaves it out.
+# src/shell/ensure-tex.sh installs and verifies what is listed here through
+# tlmgr before any render or archive check runs, so a cache miss repairs itself
+# instead of costing one TeX log tail per missing package.
+#
+# One line per package: the tlmgr package name, then the file kpsewhich
+# resolves.  Add a line when a manuscript needs a package the TinyTeX bundle
+# lacks; the file column is what the setup step probes.  Comments and blank
+# lines are ignored.
+luatex85 luatex85.sty
+standalone standalone.cls
+pgf tikz.sty
+xcolor xcolor.sty
+amsmath amsmath.sty
+amsfonts amssymb.sty
+koma-script scrartcl.cls
+fontspec fontspec.sty
+unicode-math unicode-math.sty
+tools longtable.sty
+# calc.sty ships in the tools package, so it needs no package of its own.
+tools calc.sty
+booktabs booktabs.sty
+microtype microtype.sty
+hyperref hyperref.sty
+natbib natbib.sty
+etoolbox etoolbox.sty
+graphics graphicx.sty
+iftex iftex.sty
