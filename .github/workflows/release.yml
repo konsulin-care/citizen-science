@@ -36,7 +36,10 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.TinyTeX
-          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml') }}
+          # The setup step verifies and repairs the declared LaTeX packages, so
+          # the cache stays an optimisation: keying it on the package list only
+          # means a list edit buys a clean install instead of a repair.
+          key: tinytex-${{ runner.os }}-${{ hashFiles('mise.toml', 'src/tex/tex-packages.txt') }}
       - name: Render, check and package the submission
         run: mise run submission "manuscripts/${{ matrix.manuscript }}"
         env:
