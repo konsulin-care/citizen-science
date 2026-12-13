@@ -9,3 +9,5 @@ manuscripts:
     path: manuscripts/case-series-review
   - id: citizen-centered-research
     path: manuscripts/citizen-centered-research
+  - id: open-source-infrastructure
+    path: manuscripts/open-source-infrastructure
