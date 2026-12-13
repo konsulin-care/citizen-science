@@ -10,12 +10,16 @@
 #
 # Rules:
 #   1. tag `v<major>.<minor>.<patch>` (for example v1.2.3) releases every
-#      manuscript: each <root>/manuscripts/<id>/ containing article.qmd.
+#      manuscript: each <root>/manuscripts/<id>/ containing article.qmd that is
+#      not a draft, where a draft declares `draft: true` in its own
+#      _frontmatter.yml (see draft.sh).
 #   2. tag `<id>-v<major>.<minor>.<patch>` with <id> matching [a-z0-9][a-z0-9-]*
 #      (for example id-a-v0.1.0) releases that manuscript only.
 #   3. any other tag (latest, v1.0, v1.0.0-rc1) releases nothing.
 #   4. rule 2 with an <id> that has no manuscripts/<id>/article.qmd is an error:
 #      one line on stderr, nothing on stdout, exit 1 (a typo must fail loudly).
+#      Rule 2 with an <id> that is a draft is the same error shape, so a tag can
+#      never publish a scaffold silently.
 #
 # Output: one compact JSON array line, [] when nothing matches.
 # Exit status: 0, or 1 for rule 4.
@@ -25,6 +29,8 @@ if [ -n "${2:-}" ]; then
 else
     root=$(dirname "$0")/../..
 fi
+
+. "$(dirname "$0")/draft.sh"
 
 tag=${1:-}
 
@@ -54,6 +60,7 @@ if printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
     for dir in "$root"/manuscripts/*/; do
         dir=${dir%/}
         [ -f "$dir/article.qmd" ] || continue
+        is_draft "$dir" && continue
         printf '%s\n' "${dir##*/}"
     done | emit_ids
     exit 0
@@ -66,6 +73,11 @@ id=$(
 
 if [ -n "$id" ]; then
     if [ -f "$root/manuscripts/$id/article.qmd" ]; then
+        if is_draft "$root/manuscripts/$id"; then
+            printf 'error: manuscripts/%s is marked draft for tag %s\n' \
+                "$id" "$tag" >&2
+            exit 1
+        fi
         printf '%s\n' "$id" | emit_ids
         exit 0
     fi
