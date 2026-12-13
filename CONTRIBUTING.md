@@ -110,6 +110,26 @@ Flags belong after `--`, which is what mise passes through to the task.
 reports both as warnings, and `validate:release` turns the missing authors into
 an error, so fill `_author.yml` and `_abstract.yml` before submitting.
 
+A freshly scaffolded manuscript is a **draft**: it has structure but no
+content. Record that in its own frontmatter metadata by adding one key to
+`manuscripts/<id>/_frontmatter.yml`:
+
+```yaml
+draft: true
+```
+
+The marker only steers this repository's shell automation. It is inert for
+Quarto, because no pdf template reads a `draft` variable, and inert for
+`opendraft validate`, because unknown metadata keys are ignored. What it does
+is keep the paper out of the render matrix (section 7), out of a
+whole-repository release tag, and out of the release validation gate. Remove
+the key the moment the paper is writable — that is, once it has authors, an
+abstract, the journal metadata and a first citation — because every one of
+those is what the submission pipeline needs to assemble an archive. The
+journal metadata is a `_journal.yml` beside `article.qmd` that names the
+journal and carries `cite-style: authoryear` plus the highlight bullets; a
+scaffold has none of it, which is why its render cannot be assembled.
+
 Two pins move together. `mise.toml` pins the CLI and `opendraft.yml` pins the
 protocol revision the manuscripts are written against: Renovate bumps the CLI,
 which bundles newer protocol revisions, and `mise run protocol:upgrade` is what
@@ -261,15 +281,17 @@ PDF or the submission bundle of a pull request without building it locally.
 Affected manuscripts are derived from the changed files by
 `src/shell/affected-manuscripts.sh`, following these rules:
 
-- a change anywhere under `manuscripts/<id>/` (where `article.qmd` exists)
-  renders that manuscript
+- a change anywhere under `manuscripts/<id>/` (where `article.qmd` exists and
+  the manuscript is not a draft) renders that manuscript
 - shared or toolchain changes — files directly under `manuscripts/` (such as
   `references.bib`), `mise.toml`, or files under `.github/workflows/` — render
-  all manuscripts
+  all manuscripts that are not drafts
+- a change under a draft manuscript renders nothing, and the draft stays out of
+  every render-all selection
 - everything else (for example `src/` or `data/`) renders nothing
 
-The selection logic itself is covered by
-`sh src/shell/affected-manuscripts.test.sh`.
+The draft marker is read by `src/shell/draft.sh`, and the selection is
+covered by `sh src/shell/affected-manuscripts.test.sh`.
 
 **TeX** — the render tasks first run the `setup:tinytex` task
 (`src/shell/ensure-tex.sh`) so a PDF engine and the LaTeX packages the
@@ -307,7 +329,11 @@ tool to pin. The behaviour is covered by `sh src/shell/ensure-tex.test.sh`,
 Publish a release from the GitHub UI while on `main`
 (`.github/workflows/release.yml` runs on `release: published`). Each build first
 runs `mise run validate:release` — the same wrapper CI uses at commit level,
-escalated so publish-level metadata gaps stop a release — and then runs
+escalated so publish-level metadata gaps stop a release. A draft manuscript is
+exempt from that escalation: its `no authors` and `missing abstract` findings
+are reported as suppressed draft findings instead of failing the run, because a
+scaffold cannot help carrying them. Structural findings still fail, inside a
+draft exactly as anywhere else. Each build then runs
 `mise run submission manuscripts/<id>`, which renders every component,
 checks the archive and writes `submissions/<id>.tar.gz`, then attaches three
 assets per manuscript:
@@ -320,11 +346,13 @@ The tag decides which manuscripts are built and therefore which assets are
 attached to the release you created:
 
 - `v<major>.<minor>.<patch>` (for example `v1.2.3`) attaches the PDFs of every
-  manuscript
+  manuscript that is not a draft
 - `<manuscript-id>-v<major>.<minor>.<patch>` (for example
   `case-series-review-v1.0.0`) attaches that manuscript only, and fails the run
   when `manuscripts/<id>/article.qmd` does not exist, so a typo cannot publish
   an empty release silently
+- `<manuscript-id>-v<major>.<minor>.<patch>` naming a draft fails the run the
+  same way, so a tag can never publish a scaffold silently
 - any other tag (`latest`, `v1.0`, `v1.0.0-rc1`) is ignored and the run ends
   without changes
 
