@@ -11,9 +11,14 @@
 # one component after <seg>, emit <seg> when <root>/manuscripts/<seg>/article.qmd
 # exists; otherwise ignore it. Paths not under manuscripts/ are ignored.
 #
+# Draft rule (T5): `<seg>` is emitted only when it carries article.qmd AND is
+# not a draft.  A manuscript declares itself a draft with `draft: true` in its
+# own _frontmatter.yml, which is how a scaffold that is structurally present
+# but not yet written stays out of the render matrix; see draft.sh.
+#
 # Render-all rule (T4): if ANY input path triggers render-all, output EVERY id
-# <seg> for which <root>/manuscripts/<seg>/article.qmd exists (sorted, unique,
-# one line), regardless of the other inputs. Triggers:
+# <seg> for which <root>/manuscripts/<seg>/article.qmd exists and <seg> is not
+# a draft (sorted, unique, one line), regardless of the other inputs. Triggers:
 #   1. input directly under manuscripts/ with no subdirectory, e.g.
 #      manuscripts/references.bib (shared manuscript file)
 #   2. input manuscripts/<seg>/<rest> where <root>/manuscripts/<seg>/article.qmd
@@ -29,6 +34,8 @@ else
     root=$(dirname "$0")/../..
 fi
 
+. "$(dirname "$0")/draft.sh"
+
 input=$(cat)
 
 render_all=0
@@ -41,11 +48,11 @@ while IFS= read -r path || [ -n "$path" ]; do
         case $seg in
         */*)
             seg=${seg%%/*}
-            if [ -f "$root/manuscripts/$seg/article.qmd" ]; then
+            if [ ! -f "$root/manuscripts/$seg/article.qmd" ]; then
+                render_all=1
+            elif ! is_draft "$root/manuscripts/$seg"; then
                 segs="$segs$seg
 "
-            else
-                render_all=1
             fi
             ;;
         *)
@@ -66,6 +73,7 @@ if [ "$render_all" -eq 1 ]; then
         for dir in "$root"/manuscripts/*/; do
             dir=${dir%/}
             [ -f "$dir/article.qmd" ] || continue
+            is_draft "$dir" && continue
             printf '%s\n' "${dir##*/}"
         done
     )
