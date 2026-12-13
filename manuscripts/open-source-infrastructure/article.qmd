@@ -6,5 +6,13 @@ metadata-files:
 bibliography: ../references.bib
 ---
 
+{{< include blocks/_introduction.qmd >}}
+
+{{< include blocks/_methods.qmd >}}
+
+{{< include blocks/_results.qmd >}}
+
+{{< include blocks/_discussion.qmd >}}
+
 ::: {#refs}
 :::
