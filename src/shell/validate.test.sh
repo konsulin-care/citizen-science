@@ -19,9 +19,12 @@ stderr_file=$fixture/stderr.log
 project=$fixture/project
 fail=0
 
-mkdir -p "$bin" "$project/manuscripts/id-a/blocks"
+mkdir -p "$bin" "$project/manuscripts/id-a/blocks" \
+    "$project/manuscripts/id-draft/blocks"
 : > "$project/manuscripts/id-a/article.qmd"
 : > "$project/manuscripts/id-a/blocks/_declarations.qmd"
+: > "$project/manuscripts/id-draft/article.qmd"
+printf 'draft: true\n' > "$project/manuscripts/id-draft/_frontmatter.yml"
 
 cat > "$bin/opendraft" <<'STUB'
 #!/bin/sh
@@ -114,10 +117,34 @@ else
     fail=1
 fi
 
+# --- Case 4: a draft's publish-level gap no longer fails --release ------
+cat > "$report" <<'JSON'
+{"errors":[{"location":"manuscripts/id-draft/_author.yml","path":"authors","message":"no authors"},{"location":"manuscripts/id-draft/_abstract.yml","path":"abstract","message":"missing abstract"}],"warnings":[]}
+JSON
+run_validate --release "$project"
+check_status 0 "a draft manuscript's metadata gaps pass with --release"
+contains "$out" "2 draft findings suppressed" "the draft findings are reported as suppressed"
+absent "$(cat "$stderr_file")" "no authors" "a suppressed draft finding is not printed as a failure"
+
+# --- Case 5: a structural error inside a draft still fails --------------
+cat > "$report" <<'JSON'
+{"errors":[{"location":"manuscripts/id-draft/article.qmd","path":"blocks/_intro.qmd","message":"missing block file: blocks/_intro.qmd"}],"warnings":[]}
+JSON
+run_validate --release "$project"
+check_status 1 "a structural error inside a draft still fails the gate"
+contains "$(cat "$stderr_file")" "missing block file: blocks/_intro.qmd" "the structural draft error is printed"
+
+# --- Case 6: the same gap in a non-draft manuscript still fails ---------
+cat > "$report" <<'JSON'
+{"errors":[{"location":"manuscripts/id-a/_author.yml","path":"authors","message":"no authors"}],"warnings":[]}
+JSON
+run_validate --release "$project"
+check_status 1 "a non-draft manuscript's missing authors still fails"
+contains "$(cat "$stderr_file")" "no authors" "the non-draft finding is printed"
+
 if [ "$fail" -ne 0 ]; then
     printf 'FAILED\n'
     exit 1
 fi
-
 printf 'PASSED\n'
 exit 0

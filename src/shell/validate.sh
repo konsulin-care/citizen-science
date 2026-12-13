@@ -14,6 +14,13 @@
 # fails the gate.  Delete the allowlist, and with it this filter, once the
 # protocol upgrade lands: the wrapper then reduces to `opendraft validate`.
 #
+# A draft manuscript — one whose _frontmatter.yml declares `draft: true` (see
+# draft.sh) — is exempt from the publish-level metadata gaps a scaffold cannot
+# help carrying: no authors and no abstract.  That exemption applies to the
+# error list only, so a draft's commit-level warnings still reach the log, and
+# it never covers a structural finding, which fails the gate inside a draft
+# exactly as it does anywhere else.
+#
 # Exit status: 0 when no finding outside the allowlist is an error, 1
 # otherwise.
 
@@ -63,6 +70,8 @@ if [ -z "$dir" ]; then
 fi
 [ -d "$dir" ] || fail "$dir is not a directory"
 
+. "$(dirname "$0")/draft.sh"
+
 report=$(mktemp) || fail "could not create a temporary file"
 cli_stderr=$(mktemp) || fail "could not create a temporary file"
 errors=$(mktemp) || fail "could not create a temporary file"
@@ -93,11 +102,29 @@ fi
 jq -r ".errors[] | $line" "$report" > "$errors"
 jq -r ".warnings[] | $line" "$report" > "$warnings"
 suppressed=0
+draft_suppressed=0
 remaining=0
+
+# draft_finding <finding-line> — succeed when the finding is one of the
+# publish-level metadata gaps a draft manuscript legitimately carries and the
+# manuscript named by the line declares itself a draft.  Structural findings
+# never match, so they keep failing the gate inside a draft.
+draft_finding() {
+    case $1 in
+    *" (authors): no authors" | *" (abstract): missing abstract") ;;
+    *) return 1 ;;
+    esac
+    seg=$(printf '%s\n' "$1" |
+        sed -n 's|^manuscripts/\([a-z0-9][a-z0-9-]*\)/.*|\1|p')
+    [ -n "$seg" ] || return 1
+    is_draft "$dir/manuscripts/$seg"
+}
 
 while IFS= read -r finding; do
     if printf '%s\n' "$finding" | grep -Eq "$allow_pattern"; then
         suppressed=$((suppressed + 1))
+    elif draft_finding "$finding"; then
+        draft_suppressed=$((draft_suppressed + 1))
     else
         remaining=$((remaining + 1))
         printf '%s\n' "$finding" >&2
@@ -115,6 +142,10 @@ fi
 
 if [ "$suppressed" -ne 0 ]; then
     printf '[validate] %s allowed findings suppressed\n' "$suppressed"
+fi
+
+if [ "$draft_suppressed" -ne 0 ]; then
+    printf '[validate] %s draft findings suppressed\n' "$draft_suppressed"
 fi
 
 printf '[validate] project validation passed\n'
