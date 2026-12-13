@@ -1,5 +1,7 @@
 [tools]
 "conda:quarto" = "1.11.9" # https://anaconda.org/channels/conda-forge/packages/quarto/overview
+"npm:@konsulin/opendraft" = { version = "0.0.3", node = "22", allow_low_downloads = true } # https://www.npmjs.com/package/@konsulin/opendraft; node binds the CLI to its own Node, allow_low_downloads covers a package far below mise's download threshold
+jq = "1.8.2" # https://jqlang.org/; read by src/shell/validate.sh
 lefthook = "2.2.2"
 rumdl = "0.3.3"
 
