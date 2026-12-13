@@ -1,8 +1,8 @@
 # Contributing
 
 Thanks for helping with this citizen science research on mental health. This
-guide covers the environment (mise), the git hooks (lefthook), linting (rumdl)
-and what happens when you open a pull request.
+guide covers the environment (mise), the git hooks (lefthook), linting (rumdl),
+structure validation (opendraft) and what happens when you open a pull request.
 
 ## Prerequisites
 
@@ -14,14 +14,19 @@ and what happens when you open a pull request.
 
 ```bash
 mise trust     # accept this repository's mise.toml when prompted
-mise install   # quarto 1.11.9 (conda-forge), rumdl 0.3.3, lefthook 2.2.2
-mise x -- quarto --version   # should print 1.11.9
+mise install   # quarto 1.11.9 (conda-forge), opendraft 0.0.3 (npm, on its own Node 22), jq 1.8.2, rumdl 0.3.3, lefthook 2.2.2
+mise x -- quarto --version     # should print 1.11.9
+mise x -- opendraft --help     # prints the CLI commands
 ```
 
 quarto is installed through mise's conda backend directly from conda-forge,
-so no conda or mamba is needed. Everything is pinned in `mise.toml`; do not
-install quarto, rumdl or lefthook globally for this project — CI uses the same
-file.
+so no conda or mamba is needed. The OpenDraft CLI comes from npm with the `node`
+tool option set, so mise installs a Node for the CLI alone and leaves `node` off
+the project `PATH`: nothing else here runs JavaScript, and the manuscripts keep
+rendering with quarto's own toolchain. `jq` reads the CLI's JSON report inside
+`src/shell/validate.sh`. Everything is pinned in `mise.toml`; do not install
+quarto, opendraft, jq, rumdl or lefthook globally for this project — CI uses the
+same file.
 
 ## 2. Install the git hooks (lefthook)
 
@@ -34,8 +39,9 @@ Two hooks are configured in `lefthook.yml`:
 - **pre-commit** — runs `mise run lint:md` on the staged `.md` and `.qmd`
   files; the job is skipped when no markdown is staged. Fix violations before
   committing, usually with `mise x -- rumdl fmt <file>`.
-- **pre-push** — runs `mise run lint:md` over all repository markdown, so
-  broken markdown cannot leave your machine.
+- **pre-push** — runs `mise run lint:md` over all repository markdown and
+  `mise run validate` over the whole project, so broken markdown or a manuscript
+  the OpenDraft protocol rejects cannot leave your machine.
 
 Both hooks run through `mise run`, which loads the toolchain from `mise.toml`,
 so they work regardless of your `PATH`.
@@ -57,7 +63,60 @@ quarto flavor, while `MD013` (line length), `MD041` (first line heading) and
 reflowed to 80 columns, Quarto files start with YAML frontmatter, and
 `- - Cell` rows are official Quarto list-table syntax.
 
-## 4. Writing a manuscript
+## 4. Validate the structure
+
+The manuscripts follow the OpenDraft protocol: `opendraft.yml` pins a protocol
+revision and registers the manuscripts, and every manuscript carries
+`article.qmd`, `_frontmatter.yml`, `_author.yml` and `_abstract.yml` with its
+sections split into `blocks/_*.qmd`. The CLI checks that structure, so a missing
+block, a stray include or malformed metadata fails before a reviewer sees it.
+
+```bash
+mise run validate          # commit-level check (what the hook and CI run)
+mise run validate:release  # publish-level check (what the release workflow runs)
+```
+
+`mise run validate` fails on what must be true before a commit: an unreadable
+`opendraft.yml`, a missing required file, malformed YAML or metadata, a missing
+title, an include without its block file, or a heading class the protocol does
+not allow. It deliberately tolerates early-phase gaps: `authors: []` and an
+empty abstract are warnings, so a paper can take its structure before its
+metadata is complete. `mise run validate:release` is the publisher's view and
+escalates the publish-level issues — no authors, an author without an
+affiliation, a repository mismatch — to errors.
+
+Two findings are knowingly tolerated today. `blocks/_declarations.qmd` and
+`blocks/_author-contribution.qmd` carry the `.unnumbered` heading class, which
+Quarto needs to leave the back matter unnumbered and the pinned protocol
+rejects; `src/shell/validate.sh` suppresses exactly those two and prints
+`[validate] N allowed findings suppressed`, so no other finding slips through.
+Two consequences are worth knowing. While the class is tolerated the RDF stage
+reports `RDF skipped`, so the compiled graph is not checked yet. And the
+allowlist is temporary: delete it, together with the wrapper's filter, when
+`mise run protocol:upgrade` moves to a protocol revision that accepts the class.
+
+Authoring goes through the CLI as well:
+
+```bash
+mise run manuscript:add -- <id>                   # scaffold and register a new paper
+mise run block:add -- "<Section title>" -m <id>   # new block, included in the assembly
+mise run block:ls -m <id>                         # blocks in reading order
+mise run block:normalize -m <id>                  # rewrite legacy includes, anchors and headings
+mise run protocol:upgrade                         # re-pin opendraft.yml after bumping the CLI
+```
+
+Flags belong after `--`, which is what mise passes through to the task.
+`manuscript:add` scaffolds `authors: []` and an empty abstract: validation
+reports both as warnings, and `validate:release` turns the missing authors into
+an error, so fill `_author.yml` and `_abstract.yml` before submitting.
+
+Two pins move together. `mise.toml` pins the CLI and `opendraft.yml` pins the
+protocol revision the manuscripts are written against: Renovate bumps the CLI,
+which bundles newer protocol revisions, and `mise run protocol:upgrade` is what
+adopts one. An older pin stays valid against a newer CLI; a pin newer than the
+installed CLI is an error telling you to upgrade the CLI.
+
+## 5. Writing a manuscript
 
 - One directory per paper: `manuscripts/<id>/article.qmd` is the entry point.
   Split sections into `blocks/_*.qmd` and include them from `article.qmd`.
@@ -105,7 +164,7 @@ author metadata and is submitted as the Editorial Manager Title Page item
 type; it never inherits the article's review model, so it always carries the
 author names, affiliations and corresponding-author e-mail.
 
-## 5. Submitting a manuscript
+## 6. Submitting a manuscript
 
 Three submission tasks cover the pipeline. Each takes a manuscript directory
 relative to the repository root, for example `manuscripts/case-series-review`.
@@ -182,12 +241,16 @@ Generated render output must stay ignored after widening the whitelist:
 `*.bst` are listed explicitly after the whitelist patterns, so they remain
 untracked.
 
-## 6. What a pull request must pass
+## 7. What a pull request must pass
 
 CI runs on every PR (`.github/workflows/ci.yml`):
 
 **Lint** — `mise run lint:md` (rumdl over all repository markdown), using the
 toolchain from `mise.toml`.
+
+**Validate** — `mise run validate` in a job of its own, so a structure failure
+and a markdown failure report as different checks. It needs no TeX engine and
+no cache, which is why it is separate from the render matrix.
 
 **Submission** — every affected manuscript runs
 `mise run submission manuscripts/<id>` (render, assemble, check and publish),
@@ -242,8 +305,10 @@ tool to pin. The behaviour is covered by `sh src/shell/ensure-tex.test.sh`,
 ## Releases
 
 Publish a release from the GitHub UI while on `main`
-(`.github/workflows/release.yml` runs on `release: published`). Each build runs
-`mise run submission manuscripts/<id>`, which already renders every component,
+(`.github/workflows/release.yml` runs on `release: published`). Each build first
+runs `mise run validate:release` — the same wrapper CI uses at commit level,
+escalated so publish-level metadata gaps stop a release — and then runs
+`mise run submission manuscripts/<id>`, which renders every component,
 checks the archive and writes `submissions/<id>.tar.gz`, then attaches three
 assets per manuscript:
 

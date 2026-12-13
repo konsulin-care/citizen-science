@@ -29,9 +29,10 @@ reading order:
   `article.qmd` as each paper's entry point
 - `data/` — raw and processed data
 - `src/` — analysis code (`R/`, `python/`, `shell/`)
-- `.github/workflows/` — pull request checks: markdown lint and render of
-  affected manuscripts (each PDF kept as a 7-day artifact), plus a release
-  workflow that attaches rendered PDFs to a published release
+- `.github/workflows/` — pull request checks: markdown lint, OpenDraft
+  structure validation and render of affected manuscripts (each PDF kept as a
+  7-day artifact), plus a release workflow that attaches rendered PDFs to a
+  published release
 
 ## A series of papers
 
@@ -43,6 +44,6 @@ three Indonesian cities (Paper 4).
 
 ## Contributing
 
-Environment setup (mise), git hooks (lefthook), linting (rumdl) and the
-pull request checks are described in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Environment setup (mise), git hooks (lefthook), linting (rumdl), OpenDraft
+structure validation (`mise run validate`) and the pull request checks are
+described in [CONTRIBUTING.md](CONTRIBUTING.md).
