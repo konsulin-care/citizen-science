@@ -29,6 +29,26 @@ run = "sh src/shell/validate.sh --release"
 description = "Run the shell test suites for every script under src/shell; each suite builds its own fixtures and needs no TeX engine"
 run = "sh -c 'for t in src/shell/*.test.sh; do sh \"$t\" || exit 1; done'"
 
+[tasks."manuscript:add"]
+description = "Create and register a new manuscript under manuscripts/<id>; pass the id"
+run = "opendraft manuscript add"
+
+[tasks."block:add"]
+description = "Create a block for a manuscript; pass the title and -m <manuscript-id>"
+run = "opendraft block add"
+
+[tasks."block:ls"]
+description = "List a manuscript's blocks in reading order; pass the project root or -m <manuscript-id>"
+run = "opendraft block ls"
+
+[tasks."block:normalize"]
+description = "Rename legacy block includes, anchors and headings to the protocol form in place; pass the project root or -m <manuscript-id>"
+run = "opendraft block normalize"
+
+[tasks."protocol:upgrade"]
+description = "Pin opendraft.yml to the protocol revision bundled with the installed CLI; run after bumping the CLI"
+run = "opendraft protocol upgrade"
+
 [tasks."setup:tinytex"]
 description = "Ensure a TeX engine is reachable and the declared LaTeX packages are installed; accept an engine on PATH or under a TinyTeX root, install TinyTeX via Quarto only otherwise, then probe src/tex/tex-packages.txt and install what is missing"
 run = "sh src/shell/ensure-tex.sh"
