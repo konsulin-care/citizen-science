@@ -90,7 +90,7 @@ run = "sh src/shell/check-submission.sh"
 
 [tasks.submission]
 description = "Render, assemble, check and publish a manuscript as submissions/<id>.tar.gz; pass the manuscript directory relative to the repo root"
-depends = ["setup:tinytex"]
+depends = ["validate", "setup:tinytex"]
 run = "sh src/shell/submission.sh"
 
 [tasks."submission:clean"]
