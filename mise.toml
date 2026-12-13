@@ -1,5 +1,7 @@
 [tools]
 "conda:quarto" = "1.11.9" # https://anaconda.org/channels/conda-forge/packages/quarto/overview
+"npm:@konsulin/opendraft" = { version = "0.0.3", node = "22", allow_low_downloads = true } # https://www.npmjs.com/package/@konsulin/opendraft; node binds the CLI to its own Node, allow_low_downloads covers a package far below mise's download threshold
+jq = "1.8.2" # https://jqlang.org/; read by src/shell/validate.sh
 lefthook = "2.2.2"
 rumdl = "0.3.3"
 
@@ -15,9 +17,37 @@ depends = ["lint:*"]
 description = "Lint markdown and Quarto markdown with rumdl; pass files or directories to narrow the scope"
 run = "rumdl check"
 
+[tasks.validate]
+description = "Validate the project structure, manuscript metadata, assemblies and RDF with opendraft; pass a directory to narrow the scope"
+run = "sh src/shell/validate.sh"
+
+[tasks."validate:release"]
+description = "Validate as a publisher would: publish-level metadata issues become errors; pass a directory to narrow the scope"
+run = "sh src/shell/validate.sh --release"
+
 [tasks."test:shell"]
 description = "Run the shell test suites for every script under src/shell; each suite builds its own fixtures and needs no TeX engine"
 run = "sh -c 'for t in src/shell/*.test.sh; do sh \"$t\" || exit 1; done'"
+
+[tasks."manuscript:add"]
+description = "Create and register a new manuscript under manuscripts/<id>; pass the id"
+run = "opendraft manuscript add"
+
+[tasks."block:add"]
+description = "Create a block for a manuscript; pass the title and -m <manuscript-id>"
+run = "opendraft block add"
+
+[tasks."block:ls"]
+description = "List a manuscript's blocks in reading order; pass the project root or -m <manuscript-id>"
+run = "opendraft block ls"
+
+[tasks."block:normalize"]
+description = "Rename legacy block includes, anchors and headings to the protocol form in place; pass the project root or -m <manuscript-id>"
+run = "opendraft block normalize"
+
+[tasks."protocol:upgrade"]
+description = "Pin opendraft.yml to the protocol revision bundled with the installed CLI; run after bumping the CLI"
+run = "opendraft protocol upgrade"
 
 [tasks."setup:tinytex"]
 description = "Ensure a TeX engine is reachable and the declared LaTeX packages are installed; accept an engine on PATH or under a TinyTeX root, install TinyTeX via Quarto only otherwise, then probe src/tex/tex-packages.txt and install what is missing"
@@ -60,7 +90,7 @@ run = "sh src/shell/check-submission.sh"
 
 [tasks.submission]
 description = "Render, assemble, check and publish a manuscript as submissions/<id>.tar.gz; pass the manuscript directory relative to the repo root"
-depends = ["setup:tinytex"]
+depends = ["validate", "setup:tinytex"]
 run = "sh src/shell/submission.sh"
 
 [tasks."submission:clean"]

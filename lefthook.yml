@@ -10,3 +10,5 @@ pre-push:
   jobs:
     - name: rumdl-markdown
       run: mise run lint:md
+    - name: opendraft-validate
+      run: mise run validate

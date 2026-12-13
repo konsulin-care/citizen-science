@@ -7,9 +7,11 @@ fixture=$(mktemp -d) || exit 1
 trap 'rm -rf "$fixture"' EXIT INT TERM
 
 mkdir -p "$fixture/manuscripts/id-a" "$fixture/manuscripts/id-b" \
-    "$fixture/manuscripts/no-article"
+    "$fixture/manuscripts/id-draft" "$fixture/manuscripts/no-article"
 : > "$fixture/manuscripts/id-a/article.qmd"
 : > "$fixture/manuscripts/id-b/article.qmd"
+: > "$fixture/manuscripts/id-draft/article.qmd"
+printf 'draft: true\n' > "$fixture/manuscripts/id-draft/_frontmatter.yml"
 
 fail=0
 
@@ -46,7 +48,6 @@ run_case "repo tag resolves every manuscript" \
 run_case "repo tag with multi-digit components" \
     "v10.20.30" \
     '["id-a","id-b"]'
-
 run_case "manuscript tag resolves one manuscript" \
     "id-a-v0.1.0" \
     '["id-a"]'
@@ -93,6 +94,22 @@ check "missing manuscript exits non-zero" 1 "$status"
 check "missing manuscript prints no stdout" "" "$(cat "$fixture/out")"
 check "missing manuscript explains on stderr" \
     'error: manuscripts/no-article/article.qmd not found for tag no-article-v1.0.0' \
+    "$(cat "$fixture/err")"
+
+# A whole-repository tag never attaches a draft manuscript.
+run_case "repo tag skips draft manuscripts" \
+    "v1.2.3" \
+    '["id-a","id-b"]'
+
+# Naming a draft with a per-manuscript tag fails loudly instead of publishing
+# a scaffold silently.
+sh src/shell/resolve-release-manuscripts.sh "id-draft-v1.0.0" "$fixture" \
+    > "$fixture/out" 2> "$fixture/err"
+status=$?
+check "draft manuscript tag exits non-zero" 1 "$status"
+check "draft manuscript tag prints no stdout" "" "$(cat "$fixture/out")"
+check "draft manuscript tag explains on stderr" \
+    'error: manuscripts/id-draft is marked draft for tag id-draft-v1.0.0' \
     "$(cat "$fixture/err")"
 
 if [ "$fail" -ne 0 ]; then
