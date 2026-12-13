@@ -7,3 +7,7 @@ protocol:
 manuscripts:
   - id: case-series-review
     path: manuscripts/case-series-review
+  - id: citizen-centered-research
+    path: manuscripts/citizen-centered-research
+  - id: open-source-infrastructure
+    path: manuscripts/open-source-infrastructure
