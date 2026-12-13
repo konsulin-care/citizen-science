@@ -17,6 +17,14 @@ depends = ["lint:*"]
 description = "Lint markdown and Quarto markdown with rumdl; pass files or directories to narrow the scope"
 run = "rumdl check"
 
+[tasks.validate]
+description = "Validate the project structure, manuscript metadata, assemblies and RDF with opendraft; pass a directory to narrow the scope"
+run = "sh src/shell/validate.sh"
+
+[tasks."validate:release"]
+description = "Validate as a publisher would: publish-level metadata issues become errors; pass a directory to narrow the scope"
+run = "sh src/shell/validate.sh --release"
+
 [tasks."test:shell"]
 description = "Run the shell test suites for every script under src/shell; each suite builds its own fixtures and needs no TeX engine"
 run = "sh -c 'for t in src/shell/*.test.sh; do sh \"$t\" || exit 1; done'"
