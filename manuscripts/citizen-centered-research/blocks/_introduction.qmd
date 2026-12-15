@@ -1,1 +1,66 @@
 # Introduction {#sec-introduction .deo-introduction}
+
+Health data stay usable for research only if the systems around them can still
+read them and the people they describe still agree to their use. When
+researchers asked the authors of published biology articles for their data, the
+odds that a dataset still existed fell by 17% for every year since publication
+[@vines2014]. Among 1,792 authors whose articles stated that data were
+available on request, 93% did not respond or declined when asked, and only 122
+(6.8%) shared their data [@gabelica2022]. Surviving data may still be
+unreadable, since a format that only one application understands becomes
+useless when that application is retired [@vines2014], and a code that means
+one thing in one system may mean something else in another [@hripcsak2015].
+Most medical data sit in isolated databases, incompatible systems and
+proprietary software, which is why interoperability, the ability of systems to
+exchange data and understand them in the same way, has been called a
+prerequisite for digital medicine [@lehne2019].
+
+For data that members of the public contribute, the second condition is the one
+that fails. In the United States, texters in crisis agreed to share their
+messages through a terms-of-service link, and the data was then licensed to a
+for-profit subsidiary training commercial software until the arrangement ended
+within days of press reporting [@eysenbach2025]. England's care.data programme,
+which planned to pool general-practice records, showed the same weakness, since
+the social licence it relied on had never been earned [@carter2015]. Where
+projects have not yet failed, the gap appears in what people say. Community
+members in Indonesia and neighbouring countries reported that they did not know
+how the information they gave was used [@kumar2025], and young people asked
+about their own mental-health data held strong views about who should be
+allowed to use it [@mindkind2022]. Durability and usability are therefore not
+enough on their own. Data fit for research must also stay under the control of
+the people it describes.
+
+CARE (collective benefit, authority to control, responsibility and ethics)
+answers that third requirement, since control by the people concerned is one of
+its four principles [@carroll2020]. FAIR answers the first two, asking that
+data be findable, accessible, interoperable and reusable, and usable by
+machines as well as people [@wilkinson2016]. The European Citizen Science
+Association then asks that data and results be made publicly available where
+possible [@robinson2018], although a systematic review of citizen science in
+mental health found that none of the nine included studies reported making its
+data publicly available and that one withheld data because contributors had not
+consented to sharing [@todowede2023]. In the European Union, the Health Data
+Space, in force since March 2025, gives people rights over their health records
+and obliges holders to make them available to approved researchers through
+national access bodies, but it governs data generated in health care rather
+than data contributed for research [@ehds2025].
+
+Health data exchange now has a standard for each layer, with HL7 FHIR as the
+data model and interface [@ayaz2021], LOINC identifying laboratory observations
+[@mcdonald2003] and SNOMED CT supplying clinical terms [@chang2021]. Access for
+research is mediated by trusted research environments, disclosure control and
+machine-readable data-use conditions [@desai2016; @kavianpour2022;
+@lawson2021], and individual control has working instruments too, from dynamic
+consent [@kaye2015] to data cooperatives [@blasimme2018]. All of these
+arrangements govern data created in health care, released to researchers whose
+purpose an institution approves, while the people described hold rights over
+the data without setting the terms of each use. A person who joins a study,
+contributes records and expects a say over what happens next does not fit that
+model, and none of these instruments says which of its tools a
+citizen-contributed study should use or how the contributor's say is to be
+honoured in practice. This paper therefore asks three questions. How is each
+requirement justified in the published literature on health data, data
+governance and open science? Where do the requirements conflict with one
+another, or with national law and practice, and how can those conflicts be
+resolved? And what evaluation matrix lets a non-specialist judge whether a
+given platform follows them?
