@@ -1,0 +1,38 @@
+# Declarations {#sec-declarations .doco-section .unnumbered}
+
+## Ethics approval and consent to participate {-}
+
+Ethical approval was not required; the study analysed publicly available source
+code and documentation.
+
+## Consent for publication {-}
+
+Not applicable.
+
+## Availability of data and materials {-}
+
+The assessed source code is publicly available in the repositories cited in the
+text, at the commits stated there (konsulin-api
+595d29e91437b2e9f2d4734cd23a72ba8b4aa363, konsulin-app
+0e0d32f3e104149516a4b7b2a09b6093cb5686f3). The manuscript source files are held
+in the project repository.
+
+## Funding {-}
+
+This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors.
+
+## Declaration of competing interest {-}
+
+The lead author is the founder of PT Teman Konsulin Sejawat, which develops
+Konsulin, the open-source platform assessed in this paper. The assessed code is
+public and pinned to named commits, and the criteria and the gaps found are
+reported in full.
+
+## Generative AI {-}
+
+During the preparation of this work the authors used a large language model to
+suggest grammatical and language improvements to text written by the authors.
+The tool did not generate text, data or analysis. The authors reviewed and
+edited the output and take full responsibility for the content of the
+publication.
