@@ -1,1 +1,78 @@
 # Introduction {#sec-introduction .deo-introduction}
+
+Citizens who contribute mental health data, and the funders who finance the
+studies that collect them, have a right to understand what those platforms do
+with the data. What is published about such platforms is written by the teams
+that build them, as descriptions of design. It does not include an assessment
+against stated criteria, and it does not include the failures. Adjacent fields
+show the same gap in documented form. Checklists for reporting patient and
+public involvement were introduced because published accounts did not carry the
+information a reader would need to judge what involvement had achieved
+[@staniszewska2017], and citizen science in mental health has the same
+documented gap [@todowede2023]. Where the terms of a platform are not public,
+the people affected have nothing to consult. In 2014, the Samaritans launched
+an app that notified subscribers when people they followed on Twitter used
+keywords associated with suicidal distress. The system monitored 1.9 million
+Twitter accounts without the knowledge of the people tweeting, and the charity
+suspended the app after criticism from people with mental health conditions
+[@irishtimes2014]. Whether a platform's handling of data can be judged at all
+depends on whether the platform describes it. Three open platforms publish
+enough of their design for an outside reader to inspect how they handle data.
+
+RADAR-base is released under the Apache 2 licence and collects data from
+smartphones, wearables and questionnaires in studies of depression, epilepsy
+and multiple sclerosis. Identifiers are held in a separate electronic
+case-report system outside the platform, and the two datasets are linked only
+through a pseudonymous identifier [@ranjan2019]. MIDATA is a Swiss health-data
+cooperative in which members store their health data, grant selective access
+case by case, and govern data use through a general assembly and an ethics
+board they elect [@blasimme2018; @gille2021]. OpenSAFELY lets approved
+researchers analyse the general-practice records of most of England's
+population without the records leaving the data centres that hold them,
+publishing every analysis and checking every output [@bennett2025works;
+@bennett2025intro], on a legal basis other than individual consent
+[@bennett2025legal]. Read together with the standards they build on, these
+three projects yield the six criteria this paper applies to a platform:
+long-term storage [@wilkinson2016], interoperability [@lehne2019; @ayaz2021],
+structured representation [@openehr_design; @hl7omop], federated ownership
+[@blasimme2018], open-source infrastructure [@ranjan2019], and controlled
+access [@bennett2025works; @hl7consent]. Each was built for a different
+purpose. RADAR-base was designed for remote measurement in clinical cohorts,
+MIDATA for member-governed pooling, and OpenSAFELY for records collected in
+health care. None of the three was built for the case this paper is concerned
+with, in which citizens contribute questionnaire data study by study under
+their own consent and the resulting data are then made analysable by others.
+That case draws on all three.
+
+Criteria of this kind describe what a platform does with data once it holds
+them. Guidance for citizen science and public involvement adds three
+expectations, and each lands on the platform that holds the data. Consent is
+specific to a purpose, so a new use needs new consent [@eysenbach2025]. A
+project is expected to say how far citizen involvement goes and where it
+stops, since participation is a matter of degree and reporting standards
+require the extent to be described [@arnstein1969; @staniszewska2017].
+Feedback to participants, credit, evaluation and ethics are expected to be
+planned and reported from the start [@robinson2018; @todowede2023]. For a
+platform that holds citizen health data and releases it for new studies, these
+become properties of the system. Consent is recorded per study, participants
+can see what became of their contribution, and the record of both is in place
+before the study begins rather than after it. An infrastructure paper that
+described only strengths would repeat the reporting gap that citizen science
+in mental health has already documented.
+
+A platform built for that case would need consent attached to the data it
+governs, and documentation a participant or a funder could read. We set out to
+build the platform such a case needs, released under the GNU Affero General
+Public License (AGPL-3.0) [@konsulin_api; @konsulin_app]. Konsulin combines a
+questionnaire and study-management service, a personal health record, and an
+API gateway that controls access to the record. It will host data collection
+for a baseline study of depression, anxiety, burnout, resilience and
+functioning among adults in Jakarta, Bandung and Surabaya. This paper reports
+the result of applying the six criteria to it, in public and including the
+parts that do not work. The gaps reported here are gaps in evidence. Components
+exist and run, but many are not documented, evaluated or published in a form
+that anyone outside the project can inspect. Three questions follow. (1) How
+does the platform, component by component, make a concrete research task
+easier, and where does the platform as a whole fall short of the six criteria?
+(2) What would it take to close each gap, and in what order? (3) Which studies
+become possible once the gaps are closed?
