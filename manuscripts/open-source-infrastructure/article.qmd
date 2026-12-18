@@ -14,7 +14,7 @@ bibliography: ../references.bib
 
 {{< include blocks/_discussion.qmd >}}
 
-{{< include blocks/_declarations.qmd >}}
+{{< include blocks/_conclusion.qmd >}}
 
 ::: {#refs}
 :::

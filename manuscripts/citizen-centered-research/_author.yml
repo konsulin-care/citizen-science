@@ -1,2 +1,58 @@
-authors: []
-affiliations: []
+authors:
+  - name:
+      given: Aly
+      family: Lamuri
+    id: aly-l
+    affiliations:
+      - ref: ui
+      - ref: rug
+      - ref: konsulin
+    corresponding: true
+    email: aly.lamuri@ui.ac.id
+    roles:
+      - conceptualization
+      - formal-analysis
+      - investigation
+      - methodology
+      - project-administration
+      - resources
+      - writing-original-draft
+      - writing-review-editing
+  - name:
+      given: Nur Afny Catur
+      family: Andryani
+    id: afny
+    affiliations:
+      - ref: binus
+    roles:
+      - conceptualization
+      - writing-review-editing
+  - name:
+      given: Feri
+      family: Setiawan
+    id: feri
+    affiliations:
+      - ref: binus
+    roles:
+      - conceptualization
+      - writing-review-editing
+affiliations:
+  - id: ui
+    name: University of Indonesia
+    ror: https://ror.org/0116zj450
+    city: Depok
+    country: ID
+  - id: rug
+    name: University of Groningen
+    ror: https://ror.org/012p63287
+    city: Groningen
+    country: Netherlands
+  - id: konsulin
+    name: PT Teman Konsulin Sejawat
+    city: Jakarta
+    country: ID
+  - id: binus
+    name: Binus University
+    ror: https://ror.org/03zmf4s77
+    city: Jakarta
+    country: ID
