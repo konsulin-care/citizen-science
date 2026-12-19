@@ -33,7 +33,7 @@ the people it describes.
 CARE (collective benefit, authority to control, responsibility and ethics)
 answers that third requirement, since control by the people concerned is one of
 its four principles [@carroll2020]. FAIR answers the first two, asking that
-data be findable, accessible, interoperable and reusable, and usable by
+data be findable, accessible, interoperable and reusable by
 machines as well as people [@wilkinson2016]. The European Citizen Science
 Association then asks that data and results be made publicly available where
 possible [@robinson2018], although a systematic review of citizen science in
@@ -49,7 +49,7 @@ Health data exchange now has a standard for each layer, with HL7 FHIR as the
 data model and interface [@ayaz2021], LOINC identifying laboratory observations
 [@mcdonald2003] and SNOMED CT supplying clinical terms [@chang2021]. Access for
 research is mediated by trusted research environments, disclosure control and
-machine-readable data-use conditions [@desai2016; @kavianpour2022;
+machine-readable data-use conditions \[@desai2016; @kavianpour2022;
 @lawson2021], and individual control has working instruments too, from dynamic
 consent [@kaye2015] to data cooperatives [@blasimme2018]. All of these
 arrangements govern data created in health care, released to researchers whose
