@@ -1,0 +1,68 @@
+schema: opendraft/review@1
+base: 2bcb3a475e97ae1bcd557ae6b693f13f4c86a5e9
+items:
+  - id: lamurian-vewl
+    file: blocks/_introduction.qmd
+    start: 1008
+    end: 1038
+    exact: |-
+      has been called a
+      prerequisite
+    prefix: "nderstand them in the same way, "
+    suffix: " for digital medicine [@lehne201"
+    replace: is essential
+    at: 2026-12-19T09:50:24Z
+  - id: lamurian-kt8o
+    file: blocks/_introduction.qmd
+    start: 2109
+    end: 2283
+    exact: |-
+      CARE (collective benefit, authority to control, responsibility and ethics)
+      answers that third requirement, since control by the people concerned is one of
+      its four principles
+    prefix: |+
+      ol of
+      the people it describes.
+
+    suffix: " [@carroll2020]. FAIR answers th"
+    comment: Need to specify at the beginning of the section. Where does the third requirement come from?
+    at: 2026-12-19T09:54:40Z
+  - id: lamurian-qbdl
+    file: blocks/_introduction.qmd
+    start: 2396
+    end: 2408
+    exact: ", and usable"
+    prefix: ible, interoperable and reusable
+    suffix: |2-
+       by
+      machines as well as people [
+    replace: ""
+    at: 2026-12-19T09:55:29Z
+  - id: lamurian-2g5e
+    file: blocks/_introduction.qmd
+    start: 4537
+    end: 4537
+    exact: ""
+    prefix: |2
+       a
+      given platform follows them?
+    suffix: ""
+    comment: Need a better transition from previous paragraph.
+    at: 2026-12-19T09:57:55Z
+  - id: lamurian-wyx5
+    file: blocks/_introduction.qmd
+    start: 1007
+    end: 1037
+    exact: |-
+      has been called a
+      prerequisite
+    prefix: "nderstand them in the same way, "
+    suffix: " for digital medicine [@lehne201"
+    replace: is essential
+    at: 2026-12-19T10:02:00Z
+  - re: lamurian-qbdl
+    decision: rejected
+    at: 2026-12-19T10:01:28Z
+  - re: lamurian-vewl
+    decision: rejected
+    at: 2026-12-19T10:01:52Z
