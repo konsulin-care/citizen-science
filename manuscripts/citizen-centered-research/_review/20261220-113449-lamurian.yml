@@ -1,0 +1,6 @@
+schema: opendraft/review@1
+base: c2768672906f61fb3e4825465fc1a026d84a750e
+items:
+  - re: lamurian-wyx5
+    decision: accepted
+    at: 2026-12-20T11:34:44Z
