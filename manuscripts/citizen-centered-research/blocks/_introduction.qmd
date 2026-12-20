@@ -1,5 +1,4 @@
 # Introduction {#sec-introduction .deo-introduction}
-
 Health data stay usable for research only if the systems around them can still
 read them and the people they describe still agree to their use. When
 researchers asked the authors of published biology articles for their data, the
