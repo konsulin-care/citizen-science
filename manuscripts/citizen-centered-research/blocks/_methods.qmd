@@ -1,1 +1,21 @@
 # Methods {#sec-methods .deo-methods}
+
+## Design
+
+We conducted a narrative review of standards documents, regulations, policy reports and peer-reviewed literature. A narrative design was chosen because the evidence is spread across technical specifications, laws and grey literature (documents not published in journals) that a systematic search of bibliographic databases would not capture, and because the aim was to synthesise principles rather than estimate an effect. The review was checked against SANRA, a six-item scale for the quality of narrative reviews [@baethge2019]. No ethical approval was required because only public documents were used.
+
+## Starting point
+
+The six principles were set out in the series brief before the review began, with a candidate standard or law for each. The review tested whether each principle could be justified, refined its wording, and identified the standard best suited to implement it. A principle was retained if (1) at least one peer-reviewed article, standard or official document described the problem it addresses; (2) an openly specified standard or law could implement it; and (3) its implementation could be checked from outside by someone who does not run the platform.
+
+## Sources
+
+For each principle, we read the specifications of the relevant standards bodies (HL7 International for FHIR, the openEHR Foundation, CDISC, the Observational Health Data Sciences and Informatics network for OMOP, and the Consultative Committee for Space Data Systems for long-term archiving); guidance from regulators (the United States Food and Drug Administration); Indonesian laws and regulations from the official legal databases of the Audit Board and the Ministry of Health; and peer-reviewed articles identified through targeted searches of PubMed and Google Scholar and through the reference lists of retrieved documents. Sources were preferred in the following order: peer-reviewed article, preprint or conference proceedings, official standard or government document, organisational report, website, and news. Every source cited was opened and read by at least one author; metadata that could not be confirmed are flagged in the reference file.
+
+## Structure of each principle
+
+Each principle is described in four parts: the problem it solves; the evidence that the problem is real and that the proposed approach helps; the standard or law that implements it; and a two-line test, written so that a person without technical training can apply it by asking the platform's operators a question or by looking at the platform's public material.
+
+## Conflict
+
+We read each pair of principles, and each principle against Indonesian regulation, and recorded where following one would make another harder to follow. For each conflict we propose a resolution and name the evidence that supports it.
