@@ -101,15 +101,33 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 ### Principle 1. Long-term storage {#sec-p1}
 
-<!-- TODO: fill P1 -->
+**Problem.** Health records often outlive the application that collected them, and when the application goes, the records can become unreadable [@vines2014].
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @oais2012 @openehr_design @pedrera2023 @king2007 @vines2014 -->
+
+**Proposed standard.** Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them. Examples are open vendor-neutral record formats, the OAIS archive model and an independent repository for open releases.
+
+**Two-line test.** *Ask: if this platform shut down tomorrow, could I get all my records in a documented open format that another system can read without the platform's software? Pass if a complete export in an open standard exists and is documented, retention periods are stated, and open releases sit in an independent repository.*
 
 ### Principle 2. Interoperability {#sec-p2}
 
-<!-- TODO: fill P2 -->
+**Problem.** Interoperability has two layers: technical, meaning systems can exchange data, and semantic, meaning they read the data with the same meaning.
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @ayaz2021 @hl7sdc @mcdonald2003 @chang2021 @pedrera2023 @vorisek2024 @zeng2022 -->
+
+**Proposed standard.** Data can be exchanged through documented open-standard interfaces and carry codes from standard terminologies, so independent systems read them the same way. Examples are FHIR with its Structured Data Capture guide, LOINC and SNOMED CT.
+
+**Two-line test.** *Ask: does each question in this survey carry a standard code, and can another system read the answers through a documented open interface? Pass if the platform publishes its questionnaires with standard codes and offers a documented open-standard interface.*
 
 ### Principle 3. Structured representation {#sec-p3}
 
-<!-- TODO: fill P3 -->
+**Problem.** Exchange formats are nested documents, while analysts need flat tables.
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @owen2024 @fda_sdtcg2025 @ncit_phq9 @hl7cdisc2021 @hripcsak2015 @garza2016 @hl7omop -->
+
+**Proposed standard.** Research data can be exported as flat, analysis-ready tables in a documented research data model, with machine-readable metadata. As examples, CDISC suits questionnaire-based data, and OMOP suits combination with health-record data. Conversion code is published so that any information loss is visible.
+
+**Two-line test.** *Ask: can I get this study's data as standard tables, with a data dictionary, without writing my own conversion? Pass if the platform exports tables in a documented research data model with machine-readable metadata, produced by published code.*
 
 ### Principle 4. Federated ownership {#sec-p4}
 
