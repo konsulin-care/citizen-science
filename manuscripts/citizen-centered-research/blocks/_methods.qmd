@@ -33,7 +33,17 @@ Searches made while the principles were being formulated were not logged; the pr
 
 ## Structure of each principle
 
-Each principle is described in four parts: the problem it solves; the evidence that the problem is real and that the proposed approach helps; the standard or law that implements it; and a two-line test, written so that a person without technical training can apply it by asking the platform's operators a question or by looking at the platform's public material.
+Each principle is described in four parts: the problem it solves; the evidence that the problem is real and that the proposed approach helps (with a grade, see Evidence appraisal); a proposed standard; and a two-line test.
+
+We apply a neutrality rule. Each principle is stated as an outcome. Named standards are examples that can be replaced by others that deliver the same outcome. The two-line test checks the outcome, not the standard. It is written so that a person without technical training can apply it, either by asking operators a question or by reading public material.
+
+## Admission of implementing standards
+
+For exchange and information-model standards (principle 2, reused by principles 1 and 3), we use an admission test. A standard is admissible if (1) its specification is available to implementers on documented terms; (2) it has public governance and a change process; (3) independent implementations exist; and (4) it can represent questionnaires and patient-generated data.
+
+Standards sit at different layers: exchange and information model, terminology, and analysis model. They are combined, not chosen between [@pedrera2023; @vorisek2024; @zeng2022].
+
+We assess the following candidates against the test. Exchange and information models: HL7 FHIR, openEHR, ISO 13606, HL7 v2/CDA (admissible but poorly suited to questionnaires and citizen data), CDISC ODM, and Open mHealth schemas (sensor data). IHE profiles constrain other standards rather than being one, and IEEE 11073 covers devices and is out of scope. Terminologies: LOINC, SNOMED CT, ICD, UCUM and CDISC controlled terminology. Analysis models (principle 3): OMOP and CDISC SDTM. Per-standard assessments are verified in the principle 2 search and listed in S1.
 
 ## Conflict
 
