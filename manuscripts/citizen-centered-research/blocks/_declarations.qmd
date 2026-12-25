@@ -1,0 +1,35 @@
+# Declarations {#sec-declarations .doco-section .unnumbered}
+
+## Ethics approval and consent to participate {-}
+
+Ethical approval was not required. We used only publicly available documents, and we read the source code and changelogs of two public platforms.
+
+## Consent for publication {-}
+
+Not applicable.
+
+## Availability of data and materials {-}
+
+The evaluation matrix, scoring rules, score sheets, provenance log and search log are provided as supplementary material S1-S3. The tagged matrix version is [tag]. The manuscript sources are held in the project repository. The platform source we scored is public, at the commit stated in the text.
+
+## Funding {-}
+
+This review received no specific funding. The company named below funds the development of its platform and recruitment advertising for later papers in the series. It had no role in source selection or writing.
+
+## Declaration of competing interest {-}
+
+<!-- Paper 1's competing-interest wording (board membership, equity) differs from this wording; the authors must reconcile them. -->
+
+AL is the founder and 95% owner of PT Teman Konsulin Sejawat, a company that develops Konsulin, an open-source (AGPL-3.0) research platform for health and well-being, and owns the copyright to its source code. AL receives no salary or other payment from the company. Konsulin currently has no revenue and does not sell data or access to data. The platform is evaluated against the matrix in Paper 3 and hosts data collection for Paper 4.
+
+The six principles were formulated by the authors before this review and in parallel with the design of the platform. No contemporaneous record exists, and the platform is under development. To limit bias, we re-derived the principles from the literature and tested them against four retention tests. The matrix and scoring rules are frozen with a dated git tag before the platform is scored, two independent benchmark platforms are scored, and an author without ties to the platform is to check the benchmark scores.
+
+The other authors declare no competing interests.
+
+## Generative AI {-}
+
+During the preparation of this work the authors used a large language model to
+suggest grammatical and language improvements to text written by the authors.
+The tool did not generate text, data or analysis. The authors reviewed and
+edited the output and take full responsibility for the content of the
+publication. [to be completed by authors]
