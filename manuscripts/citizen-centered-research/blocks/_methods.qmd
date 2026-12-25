@@ -59,6 +59,21 @@ We also give each principle an independence flag. Independent means the evidence
 
 Three limits apply. First, Specified asserts an absence, so it is valid only together with the dated search in S3. Second, one author applied the grading, so it is a single judgement, documented per claim in S1. Third, grades describe the strength of evidence for a principle, not its importance.
 
-## Conflict
+## Conflict analysis
 
-We read each pair of principles, and each principle against Indonesian regulation, and recorded where following one would make another harder to follow. For each conflict we propose a resolution and name the evidence that supports it.
+A conflict exists when fully meeting one principle's two-line test makes another principle's test, a legal provision, or an existing framework's requirement impossible or costly to meet.
+
+We looked for conflicts from four sources:
+
+- Between principles: we read all 15 pairs of the six principles pairwise.
+- Within a principle: where two parts of one principle pull against each other.
+- Against law and practice: we read the principles against the data-protection and health-record rules of the jurisdictions discussed.
+- Against existing frameworks: FAIR, CARE and the Five Safes.
+
+A proposed resolution is accepted only if both principles' two-line tests can still be passed after it. Resolutions that fail this rule are reported as unresolved.
+
+We label each resolution with its basis: evidence, law, or author judgement or normative choice.
+
+We rank conflicts by the irreversibility of harm to the person, in three levels: reversible; reversible at cost; and irreversible (cannot be undone once it occurs). Breadth, the number of principles touched, breaks ties. Only irreversible conflicts get their own results subsection; the rest are reported in the table.
+
+We considered and rejected four alternative rankings: severity times likelihood (no probability data exist); breadth alone (it counts structure, not harm); legal exposure (it does not cover non-legal conflicts); and literature salience (popularity is not importance). A citizen vote on the ranking is left as a next step.
