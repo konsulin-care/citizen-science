@@ -1,1 +1,88 @@
 # Results {#sec-results .deo-results}
+
+## Overview
+
+We read [n] sources, of which [n] were peer-reviewed, [n] were standards or official documents and [n] were other types of source (counts from S3).
+
+We grouped the six principles into three groups: data (P1 to P3), people (P4) and infrastructure (P5 and P6). The data principles say how health data are kept, exchanged and structured. The people principle says who owns and decides. The infrastructure principles make control by people verifiable and enforceable, because ownership claims mean little unless the software and access rules can be inspected and checked. @tbl-retention shows how each principle fared against our retention tests.
+
+::: {#tbl-retention .list-table widths="16,16,16,16,16,20" aligns="l,c,c,c,c,c"}
+Retention tests applied to each principle. `Y` met, `P` partly met, `N` not met.
+
+- - Principle
+  - Necessity
+  - Distinctness
+  - Implementability
+  - Checkability
+  - Changed from original formulation
+- - P1
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+- - P2
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+- - P3
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+- - P4
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+- - P5
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+- - P6
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+  - [TBD]
+:::
+
+## The six principles
+
+### Principle 1. Long-term storage {#sec-p1}
+
+<!-- TODO: fill P1 -->
+
+### Principle 2. Interoperability {#sec-p2}
+
+<!-- TODO: fill P2 -->
+
+### Principle 3. Structured representation {#sec-p3}
+
+<!-- TODO: fill P3 -->
+
+### Principle 4. Federated ownership {#sec-p4}
+
+<!-- TODO: fill P4 -->
+
+### Principle 5. Open-source infrastructure {#sec-p5}
+
+<!-- TODO: fill P5 -->
+
+### Principle 6. Controlled access {#sec-p6}
+
+<!-- TODO: fill P6 -->
+
+## Conflicts and resolutions {#sec-conflicts}
+
+<!-- TODO: fill conflicts -->
+
+## Evaluation matrix and benchmarks {#sec-matrix}
+
+<!-- TODO: fill matrix -->
