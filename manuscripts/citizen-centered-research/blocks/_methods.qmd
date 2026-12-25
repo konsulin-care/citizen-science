@@ -16,7 +16,20 @@ Every change from the original formulation is recorded in a change log in S1. Th
 
 ## Sources
 
-For each principle, we read the specifications of the relevant standards bodies (HL7 International for FHIR, the openEHR Foundation, CDISC, the Observational Health Data Sciences and Informatics network for OMOP, and the Consultative Committee for Space Data Systems for long-term archiving); guidance from regulators (the United States Food and Drug Administration); Indonesian laws and regulations from the official legal databases of the Audit Board and the Ministry of Health; and peer-reviewed articles identified through targeted searches of PubMed and Google Scholar and through the reference lists of retrieved documents. Sources were preferred in the following order: peer-reviewed article, preprint or conference proceedings, official standard or government document, organisational report, website, and news. Every source cited was opened and read by at least one author; metadata that could not be confirmed are flagged in the reference file.
+For each principle, we read the specifications of the relevant standards bodies (HL7 International, the openEHR Foundation, ISO and CEN for EHR communication, CDISC, the Observational Health Data Sciences and Informatics network for OMOP, and the Consultative Committee for Space Data Systems for archiving); guidance from regulators (the United States Food and Drug Administration); and the laws and regulations of the jurisdictions discussed. Sources were preferred in the following order: peer-reviewed article, preprint or conference proceedings, official standard or government document, organisational report, website, and news. Every source cited was opened and read by at least one author; metadata that could not be confirmed are flagged in the reference file.
+
+We keep a source provenance log (S3) with one row per source. Each row records the source type, how it was identified (standards body, reference list, dated search, or already known to the authors), the date accessed, and whether the source is independent of the platform it describes.
+
+We also ran one dated search per principle, aimed at evaluations of the approach and at contrary evidence, in PubMed and Google Scholar on [date]. For each search we logged the database, date, search string, filters, hit count and screening rule (first [n] hits per database), following the PRISMA-S items that apply to a narrative review [@rethlefsen2021]. The query seeds were:
+
+- P1: long-term preservation health records AND (evaluation OR failure OR obsolescence)
+- P2: interoperability standard AND (questionnaire OR patient-generated data) AND (evaluation OR comparison), plus one extra search for standards covering patient-generated data
+- P3: common data model questionnaire AND (mapping OR comparison OR information loss)
+- P4: dynamic consent OR data cooperative AND (evaluation OR withdrawal OR re-identification)
+- P5: open-source health software AND (sustainability OR evaluation OR security)
+- P6: trusted research environment AND (evaluation OR disclosure OR output checking)
+
+Searches made while the principles were being formulated were not logged; the provenance log covers the sources they found. The dated searches were run to document the evidence base and to support absence claims in the evidence grading.
 
 ## Structure of each principle
 
