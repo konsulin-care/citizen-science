@@ -131,15 +131,33 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 ### Principle 4. Federated ownership {#sec-p4}
 
-<!-- TODO: fill P4 -->
+**Problem.** Three demands pull apart. Each person decides which studies use their data. Researchers want to follow people across studies. Anonymised data should be published for reuse [@eysenbach2025; @carter2015].
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @kaye2015 @blasimme2018 @lawson2021 @cabili2021 @hl7consent @enisa2019 @rocher2019 @templ2015 @midata2026 -->
+
+**Proposed standard.** Consent is recorded per study as a machine-readable record. Linkage across studies happens only with separate consent, through a keyed hash whose key is held separately. Withdrawal and erasure are applied to every copy the platform controls. Before consent, the platform states that published anonymised data cannot be recalled. Applicable data-protection law is the floor.
+
+**Two-line test.** *Ask: can I see, and change, which studies may use my data, and does withdrawing remove my data from every copy the platform controls? Pass if consent is recorded per study, linkage requires separate consent, withdrawal is shown to reach research copies, and the limits of withdrawal are stated before consent.*
 
 ### Principle 5. Open-source infrastructure {#sec-p5}
 
-<!-- TODO: fill P5 -->
+**Problem.** Closed software forces participants and researchers to trust claims they cannot check, and one vendor can switch a platform off together with its data.
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @karopka2014 @paton2017 @goldacre2022 @agpl2007 -->
+
+**Proposed standard.** The platform is released under an open-source licence, with AGPL-3.0 as the example for network services. It has a public issue tracker and contribution process. Analysis code for every study is published. Secrets are kept out of the code.
+
+**Two-line test.** *Ask: can I read the code that handles my data, and the code each study used to analyse it? Pass if the platform's source code is public under an open licence and each study's analysis code is published.*
 
 ### Principle 6. Controlled access {#sec-p6}
 
-<!-- TODO: fill P6 -->
+**Problem.** Data sent out as copies leak, and copies cannot be tracked or withdrawn.
+
+**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @desai2016 @culnane2020 @bennett2025works @opensafely_detail @bennett2025output @williamson2020 @preen2022 @kavianpour2022 @goldacre2022 -->
+
+**Proposed standard.** Row-level data cannot be downloaded. Code is developed against dummy data and runs inside the secure environment. Outputs are checked by tools and by a trained person. Every job appears in a public log, and access is approved independently. Before any open release, a whole-dataset disclosure check (with coarsened variables and release-specific identifiers) must pass, so P6 is the single release gate.
+
+**Two-line test.** *Ask: can a researcher ever download my row-level data, and can I see a list of every analysis run on it? Pass if row-level data never leave the secure environment, outputs are checked before release, every job appears in a public log, and any open release passes a whole-dataset disclosure check.*
 
 ## Conflicts and resolutions {#sec-conflicts}
 
