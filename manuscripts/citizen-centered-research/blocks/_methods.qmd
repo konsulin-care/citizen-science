@@ -91,3 +91,27 @@ The matrix has 23 items: LS1 to LS4, IO1 to IO3, SR1 to SR3, FO1 to FO4, OI1 to 
 The scale is the one used in Paper 1: `Y` met, `P` partly met, `N` not met, and `NR` not reported. `N` requires evidence that the practice is absent; otherwise the score is `NR`. `NA` (not applicable) is used for benchmarks only, where the platform's design makes a practice inapplicable, for example storage items for a platform that holds no records, or a national-alignment item where no national standard applies. IO3 is conditional for this reason.
 
 Items carry equal weight and we compute no composite score, because strength in one principle must not hide weakness in another. We synthesise by counts per principle and score only.
+
+## Benchmarks and scoring
+
+We scored two benchmark platforms, chosen for complementary coverage, because a single benchmark would leave most storage and ownership items not applicable.
+
+- OpenSAFELY covers principles 5 and 6. It is a trusted research environment that gave analysts from 32 organisations access to 58 million general-practice records in England without records leaving the data centres [@bennett2025intro].
+- MIDATA covers principles 2, 4 and 5. It is a Swiss member-owned cooperative platform where people hold a data account and grant access per research project, with an open-source server under GPL-3.0 [@midata2026; @openmidata2026].
+
+MIDATA's researchers can download FHIR-bundle project exports (verified in the Open MIDATA Server changelog and portal strings), so it will not score on closed-access items. This is why the two benchmarks are complementary.
+
+We considered three alternatives, each considered, not chosen:
+
+- All of Us Researcher Workbench: institution-controlled, and strong mainly on principles 3 and 6.
+- Open Humans: strong individual control, but no data standard.
+- RADAR-base: a collection platform only [@ranjan2019].
+
+Scoring followed this procedure:
+
+- One author scored each platform from public documents.
+- Source code and changelogs count as public documents. A score from code or changelog reflects capability; practice is scored only when operator documents confirm it.
+- Every score carries a citation and a one-line justification in S2.
+- We record the version or commit scored (for MIDATA, the commit cited in @openmidata2026).
+- The rules were fixed and tagged before scoring.
+- A second scoring by an author with no ties to the platform assessed in Paper 3 is pending, so inter-rater agreement cannot yet be calculated.
