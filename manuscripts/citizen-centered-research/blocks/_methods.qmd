@@ -4,9 +4,15 @@
 
 We conducted a narrative review of standards documents, regulations, policy reports and peer-reviewed literature. A narrative design was chosen because the evidence is spread across technical specifications, laws and grey literature (documents not published in journals) that a systematic search of bibliographic databases would not capture, and because the aim was to synthesise principles rather than estimate an effect. The review was checked against SANRA, a six-item scale for the quality of narrative reviews [@baethge2019]. No ethical approval was required because only public documents were used.
 
-## Starting point
+## Principle selection
 
-The six principles were set out in the series brief before the review began, with a candidate standard or law for each. The review tested whether each principle could be justified, refined its wording, and identified the standard best suited to implement it. A principle was retained if (1) at least one peer-reviewed article, standard or official document described the problem it addresses; (2) an openly specified standard or law could implement it; and (3) its implementation could be checked from outside by someone who does not run the platform.
+We disclose the provenance of the principles plainly. The authors formulated the six principles before this review and in parallel with the design of a research platform (Konsulin, developed by a company one author founded). The principles were conceived first, but no contemporaneous record exists, and the platform is still under development. The derivation in this paper is therefore retrospective and documented from the date of this review. Paper 3 will treat the platform as a gap analysis against best practice for a named version, not as a verdict.
+
+The purpose behind the principles is that health data stay usable for research for decades by any legitimate user, without the people described in the data losing control. We walked through the stages of the data lifecycle and, for each, named a documented failure. When data are stored, they can be lost [@vines2014]. When they are exchanged, they can become unreadable or be understood differently [@lehne2019]. When they are prepared for analysis, they can be unanalysable without private conversions. When their use is governed, they can be misused beyond the agreement [@eysenbach2025; @carter2015]. When software is built, processing can be opaque or lock users in to a vendor. When access is given, copies can leak and cannot be withdrawn. We then checked the result against FAIR [@wilkinson2016], CARE [@carroll2020], the ECSA principles [@robinson2018] and the Five Safes [@desai2016], to see what each leaves uncovered: FAIR is silent on consent, CARE on formats, and the Five Safes on storage. The crosswalk table is in S1.
+
+A principle was retained only if it passed four tests: necessity (a documented failure remains if the principle is omitted); distinctness (it is not implied by another principle); implementability (an openly specified standard or applicable law could implement it); and checkability (its implementation can be checked from outside by someone who does not run the platform).
+
+Every change from the original formulation is recorded in a change log in S1. The principles are grouped into data (P1 to P3), people (P4) and infrastructure (P5 and P6). We froze the matrix and scoring rules with a dated git tag, [tag], before the platform was scored.
 
 ## Sources
 
