@@ -77,3 +77,17 @@ We label each resolution with its basis: evidence, law, or author judgement or n
 We rank conflicts by the irreversibility of harm to the person, in three levels: reversible; reversible at cost; and irreversible (cannot be undone once it occurs). Breadth, the number of principles touched, breaks ties. Only irreversible conflicts get their own results subsection; the rest are reported in the table.
 
 We considered and rejected four alternative rankings: severity times likelihood (no probability data exist); breadth alone (it counts structure, not harm); legal exposure (it does not cover non-legal conflicts); and literature salience (popularity is not importance). A citizen vote on the ranking is left as a next step.
+
+## Evaluation matrix
+
+The matrix turns each principle's proposed standard and two-line test into checkable items. An item enters the matrix only if it meets four rules: (1) it traces to one clause of a principle's proposed standard or two-line test; (2) it describes a single practice; (3) it can be checked from public documents or by a question to operators; and (4) it cites at least one source that is not a benchmark platform. Items whose only source is a benchmark platform are flagged as benchmark-derived (CA2 dummy data and CA4 public log).
+
+We state plainly that the criteria for controlled access were partly derived from the OpenSAFELY model, so scoring that platform on them is partly circular. We report this as a limitation and mitigate it with the second benchmark, which did not shape the criteria.
+
+S1 holds a traceability table with one row per item: the item, the clause it traces to, the test, the non-benchmark source, and the benchmark-derived flag. S1 also lists the standard clauses that have no item, with the reason for each: SDC questionnaire representation; the statement at consent that published data cannot be recalled; secrets kept out of code; no network access; and the Five Safes 'safe people'.
+
+The matrix has 23 items: LS1 to LS4, IO1 to IO3, SR1 to SR3, FO1 to FO4, OI1 to OI3, and CA1 to CA6.
+
+The scale is the one used in Paper 1: `Y` met, `P` partly met, `N` not met, and `NR` not reported. `N` requires evidence that the practice is absent; otherwise the score is `NR`. `NA` (not applicable) is used for benchmarks only, where the platform's design makes a practice inapplicable, for example storage items for a platform that holds no records, or a national-alignment item where no national standard applies. IO3 is conditional for this reason.
+
+Items carry equal weight and we compute no composite score, because strength in one principle must not hide weakness in another. We synthesise by counts per principle and score only.
