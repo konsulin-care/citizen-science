@@ -276,4 +276,113 @@ Erasure under P4 (@sec-p4) cannot reach anonymised data already published, which
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
-<!-- TODO: fill matrix -->
+We turned the six principles into a matrix of 23 items, set out in @tbl-matrix. The full 'met when' rules and the traceability of each item to its principle are in S1.
+
+<!-- FO1: draft scored N; NA per NA rule; engineer to confirm -->
+
+:::: {.landscape}
+::: {#tbl-matrix .list-table widths="8,52,20,20" aligns="l,l,c,c"}
+Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not reported, `NA` not applicable to the platform's design, TBS to be scored.
+
+- - Item
+  - Question
+  - OpenSAFELY
+  - MIDATA
+- - LS1
+  - Are records stored in an open, vendor-neutral format?
+  - NA
+  - TBS
+- - LS2
+  - Is there an archive layer that will outlive the application?
+  - NA
+  - TBS
+- - LS3
+  - Is there a retention and exit plan?
+  - NR
+  - TBS
+- - LS4
+  - Are open releases deposited in a trusted repository?
+  - NA
+  - TBS
+- - IO1
+  - Can other systems exchange data through a documented open-standard interface?
+  - NA
+  - TBS
+- - IO2
+  - Do questions and answers carry standard codes?
+  - Y
+  - TBS
+- - IO3
+  - Where a national or regional health-data standard applies, is the platform aligned with it?
+  - NR
+  - TBS
+- - SR1
+  - Are analysis-ready exports in a standard research data model?
+  - P
+  - TBS
+- - SR2
+  - Does every dataset come with machine-readable metadata?
+  - NR
+  - TBS
+- - SR3
+  - Is the conversion from records to analysis tables public?
+  - Y
+  - TBS
+- - FO1
+  - Is consent recorded as data, study by study?
+  - NA
+  - TBS
+- - FO2
+  - Is linkage across studies consented and protected?
+  - NR
+  - TBS
+- - FO3
+  - Does withdrawal reach every copy?
+  - NR
+  - TBS
+- - FO4
+  - Can people see how their data were used and get results back?
+  - P
+  - TBS
+- - OI1
+  - Is the platform's code public under an open licence?
+  - P
+  - TBS
+- - OI2
+  - Can outsiders report problems and contribute?
+  - P
+  - TBS
+- - OI3
+  - Is each study's analysis code published?
+  - Y
+  - TBS
+- - CA1
+  - Do closed data stay in the secure environment?
+  - Y
+  - TBS
+- - CA2
+  - Can researchers develop without seeing real data?
+  - Y
+  - TBS
+- - CA3
+  - Are outputs checked before release?
+  - Y
+  - TBS
+- - CA4
+  - Is every analysis publicly logged?
+  - Y
+  - TBS
+- - CA5
+  - Is access approved independently?
+  - Y
+  - TBS
+- - CA6
+  - Is a whole-dataset disclosure check done, with release-specific identifiers, before every open release?
+  - NA
+  - TBS
+:::
+::::
+
+OpenSAFELY scored 8 `Y`, 4 `P`, 5 `NR` and 6 `NA`, so 12 of 23 items were informative (`Y` or `P`). All five controlled-access items CA1 to CA5 were met. The storage, interoperability-interface and ownership items were mostly not applicable to its design. The benchmark sets the standard for controlled access and open code, but not for storage or individual control, which is why we use a second benchmark.
+
+<!-- TODO: MIDATA results and the principle by score count table -->
