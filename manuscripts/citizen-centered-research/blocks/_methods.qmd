@@ -45,6 +45,20 @@ Standards sit at different layers: exchange and information model, terminology, 
 
 We assess the following candidates against the test. Exchange and information models: HL7 FHIR, openEHR, ISO 13606, HL7 v2/CDA (admissible but poorly suited to questionnaires and citizen data), CDISC ODM, and Open mHealth schemas (sensor data). IHE profiles constrain other standards rather than being one, and IEEE 11073 covers devices and is out of scope. Terminologies: LOINC, SNOMED CT, ICD, UCUM and CDISC controlled terminology. Analysis models (principle 3): OMOP and CDISC SDTM. Per-standard assessments are verified in the principle 2 search and listed in S1.
 
+## Evidence appraisal
+
+For each principle we graded the evidence that its proposed standard works. The unit graded is the proposed standard of each principle. The grade concerns evidence that the approach works, not only evidence that the problem exists. There are three grades:
+
+- Evaluated: a peer-reviewed empirical evaluation or comparison of the approach on health data exists.
+- Reviewed: a review, expert panel, regulator or official guidance supports the approach, but no direct evaluation exists.
+- Specified: an open standard, law or licence exists, and we found no independent evaluation.
+
+A principle takes the grade of the weakest load-bearing claim in its proposed standard, and Results names that claim.
+
+We also give each principle an independence flag. Independent means the evidence comes from parties other than the platform or the standard's authors. Platform-reported means the evidence is the operators' own descriptions, for example a platform's own web pages.
+
+Three limits apply. First, Specified asserts an absence, so it is valid only together with the dated search in S3. Second, one author applied the grading, so it is a single judgement, documented per claim in S1. Third, grades describe the strength of evidence for a principle, not its importance.
+
 ## Conflict
 
 We read each pair of principles, and each principle against Indonesian regulation, and recorded where following one would make another harder to follow. For each conflict we propose a resolution and name the evidence that supports it.
