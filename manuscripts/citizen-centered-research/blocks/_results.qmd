@@ -161,7 +161,118 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 ## Conflicts and resolutions {#sec-conflicts}
 
-<!-- TODO: fill conflicts -->
+<!-- The Indonesian instance of conflict 7 goes to the Discussion and S5. -->
+
+The six principles pull against each other and against outside rules in eight places, set out in @tbl-conflicts.
+
+:::: {.landscape}
+::: {#tbl-conflicts .list-table widths="4,14,12,10,24,12,12,12" aligns="l,l,l,l,l,l,l,l"}
+Conflicts between principles, and with law, practice and frameworks, with proposed resolutions.
+
+- - No.
+  - Conflict
+  - Source of conflict
+  - Principles
+  - Proposed resolution
+  - Basis
+  - Residual cost
+  - Irreversibility
+- - 1
+  - Open release vs re-identification risk
+  - Between principles
+  - P6 (release gate) vs openness aims (P1 repository, FAIR, ECSA)
+  - Whole-dataset disclosure check; coarsened variables such as age bands; data that fail stay closed
+  - Evidence [@rocher2019; @templ2015]
+  - Some useful variables withheld
+  - Irreversible
+- - 2
+  - Linkage across studies vs consent given study by study
+  - Within a principle
+  - P4 (P6 for release codes)
+  - Linkage only with separate consent; one keyed-hash code used only inside the secure environment; release-specific codes in open data
+  - Evidence and design [@enisa2019]
+  - A stable code is a risk if its key is exposed
+  - Irreversible
+- - 3
+  - Right to erasure vs data already published and reproducibility
+  - Between principles and against law
+  - P4 vs P1 and P6
+  - Erasure reaches every copy the platform controls; anonymised published data cannot be recalled and this is stated before consent
+  - Judgement, law-dependent
+  - Published copies remain
+  - Irreversible
+- - 4
+  - Several overlapping standards
+  - Between principles
+  - P1-P3
+  - One canonical record in an open standard; archive and analysis forms generated from it by published versioned code
+  - Evidence [@owen2024; @pedrera2023]
+  - Translation loss is made visible, not removed
+  - Reversible
+- - 5
+  - Open code vs security
+  - Between principles
+  - P5 vs P6
+  - Publish code, never secrets; security rests on keys and controls
+  - Practice
+  - Key management burden
+  - Reversible
+- - 6
+  - Controlled access vs openness and equity
+  - Between principles
+  - P6 vs openness
+  - Open tier for data that pass the disclosure check; browser-based development tools
+  - Judgement
+  - Slower access
+  - Reversible
+- - 7
+  - Consent-first vs rules that permit research use without consent
+  - Against law and practice
+  - P4 vs applicable law in any jurisdiction
+  - Apply the stricter rule: consent for every study using citizen-contributed data
+  - Normative choice
+  - Slower and costlier research
+  - Reversible
+- - 8
+  - Individual control vs collective interests
+  - Against a framework
+  - P4 vs CARE
+  - Data access committee with independent and citizen members; collective benefit considered
+  - Judgement and framework [@carroll2020; @blasimme2018]
+  - Individual wishes may be weighed against group benefit
+  - Reversible
+:::
+::::
+
+### Conflict 1. Open release vs re-identification risk
+
+Open release serves reuse, but whole datasets can often be re-identified even when direct identifiers are removed. The release gate in P6 (@sec-p6) therefore limits what the openness aims can ask for.
+
+**Resolution.** Whole-dataset disclosure check, coarsened variables, and failing data stay closed.
+
+**Residual cost.** Some useful variables are withheld.
+
+<!-- TODO evidence: prose on re-identification risk and disclosure control -->
+
+### Conflict 2. Linkage across studies vs consent given study by study
+
+Researchers want to follow people across studies, while consent is given study by study (@sec-p4). A stable linking code makes linkage easy but also makes misuse easy.
+
+**Resolution.** Linkage only with separate consent. One keyed-hash code is used only inside the secure environment (@sec-p6), and open data carry release-specific codes.
+
+**Residual cost.** A stable code is a risk if its key is exposed.
+
+<!-- TODO evidence: prose on keyed-hash pseudonymisation -->
+
+### Conflict 3. Right to erasure vs published data
+
+Erasure under P4 (@sec-p4) cannot reach anonymised data already published, which P1 and P6 (@sec-p6) support for reproducibility. Law may also differ on what erasure requires.
+
+**Resolution.** We disclose and manage this conflict; we do not resolve it. Erasure reaches every copy the platform controls, and the limit is stated before consent.
+
+**Residual cost.** Published copies remain.
+
+<!-- TODO evidence: prose on erasure limits and law-dependence -->
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
