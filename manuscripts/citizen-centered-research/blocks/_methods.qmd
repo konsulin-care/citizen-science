@@ -36,57 +36,24 @@ Each principle also received an independence flag recorded alongside the grade i
 
 ## Conflict analysis
 
-A conflict exists when fully meeting one principle's two-line test makes another principle's test, a legal provision, or an existing framework's requirement impossible or costly to meet.
+A conflict existed when fully meeting one principle's two-line test made another principle's test, a legal provision or an existing framework requirement impossible or costly to meet. Conflicts were sought in four places across the six principles and their legal and policy context. All 15 pairs of principles were read against each other, and each principle was examined for internal tension. The principles were read against the data-protection and health-record rules of the jurisdictions discussed. They were also read against existing frameworks, namely FAIR, CARE and the Five Safes.
 
-We looked for conflicts from four sources:
+A proposed resolution was accepted only if both principles' two-line tests could still be passed after it. Resolutions that failed this rule were reported as unresolved, and each resolution was labelled with one of three bases. These bases were evidence, law, or author judgement that included normative choice. Conflicts were ranked by the irreversibility of harm to the person. The three levels were reversible, reversible at cost, and irreversible, meaning harm that could not be undone. Breadth, the number of principles touched, was used only to break ties. Only irreversible conflicts received their own results subsection, while the rest were reported in the table.
 
-- Between principles: we read all 15 pairs of the six principles pairwise.
-- Within a principle: where two parts of one principle pull against each other.
-- Against law and practice: we read the principles against the data-protection and health-record rules of the jurisdictions discussed.
-- Against existing frameworks: FAIR, CARE and the Five Safes.
-
-A proposed resolution is accepted only if both principles' two-line tests can still be passed after it. Resolutions that fail this rule are reported as unresolved.
-
-We label each resolution with its basis: evidence, law, or author judgement or normative choice.
-
-We rank conflicts by the irreversibility of harm to the person, in three levels: reversible; reversible at cost; and irreversible (cannot be undone once it occurs). Breadth, the number of principles touched, breaks ties. Only irreversible conflicts get their own results subsection; the rest are reported in the table.
-
-We considered and rejected four alternative rankings: severity times likelihood (no probability data exist); breadth alone (it counts structure, not harm); legal exposure (it does not cover non-legal conflicts); and literature salience (popularity is not importance). A citizen vote on the ranking is left as a next step.
+Four alternative rankings were considered and rejected before the final ranking was adopted. Severity times likelihood was rejected because no probability data existed, and breadth alone was rejected because it counted structure rather than harm. Legal exposure was rejected because it did not cover non-legal conflicts, and literature salience was rejected because popularity was not importance. The adopted ranking determined which conflicts received a prose discussion. A citizen vote on the ranking was left as a next step.
 
 ## Evaluation matrix
 
-The matrix turns each principle's proposed standard and two-line test into checkable items. An item enters the matrix only if it meets four rules: (1) it traces to one clause of a principle's proposed standard or two-line test; (2) it describes a single practice; (3) it can be checked from public documents or by a question to operators; and (4) it cites at least one source that is not a benchmark platform. Items whose only source is a benchmark platform are flagged as benchmark-derived (CA2 dummy data and CA4 public log).
+The matrix turned each principle's proposed standard and two-line test into checkable items. An item entered the matrix only if it satisfied four rules. It had to trace to one clause of a principle's proposed standard or two-line test, and describe a single practice. It had to be checkable from public documents or by a question to operators, and cite at least one non-benchmark source. Items whose only source was a benchmark platform were flagged as benchmark-derived. Two items had this flag, one for dummy data used in development and one for a public log of analyses.
 
-We state plainly that the criteria for controlled access were partly derived from the OpenSAFELY model, so scoring that platform on them is partly circular. We report this as a limitation and mitigate it with the second benchmark, which did not shape the criteria.
+The criteria for controlled access were partly derived from the OpenSAFELY model. Scoring that platform against those criteria was therefore partly circular. The circularity was reported as a limitation of the benchmark design. It was mitigated by a second benchmark platform that did not shape the criteria. The two benchmarks were chosen for complementary coverage of the matrix.
 
-S1 holds a traceability table with one row per item: the item, the clause it traces to, the test, the non-benchmark source, and the benchmark-derived flag. S1 also lists the standard clauses that have no item, with the reason for each: SDC questionnaire representation; the statement at consent that published data cannot be recalled; secrets kept out of code; no network access; and the Five Safes 'safe people'.
+S1 contained a traceability table with one row per item and the clause each item traced to. Each row also gave the test, the non-benchmark source and the benchmark-derived flag. S1 listed the standard clauses that had no item and gave the reason for each. These clauses were Structured Data Capture (SDC) questionnaire representation, the statement that published data could not be recalled, secrets kept out of code, no network access, and the Five Safes 'safe people'. The matrix had 23 items, with full wording and scoring rules reported in Results and S1.
 
-The matrix has 23 items: LS1 to LS4, IO1 to IO3, SR1 to SR3, FO1 to FO4, OI1 to OI3, and CA1 to CA6.
-
-The scale is the one used in Paper 1: `Y` met, `P` partly met, `N` not met, and `NR` not reported. `N` requires evidence that the practice is absent; otherwise the score is `NR`. `NA` (not applicable) is used for benchmarks only, where the platform's design makes a practice inapplicable, for example storage items for a platform that holds no records, or a national-alignment item where no national standard applies. IO3 is conditional for this reason.
-
-Items carry equal weight and we compute no composite score, because strength in one principle must not hide weakness in another. We synthesise by counts per principle and score only.
+The scale followed Paper 1 and used `Y` for met, `P` for partly met, `N` for not met, and `NR` for not reported. `N` required evidence that the practice was absent, and otherwise the score was `NR`. `NA` meant not applicable and was used for benchmarks only. It applied where the platform's design made a practice inapplicable, for example storage items for a platform holding no records. National-alignment items were conditional in the same way where no national standard applied. Items carried equal weight and no composite score was computed, because strength in one principle must not hide weakness in another. Synthesis used counts per principle and score only, without a single overall score.
 
 ## Benchmarks and scoring
 
-We scored two benchmark platforms, chosen for complementary coverage, because a single benchmark would leave most storage and ownership items not applicable.
+Two benchmark platforms were scored, chosen for complementary coverage because one benchmark left most storage and ownership items inapplicable. OpenSAFELY covered the infrastructure principles and was a trusted research environment. It gave analysts from 32 organisations access to 58 million general-practice records in England without records leaving the data centres [@bennett2025intro]. MIDATA covered the data exchange, individual control and infrastructure principles and was a Swiss member-owned cooperative platform. People held a data account and granted access per research project, and its server was open source under GPL-3.0 [@midata2026; @openmidata2026]. MIDATA's researchers could download FHIR-bundle project exports, verified in the Open MIDATA Server changelog and portal strings, so MIDATA did not score on closed-access items. This complementarity was why the two benchmarks were used together.
 
-- OpenSAFELY covers principles 5 and 6. It is a trusted research environment that gave analysts from 32 organisations access to 58 million general-practice records in England without records leaving the data centres [@bennett2025intro].
-- MIDATA covers principles 2, 4 and 5. It is a Swiss member-owned cooperative platform where people hold a data account and grant access per research project, with an open-source server under GPL-3.0 [@midata2026; @openmidata2026].
-
-MIDATA's researchers can download FHIR-bundle project exports (verified in the Open MIDATA Server changelog and portal strings), so it will not score on closed-access items. This is why the two benchmarks are complementary.
-
-We considered three alternatives, each considered, not chosen:
-
-- All of Us Researcher Workbench: institution-controlled, and strong mainly on principles 3 and 6.
-- Open Humans: strong individual control, but no data standard.
-- RADAR-base: a collection platform only [@ranjan2019].
-
-Scoring followed this procedure:
-
-- One author scored each platform from public documents.
-- Source code and changelogs count as public documents. A score from code or changelog reflects capability; practice is scored only when operator documents confirm it.
-- Every score carries a citation and a one-line justification in S2.
-- We record the version or commit scored (for MIDATA, the commit cited in @openmidata2026).
-- The rules were fixed and tagged before scoring.
-- A second scoring by an author with no ties to the platform assessed in Paper 3 is pending, so inter-rater agreement cannot yet be calculated.
+Three alternative platforms were considered and not chosen for the second benchmark. All of Us Researcher Workbench was institution-controlled and strong mainly on structured representation and controlled access. Open Humans offered strong individual control but no data standard, and RADAR-base was a collection platform only [@ranjan2019]. A fixed scoring procedure was followed, with one author scoring each platform from public documents and recording a citation and justification in S2 for every score. Source code and changelogs counted as public documents, so a score from either reflected capability, while practice was scored only when operator documents confirmed it. The version or commit scored was recorded, with MIDATA scored at the commit cited in @openmidata2026, and the scoring rules were fixed before scoring began. A second scoring by an author with no ties to the platform assessed in Paper 3 was pending, so inter-rater agreement could not yet be calculated.
