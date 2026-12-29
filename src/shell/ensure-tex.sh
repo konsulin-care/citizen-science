@@ -96,6 +96,10 @@ ensure_packages() {
     fi
 
     printf 'tex: installing %s\n' "$missing"
+    if ! "$bin/tlmgr" update --self; then
+        printf 'tex: could not update tlmgr; reinstall TinyTeX with: quarto install tinytex --force\n' >&2
+        return 1
+    fi
     if ! "$bin/tlmgr" install $missing; then
         printf 'tex: could not install TeX packages: %s; install them with: tlmgr install %s\n' \
             "$missing" "$missing" >&2
