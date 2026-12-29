@@ -12,7 +12,9 @@
 # the probed file sits in the miss list and has not been marked installed, and
 # `tlmgr` records its argv to $texlog and marks every package it installs.  The
 # fixture package list names package and file with one token, so a mark answers
-# the probe without a package-to-file map.
+# the probe without a package-to-file map.  STUB_TLMGR_STALE makes install fail
+# until a self-update has been recorded, and STUB_TLMGR_SELF_EXIT fails the
+# self-update itself, so both sides of the tlmgr self-update can be exercised.
 
 set -u
 
@@ -69,12 +71,25 @@ chmod +x "$bin/kpsewhich"
 cat > "$bin/tlmgr" <<'STUB'
 #!/bin/sh
 printf '%s\n' "$*" >> "$STUB_LOG_TEX"
-[ "${STUB_TLMGR_EXIT:-0}" = 0 ] || exit "$STUB_TLMGR_EXIT"
-[ "$1" = install ] || exit 0
-shift
-for name in "$@"; do
-    printf '%s\n' "$name" >> "$STUB_MARKS"
-done
+if [ "$1" = update ] && [ "${2:-}" = --self ]; then
+    [ "${STUB_TLMGR_SELF_EXIT:-0}" = 0 ] || exit "$STUB_TLMGR_SELF_EXIT"
+    exit 0
+fi
+if [ "$1" = install ]; then
+    # STUB_TLMGR_STALE models a bundled tlmgr older than the live repository:
+    # it refuses to install until a self-update has been recorded.
+    if [ "${STUB_TLMGR_STALE:-0}" != 0 ] &&
+        ! grep -Fxq 'update --self' "$STUB_LOG_TEX"; then
+        printf 'tlmgr itself needs to be updated.\n' >&2
+        exit 2
+    fi
+    [ "${STUB_TLMGR_EXIT:-0}" = 0 ] || exit "$STUB_TLMGR_EXIT"
+    shift
+    for name in "$@"; do
+        printf '%s\n' "$name" >> "$STUB_MARKS"
+    done
+fi
+exit 0
 STUB
 chmod +x "$bin/tlmgr"
 cat > "$bin/quarto" <<'STUB'
@@ -157,6 +172,8 @@ run() {
         STUB_PLANT="${3:-}" \
         STUB_EXIT="${STUB_EXIT:-0}" \
         STUB_TLMGR_EXIT="${STUB_TLMGR_EXIT:-0}" \
+        STUB_TLMGR_SELF_EXIT="${STUB_TLMGR_SELF_EXIT:-0}" \
+        STUB_TLMGR_STALE="${STUB_TLMGR_STALE:-0}" \
         "$shell" "$script" > "$out" 2>&1
     status=$?
 }
@@ -206,12 +223,40 @@ check "a failed install exits 1" 1 "$status"
 
 # Case 7: a declared package the tree lacks is installed once through the
 # tree's own tlmgr, and the run succeeds because the re-probe now finds it.
+# Provisioning self-updates tlmgr first, so a stale bundled tlmgr cannot block
+# the install.
 misses "$pkg"
 run "$bin:$sysbin" "$managed"
 check "a missing package exits 0 once tlmgr provides it" 0 "$status"
-check "a missing package is installed with one tlmgr install call" \
-    "install $pkg" "$(cat "$texlog")"
+check "a missing package runs update --self then one install" \
+    "$(printf 'update --self\ninstall %s' "$pkg")" "$(cat "$texlog")"
 contains "a repaired package list is reported present" 'tex: packages present'
+misses
+
+# Case 10: a tree whose tlmgr rejects installs until it self-updates — the
+# cold TinyTeX bundle case — is repaired by the same provisioning step.
+misses "$pkg"
+STUB_TLMGR_STALE=1
+run "$bin:$sysbin" "$managed"
+STUB_TLMGR_STALE=
+check "a stale tlmgr tree exits 0 once self-updated" 0 "$status"
+check "a stale tlmgr tree self-updates once then installs once" \
+    "$(printf 'update --self\ninstall %s' "$pkg")" "$(cat "$texlog")"
+contains "a stale tlmgr tree reports packages present" 'tex: packages present'
+misses
+
+# Case 11: when tlmgr cannot even self-update, the run fails with one line
+# naming the reinstall command and never reaches install.
+misses "$pkg"
+STUB_TLMGR_SELF_EXIT=1
+run "$bin:$sysbin" "$managed"
+STUB_TLMGR_SELF_EXIT=
+check "a failed tlmgr self-update exits 1" 1 "$status"
+contains "a failed self-update names tlmgr" 'could not update tlmgr'
+contains "a failed self-update names the reinstall command" \
+    'quarto install tinytex --force'
+check "a failed self-update never invokes install" 'update --self' \
+    "$(cat "$texlog")"
 misses
 
 # Case 8: a tree that already carries every declared file never calls tlmgr.

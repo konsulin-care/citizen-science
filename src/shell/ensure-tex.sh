@@ -17,7 +17,11 @@
 #   3. else install TinyTeX through Quarto and verify the engine is findable
 #      afterwards, so a silent install failure never reaches a lualatex call;
 #   4. then provision packages: probe the declared list with kpsewhich, install
-#      whatever is missing with the tree's own tlmgr, and re-probe.
+#      whatever is missing with the tree's own tlmgr, and re-probe.  Provisioning
+#      runs `tlmgr update --self` first because a freshly downloaded TinyTeX
+#      bundle can ship a tlmgr older than the live tlnet repository, and such a
+#      stale tlmgr terminates with "tlmgr itself needs to be updated" instead
+#      of installing anything.
 #
 # Step 4 exists because Quarto installs TinyTeX as scheme-infraonly plus a
 # curated package list: a cold install carries the engine but not every package
@@ -96,6 +100,10 @@ ensure_packages() {
     fi
 
     printf 'tex: installing %s\n' "$missing"
+    if ! "$bin/tlmgr" update --self; then
+        printf 'tex: could not update tlmgr; reinstall TinyTeX with: quarto install tinytex --force\n' >&2
+        return 1
+    fi
     if ! "$bin/tlmgr" install $missing; then
         printf 'tex: could not install TeX packages: %s; install them with: tlmgr install %s\n' \
             "$missing" "$missing" >&2
