@@ -7,7 +7,9 @@
 # luatex85 whenever it runs under LuaTeX, and the TinyTeX bundle leaves it out.
 # src/shell/ensure-tex.sh installs and verifies what is listed here through
 # tlmgr before any render or archive check runs, so a cache miss repairs itself
-# instead of costing one TeX log tail per missing package.
+# instead of costing one TeX log tail per missing package.  That provisioning
+# self-updates tlmgr first, because a freshly downloaded TinyTeX bundle can ship
+# a tlmgr older than the live tlnet repository that refuses to install packages.
 #
 # One line per package: the tlmgr package name, then the file kpsewhich
 # resolves.  Add a line when a manuscript needs a package the TinyTeX bundle
