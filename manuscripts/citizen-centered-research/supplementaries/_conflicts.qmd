@@ -1,0 +1,184 @@
+# Conflicts
+
+## Approach
+
+A conflict existed when fully meeting one principle's two-line test made another
+principle's two-line test, a legal provision or an existing framework
+requirement impossible or costly to meet. Conflicts were sought in four places
+across the six principles and their legal and policy context: the fifteen pairs
+of principles read against each other, each principle examined for internal
+tension, the principles read against the data-protection and health-record
+rules of the jurisdictions discussed, and the principles read against FAIR,
+CARE and the Five Safes.
+
+A proposed resolution was accepted only if both principles' two-line tests
+could still be passed after it. Resolutions that failed this rule were reported
+as unresolved. Each resolution was labelled with one of three bases: evidence,
+law, or author judgement that included normative choice. Conflicts were ranked
+by the irreversibility of harm to the person, with three levels: reversible,
+reversible at cost, and irreversible. Breadth, the number of principles
+touched, was used only to break ties.
+
+Four alternative rankings were considered and rejected before the final ranking
+was adopted. Severity times likelihood was rejected because no probability data
+existed. Breadth alone was rejected because it counted structure rather than
+harm. Legal exposure was rejected because it did not cover non-legal conflicts.
+Literature salience was rejected because popularity was not importance.
+
+## Conflicts between principles
+
+::: {.list-table header-rows=1 widths="18,82" aligns="l,l"}
+Principle pairs read against each other
+
+- - Pair
+  - Conflict
+
+- - P1-P2
+  - none found
+
+- - P1-P3
+  - conflict 4
+
+- - P1-P4
+  - conflict 3
+
+- - P1-P5
+  - none found
+
+- - P1-P6
+  - conflicts 1 and 6
+
+- - P2-P3
+  - none found
+
+- - P2-P4
+  - none found
+
+- - P2-P5
+  - none found
+
+- - P2-P6
+  - none found
+
+- - P3-P4
+  - none found
+
+- - P3-P5
+  - none found
+
+- - P3-P6
+  - none found
+
+- - P4-P5
+  - none found
+
+- - P4-P6
+  - conflict 3
+
+- - P5-P6
+  - conflict 5
+:::
+
+## Internal tensions
+
+P4 carries conflict 2. No internal tension was recorded for P1, P2, P3, P5 or
+P6.
+
+## Conflicts against law and frameworks
+
+Conflicts 3 and 7 run against data-protection and health-record law, and
+conflict 8 against CARE. Conflicts 1 and 6 involve the openness aims of FAIR
+and the European Citizen Science Association.
+
+## Conflict register
+
+::: {.list-table header-rows=1 widths="4,14,12,10,24,12,12,12" aligns="l,l,l,l,l,l,l,l"}
+Conflicts between principles, and with law, practice and frameworks, with proposed resolutions
+
+- - No.
+  - Conflict
+  - Source of conflict
+  - Principles
+  - Proposed resolution
+  - Basis
+  - Residual cost
+  - Irreversibility
+
+- - 1
+  - Open release vs re-identification risk
+  - Between principles
+  - P6 (release gate) vs openness aims (P1 repository, FAIR, ECSA)
+  - Whole-dataset disclosure check; coarsened variables such as age bands; data that fail stay closed
+  - Evidence [@rocher2019; @templ2015]
+  - Some useful variables withheld
+  - Irreversible
+
+- - 2
+  - Linkage across studies vs consent given study by study
+  - Within a principle
+  - P4 (P6 for release codes)
+  - Linkage only with separate consent; one keyed-hash code used only inside the secure environment; release-specific codes in open data
+  - Evidence and design [@enisa2019]
+  - A stable code is a risk if its key is exposed
+  - Irreversible
+
+- - 3
+  - Right to erasure vs data already published and reproducibility
+  - Between principles and against law
+  - P4 vs P1 and P6
+  - Erasure reaches every copy the platform controls; anonymised published data cannot be recalled and this is stated before consent
+  - Judgement, law-dependent
+  - Published copies remain
+  - Irreversible
+
+- - 4
+  - Several overlapping standards
+  - Between principles
+  - P1-P3
+  - One canonical record in an open standard; archive and analysis forms generated from it by published versioned code
+  - Evidence [@owen2024; @pedrera2023]
+  - Translation loss is made visible, not removed
+  - Reversible
+
+- - 5
+  - Open code vs security
+  - Between principles
+  - P5 vs P6
+  - Publish code, never secrets; security rests on keys and controls
+  - Practice
+  - Key management burden
+  - Reversible
+
+- - 6
+  - Controlled access vs openness and equity
+  - Between principles
+  - P6 vs openness
+  - Open tier for data that pass the disclosure check; browser-based development tools
+  - Judgement
+  - Slower access
+  - Reversible
+
+- - 7
+  - Consent-first vs rules that permit research use without consent
+  - Against law and practice
+  - P4 vs applicable law in any jurisdiction
+  - Apply the stricter rule: consent for every study using citizen-contributed data
+  - Normative choice
+  - Slower and costlier research
+  - Reversible
+
+- - 8
+  - Individual control vs collective interests
+  - Against a framework
+  - P4 vs CARE
+  - Data access committee with independent and citizen members; collective benefit considered
+  - Judgement and framework [@carroll2020; @blasimme2018]
+  - Individual wishes may be weighed against group benefit
+  - Reversible
+:::
+
+## Resolution status
+
+Conflict 3 is reported unresolved: erasure cannot reach published anonymised
+data. The other seven conflicts carry a proposed resolution that leaves both
+two-line tests passable.
