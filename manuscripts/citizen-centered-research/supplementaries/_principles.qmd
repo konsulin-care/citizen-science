@@ -231,99 +231,145 @@ Admission of candidate standards
 
 ## Matrix traceability
 
-::: {.list-table header-rows=1 widths="8,52,20" aligns="l,l,l"}
+::: {.list-table header-rows=1 widths="6,30,24,28,12" aligns="l,l,l,l,l"}
 Matrix items traced to principle clauses
 
 - - Item
   - Principle clause
+  - Test
+  - Non-benchmark source
   - Benchmark-derived
 
 - - LS1
   - open vendor-neutral formats
+  - complete export in an open standard exists and is documented
+  - [@pedrera2023]
   - no
 
 - - LS2
   - OAIS archive model
+  - —
+  - [@oais2012]
   - no
 
 - - LS3
   - records retrievable as long as research needs them
+  - retention periods are stated
+  - [@scott2007]
   - no
 
 - - LS4
   - independent repository for open releases
+  - open releases sit in an independent repository
+  - [@bote2011; @scott2007]
   - no
 
 - - IO1
   - documented open-standard interface
+  - offers a documented open-standard interface
+  - [@vorisek2022]
   - no
 
 - - IO2
   - standard terminology codes
+  - publishes questionnaires with standard codes
+  - [@park2025]
   - no
 
 - - IO3
   - national or regional alignment
+  - —
+  - [@ayuningtyas2025]
   - no
 
 - - SR1
   - documented research data model
+  - exports tables in a documented research data model
+  - [@lambert2026]
   - no
 
 - - SR2
   - machine-readable metadata
+  - machine-readable metadata
+  - none
   - no
 
 - - SR3
   - published conversion code
+  - produced by published code
+  - [@lee2026]
   - no
 
 - - FO1
   - consent recorded per study
+  - consent is recorded per study
+  - [@haas2024; @mascalzoni2022]
   - no
 
 - - FO2
   - separate consent for linkage, keyed hash with key held separately
+  - linkage requires separate consent
+  - [@enisa2019]
   - no
 
 - - FO3
   - withdrawal reaches every copy the platform controls
+  - withdrawal is shown to reach research copies
+  - [@haas2024; @phuyal2026consent]
   - no
 
 - - OI1
   - open-source licence
+  - source code is public under an open licence
+  - [@paton2022; @syzdykova2017]
   - no
 
 - - OI2
   - public issue tracker and contribution process
+  - —
+  - [@syzdykova2017]
   - no
 
 - - OI3
   - analysis code published for every study
+  - each study's analysis code is published
+  - none
   - no
 
 - - CA1
   - row-level data cannot be downloaded
+  - row-level data never leave the secure environment
+  - [@torabi2023]
   - no
 
 - - CA2
   - code developed against dummy data
+  - —
+  - none
   - yes
 
 - - CA3
   - outputs checked by tools and trained person
+  - outputs are checked before release
+  - [@baragilly2026; @raab2025]
   - no
 
 - - CA4
   - every job appears in a public log
+  - every job appears in a public log
+  - none
   - yes
 
 - - CA5
   - access approved independently
+  - —
+  - [@torabi2023]
   - no
 
 - - CA6
   - whole-dataset disclosure check before open release
+  - any open release passes a whole-dataset disclosure check
+  - [@raab2025]
   - no
 :::
 
