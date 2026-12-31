@@ -156,3 +156,179 @@ Evidence appraisal per load-bearing claim
 :::
 
 Weakest load-bearing claims reported in @tbl-principles: P1-c, P2-c, P3-c, P4-d, P5-c and P6-c. Six principles are graded Specified with standard-author independence.
+
+## Admission of implementing standards
+
+An admission test was applied to exchange and information-model standards and reused for archival and analysis standards. A standard was admissible if its specification was available to implementers on documented terms, had public governance with a change process, independent implementations existed, and it represented questionnaires and patient-generated data.
+
+::: {.list-table header-rows=1 widths="24,30,46" aligns="l,l,l"}
+Admission of candidate standards
+
+- - Standard
+  - Layer
+  - Outcome
+
+- - HL7 FHIR
+  - exchange and information model
+  - admitted
+
+- - openEHR
+  - exchange and information model
+  - admitted
+
+- - ISO 13606
+  - exchange and information model
+  - admitted
+
+- - HL7 v2/CDA
+  - exchange and information model
+  - admissible, poorly suited to questionnaires and citizen data
+
+- - CDISC ODM
+  - exchange and information model
+  - candidate
+
+- - Open mHealth
+  - exchange and information model
+  - used for sensor data
+
+- - IHE profiles
+  - profiles
+  - not admitted, constrained other standards
+
+- - IEEE 11073
+  - device standards
+  - out of scope
+
+- - LOINC
+  - terminology
+  - candidate
+
+- - SNOMED CT
+  - terminology
+  - candidate
+
+- - ICD
+  - terminology
+  - candidate
+
+- - UCUM
+  - terminology
+  - candidate
+
+- - CDISC controlled terminology
+  - terminology
+  - candidate
+
+- - OMOP
+  - analysis model
+  - candidate
+
+- - CDISC SDTM
+  - analysis model
+  - candidate
+:::
+
+## Matrix traceability
+
+::: {.list-table header-rows=1 widths="8,52,20" aligns="l,l,l"}
+Matrix items traced to principle clauses
+
+- - Item
+  - Principle clause
+  - Benchmark-derived
+
+- - LS1
+  - open vendor-neutral formats
+  - no
+
+- - LS2
+  - OAIS archive model
+  - no
+
+- - LS3
+  - records retrievable as long as research needs them
+  - no
+
+- - LS4
+  - independent repository for open releases
+  - no
+
+- - IO1
+  - documented open-standard interface
+  - no
+
+- - IO2
+  - standard terminology codes
+  - no
+
+- - IO3
+  - national or regional alignment
+  - no
+
+- - SR1
+  - documented research data model
+  - no
+
+- - SR2
+  - machine-readable metadata
+  - no
+
+- - SR3
+  - published conversion code
+  - no
+
+- - FO1
+  - consent recorded per study
+  - no
+
+- - FO2
+  - separate consent for linkage, keyed hash with key held separately
+  - no
+
+- - FO3
+  - withdrawal reaches every copy the platform controls
+  - no
+
+- - FO4
+  - two-line test, see how data are used [confirm]
+  - no
+
+- - OI1
+  - open-source licence
+  - no
+
+- - OI2
+  - public issue tracker and contribution process
+  - no
+
+- - OI3
+  - analysis code published for every study
+  - no
+
+- - CA1
+  - row-level data cannot be downloaded
+  - no
+
+- - CA2
+  - code developed against dummy data
+  - yes
+
+- - CA3
+  - outputs checked by tools and trained person
+  - no
+
+- - CA4
+  - every job appears in a public log
+  - yes
+
+- - CA5
+  - access approved independently
+  - no
+
+- - CA6
+  - whole-dataset disclosure check before open release
+  - no
+:::
+
+Five standard clauses had no matrix item: Structured Data Capture questionnaire representation; the statement that published data cannot be recalled; secrets kept out of code; no network access; and the Five Safes 'safe people'.
