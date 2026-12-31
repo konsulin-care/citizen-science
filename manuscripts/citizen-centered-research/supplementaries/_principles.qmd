@@ -16,24 +16,24 @@ Evidence appraisal per load-bearing claim
 
 - - P1-a
   - Open vendor-neutral formats keep records interpretable without the collecting application
-  - Specified
-  - standard-author
-  - FHIR, openEHR, ISO 13606; [@pedrera2023]
-  - No evaluation of format survival found
+  - Reviewed
+  - independent
+  - FHIR, openEHR, ISO 13606; [@pedrera2023]; [@scott2007]
+  - Technology obsolescence the main threat; standards a mitigation, not a solution
 
 - - P1-b
   - The OAIS model is the applicable archival standard
   - Specified
   - standard-author
-  - ISO 14721 [@oais2012]; [@shehu2026]
-  - One survey audited practice against OAIS; fixity, migration and planning scored lowest
+  - ISO 14721 [@oais2012]; [@shehu2026]; [@bote2011]
+  - Two audits against OAIS and TRAC; fixity, migration and planning scored lowest
 
 - - P1-c †
   - Open releases sit in an independent trusted repository
   - Specified
   - standard-author
-  - None included
-  - Weakest; three full-text reports were inaccessible (Bote 2011, Phiri 2025, Scott 2007)
+  - [@bote2011]; [@scott2007]; repository requirement unevaluated
+  - Weakest; Phiri 2025 inaccessible
 
 - - P2-a
   - Documented open-standard interfaces enable exchange between independent systems
@@ -155,7 +155,7 @@ Evidence appraisal per load-bearing claim
   - Guidance only; worked example used census data
 :::
 
-Weakest load-bearing claims reported in @tbl-principles: P1-c, P2-c, P3-c, P4-d, P5-c and P6-c. Six principles are graded Specified with standard-author independence.
+Weakest load-bearing claims reported in @tbl-principles: P1-c, P2-c, P3-c, P4-d, P5-c and P6-c. Six principles are graded Specified, P1 with independent evidence and the other five with standard-author evidence.
 
 ## Admission of implementing standards
 
