@@ -182,3 +182,27 @@ Conflicts between principles, and with law, practice and frameworks, with propos
 Conflict 3 is reported unresolved: erasure cannot reach published anonymised
 data. The other seven conflicts carry a proposed resolution that leaves both
 two-line tests passable.
+
+## Instance of conflict 7 in Indonesia
+
+In Indonesia, health data are specific personal data under the data-protection
+law [@uupdp2022]. That law makes consent the default basis for processing, and
+it also allows other processing bases and a research override of some
+data-subject rights. The health law opens health data for research and
+development [@uu17_2023], and the medical record regulation adds confidentiality
+duties on those who hold records [@pmk24_2022]. None of these instruments names
+research as a basis that removes consent.
+
+Practice fills the gap at review. A research ethics committee (KEPK) may waive
+informed consent for retrospective use of de-identified records, and the
+ministry provides a data-request route for survey data [@bkpk_datarequest]. No
+waiver frequency data are available, so the scale of this practice is unknown.
+
+The waiver binds the researcher and not the controller. The cost falls on
+record-based linkage and on participants who cannot be reached; the gain is
+consent as the one settled basis and a single governance regime.
+
+The proposed resolution would reverse if KEPK waivers became frequent enough to
+make consent the exception, if record-based linkage became routine without
+separate consent, or if a statute named research as a basis that removes
+consent.
