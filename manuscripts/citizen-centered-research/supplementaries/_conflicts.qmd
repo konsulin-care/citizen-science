@@ -110,7 +110,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P6 (release gate) vs openness aims (P1 repository, FAIR, ECSA)
   - Whole-dataset disclosure check; coarsened variables such as age bands; data that fail stay closed
   - Evidence [@rocher2019; @templ2015]
-  - Some useful variables withheld
+  - Withholding some useful variables
   - Irreversible
 
 - - 2
@@ -119,7 +119,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P4 (P6 for release codes)
   - Linkage only with separate consent; one keyed-hash code used only inside the secure environment; release-specific codes in open data
   - Evidence and design [@enisa2019]
-  - A stable code is a risk if its key is exposed
+  - A stable code is dangerous the moment its key is exposed
   - Irreversible
 
 - - 3
@@ -128,7 +128,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P4 vs P1 and P6
   - Erasure reaches every copy the platform controls; anonymised published data cannot be recalled and this is stated before consent
   - Judgement, law-dependent
-  - Published copies remain
+  - Published copies remain, and the limit is stated before consent
   - Irreversible
 
 - - 4
@@ -146,7 +146,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P5 vs P6
   - Publish code, never secrets; security rests on keys and controls
   - Practice
-  - Key management burden
+  - A key-management burden that a closed system does not carry
   - Reversible
 
 - - 6
@@ -155,7 +155,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P6 vs openness
   - Open tier for data that pass the disclosure check; browser-based development tools
   - Judgement
-  - Slower access
+  - Slower access for everyone whose data do not pass the check
   - Reversible
 
 - - 7
@@ -164,7 +164,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P4 vs applicable law in any jurisdiction
   - Apply the stricter rule: consent for every study using citizen-contributed data
   - Normative choice
-  - Slower and costlier research
+  - Slower and costlier research where an exemption exists
   - Reversible
 
 - - 8
@@ -173,7 +173,7 @@ Conflicts between principles, and with law, practice and frameworks, with propos
   - P4 vs CARE
   - Data access committee with independent and citizen members; collective benefit considered
   - Judgement and framework [@carroll2020; @blasimme2018]
-  - Individual wishes may be weighed against group benefit
+  - Individual wishes may be weighed against group benefit rather than always prevailing
   - Reversible
 :::
 
