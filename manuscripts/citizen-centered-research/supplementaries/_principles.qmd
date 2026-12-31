@@ -373,4 +373,4 @@ Matrix items traced to principle clauses
   - no
 :::
 
-Five standard clauses had no matrix item: Structured Data Capture questionnaire representation; the statement that published data cannot be recalled; secrets kept out of code; no network access; and the Five Safes 'safe people'.
+Five standard clauses had no matrix item: Structured Data Capture questionnaire representation, because no platform publishes SDC questionnaires; the statement that published data cannot be recalled, because no platform states it before consent; secrets kept out of code, because secrets cannot be inspected from outside; no network access, because it is not observable from public documents; and the Five Safes 'safe people', because it would double-count CA5.
