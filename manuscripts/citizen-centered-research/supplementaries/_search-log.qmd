@@ -1,4 +1,4 @@
-# Search log
+# Search log and source provenance
 
 ## Searches
 
@@ -69,3 +69,101 @@ documented contrary evidence. Records were excluded if they were implementation
 or application descriptions only, protocols, opinion without evidence, or
 non-health context. Full texts of 58 records were sought: 29 were included as
 evidence items, 21 were excluded and 8 were inaccessible.
+
+## Records not read in full
+
+Thirteen records could not be read in full: eight were inaccessible and excluded
+from the evidence, and five were included on abstract and bibliographic
+metadata. Bote 2011 and Scott 2007 were retrieved after the first pass and are
+scored in S1. Titles and DOIs are from Europe PMC and Crossref metadata.
+
+::: {#tbl-inaccessible .list-table header-rows=1 widths="4,9,8,22,43,14" aligns="c,c,c,l,l,l"}
+Records whose full text could not be read.
+
+- - No.
+  - Priority
+  - Principle
+  - Author
+  - Title
+  - DOI
+- - 1
+  - 1
+  - P1
+  - Griffon N et al.
+  - Preservation of information in terminology transcoding
+  - 10.3233/978-1-61499-432-9-156
+- - 2
+  - 1
+  - P1
+  - Phiri A, Rodrigues A
+  - A systematic literature review of the preservation of medical records in the healthcare system: A global perspective
+  - 10.1177/02666669251349162
+- - 3
+  - 1
+  - P5
+  - Marsan J, Pare G
+  - Antecedents of open source software adoption in health care organizations: a qualitative survey of experts in Canada
+  - 10.1016/j.ijmedinf.2013.04.001
+- - 4
+  - 1
+  - P6
+  - Armstrong S
+  - UK Biobank leak: Health details of 500 000 people are offered for sale on Chinese website
+  - 10.1136/bmj.s781
+- - 5
+  - 2
+  - P1
+  - Sassi R et al.
+  - PDF-ECG in clinical practice: A model for long-term preservation of digital 12-lead ECG data
+  - 10.1016/j.jelectrocard.2017.08.001
+- - 6
+  - 2
+  - P1
+  - Lekkas D, Gritzalis D
+  - Long-term verifiability of the electronic healthcare records' authenticity
+  - 10.1016/j.ijmedinf.2006.09.010
+- - 7
+  - 2
+  - P1
+  - Maemura E, Moles N, Becker C
+  - Organizational assessment frameworks for digital preservation: A literature review and mapping
+  - 10.1002/asi.23807
+- - 8
+  - 2
+  - P2
+  - Lenivtceva ID, Kopanitsa G
+  - Evaluating Manual Mappings of Russian Proprietary Formats and Terminologies to FHIR
+  - 10.1055/s-0040-1702154
+- - 9
+  - 2
+  - P2
+  - Ayuningtyas NW et al.
+  - Bringing Interoperability into Action: Adoption of Health Terminology Standard in Indonesia
+  - 10.3233/shti250806
+- - 10
+  - 2
+  - P3
+  - Bracons Cuco G et al.
+  - OntoBridge Versus Traditional ETL: Enhancing Data Standardization into CDM Formats Using Ontologies Within the DATOS-CAT Project
+  - 10.3233/shti240681
+- - 11
+  - 2
+  - P3
+  - Jouned A et al.
+  - Integration of Patient-Reported Outcomes into the OMOP Common Data Model
+  - 10.3233/shti260580
+- - 12
+  - 2
+  - P4
+  - Prictor M et al.
+  - Dynamic Consent: An Evaluation and Reporting Framework
+  - 10.1177/1556264619887073
+- - 13
+  - 2
+  - P5
+  - Duan M et al.
+  - They've Stolen My GPL-Licensed Model!: Toward Standardized and Transparent Model Licensing
+  - 10.1145/3774904.3792968
+:::
+
+The Bracons title was joined from two Crossref parts.
