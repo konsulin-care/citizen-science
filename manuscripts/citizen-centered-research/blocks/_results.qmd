@@ -120,7 +120,7 @@ Data sent out as copies leak, and a copy cannot be tracked or withdrawn. Confine
 
 <!-- The Indonesian instance of conflict 7 goes to the Discussion and S5. -->
 
-The six principles pull against each other and against outside rules in eight places, set out in @tbl-conflicts.
+The six principles pull against each other and against outside rules in eight places, set out in @tbl-conflicts. All eight conflicts are discussed below with the three irreversible ones first, and the full register with the residual cost of every conflict is in S5.
 
 :::: {.landscape}
 ::: {#tbl-conflicts .list-table widths="4,16,14,30,16,12" aligns="l,l,l,l,l,l"}
@@ -185,33 +185,35 @@ Conflicts between principles, and with law, practice and frameworks, with propos
 
 ### Conflict 1. Open release vs re-identification risk
 
-Open release serves reuse, but whole datasets can often be re-identified even when direct identifiers are removed. The release gate in P6 (@sec-p6) therefore limits what the openness aims can ask for.
-
-**Resolution.** Whole-dataset disclosure check, coarsened variables, and failing data stay closed.
-
-**Residual cost.** Some useful variables are withheld.
-
-Re-identification risk is a property of the whole released dataset. A generative-model attack estimated the correct re-identification of a large majority of individuals in an incomplete dataset from about fifteen attributes [@rocher2019]. Disclosure control reduces the risk by coarsening or suppressing variables [@templ2015], and a critical analysis of the Five Safes questions the assumptions on which safe data and safe settings rest [@culnane2020]. Risk depends on the combination of released fields, so the check runs on the whole dataset and data that fail it stay closed.
+Open release serves reuse, but a whole dataset can often be re-identified even after direct identifiers are removed. A generative-model attack estimated the correct re-identification of a large majority of individuals in an incomplete dataset from about fifteen attributes [@rocher2019], and disclosure control reduces that risk by coarsening or suppressing variables rather than removing it [@templ2015]. Risk is a property of the combination of released fields rather than of any single field, and a critical analysis of the Five Safes questions the assumptions on which safe data and safe settings rest [@culnane2020]. The check therefore runs on the whole dataset, coarsens variables such as age bands, and leaves data that fail it closed, at the cost of withholding some useful variables.
 
 ### Conflict 2. Linkage across studies vs consent given study by study
 
-Researchers want to follow people across studies, while consent is given study by study (@sec-p4). A stable linking code makes linkage easy but also makes misuse easy.
-
-**Resolution.** Linkage only with separate consent. One keyed-hash code is used only inside the secure environment (@sec-p6), and open data carry release-specific codes.
-
-**Residual cost.** A stable code is a risk if its key is exposed.
-
-Keyed-hash pseudonymisation replaces an identifier with a hash computed under a secret key, so records can be matched while the key is held and used for hashing [@enisa2019]. Its protection depends on the key, and data released without a key can still be re-identified from their attributes [@rocher2019]. A single stable code used across studies concentrates the harm of key exposure, which is why the code is used only inside the secure environment (@sec-p6) and open data carry release-specific codes.
+Researchers want to follow people across studies, while consent is given study by study (@sec-p4), and a stable linking code makes linkage easy and misuse easy. Keyed-hash pseudonymisation replaces an identifier with a hash computed under a secret key, so records can be matched while the key is held and used for hashing [@enisa2019]. Its protection depends on the key, and data released without a key can still be re-identified from their attributes [@rocher2019]. Because one stable code concentrates the harm of key exposure, linkage needs its own consent and one keyed-hash code used only inside the secure environment (@sec-p6), with release-specific codes in open data; the residual risk is that a stable code is dangerous the moment its key is exposed.
 
 ### Conflict 3. Right to erasure vs published data
 
-Erasure under P4 (@sec-p4) cannot reach anonymised data already published, which P1 and P6 (@sec-p6) support for reproducibility. Law may also differ on what erasure requires.
+Erasure under P4 (@sec-p4) cannot reach anonymised data that is already published, which P1 and P6 (@sec-p6) support for reproducibility, and law differs on what erasure requires. Data released without direct identifiers can still be re-identified [@rocher2019], and in a dynamic consent platform the records of the two participants who withdrew were deleted inside the platform only [@haas2024]. A systematic review of revocable consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. We therefore disclose and manage this conflict instead of resolving it: erasure reaches every copy the platform controls, the published copies remain, and the limit is stated before consent.
 
-**Resolution.** We disclose and manage this conflict; we do not resolve it. Erasure reaches every copy the platform controls, and the limit is stated before consent.
+### Conflict 4. Several overlapping standards
 
-**Residual cost.** Published copies remain.
+FHIR, openEHR and ISO 13606 overlap, and CDISC and OMOP model much the same material differently, so a platform that adopts more than one standard must decide which one holds the record. Conversions between models are lossy but measurable: SDTM to OMOP conversion kept 83.9% of terms equal or equivalent with under 1% information loss [@lambert2026], and CPRD conversion lost 0.12% of cases [@matcho2014]. One canonical record in an open standard, with the archive and analysis forms generated from it by published versioned code, keeps the translation loss visible instead of claiming to remove it [@pedrera2023; @owen2024].
 
-Erasure cannot recall a copy that has already been published. Data released without direct identifiers can still be re-identified [@rocher2019], and in a dynamic consent platform the records of the two participants who withdrew were deleted inside the platform only [@haas2024]. A systematic review of revocable consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. Data-protection law sets the floor for erasure and differs between jurisdictions, so the limit is stated before consent rather than resolved.
+### Conflict 5. Open code vs security
+
+Publishing the code that handles citizen data and keeping that data out of reach are in tension only when a secret ends up in the repository. The resolution rests on practice rather than evidence: code is published, keys are held outside it, and security rests on keys and on the controls in P6 rather than on concealment. The cost is a key-management burden that a closed system does not carry.
+
+### Conflict 6. Controlled access vs openness and equity
+
+Controlled access and openness pull against each other, and no evidence settles the balance, so this conflict is decided by judgement about which harm to accept. Data that pass the whole-dataset check in P6 gain nothing from staying closed, so there is an open tier for them, and browser-based development tools let a researcher work inside the secure environment where row-level access is needed. The cost is slower access for everyone whose data do not pass the check.
+
+### Conflict 7. Consent-first vs rules that permit research use without consent
+
+Some jurisdictions permit research use of health data without consent, which would let a platform reach studies and people that consent-first rules exclude. P4 requires consent for every study using citizen-contributed data, and we apply that stricter rule whatever the jurisdiction. This is a normative choice rather than a reading of the law: it makes research slower and costlier where an exemption exists, and it is reversible if the balance changes.
+
+### Conflict 8. Individual control vs collective interests
+
+Individual control gives one person a say over every study, while CARE gives a community a claim on how data about it are used, and the two can pull opposite ways over the same dataset. We put the decision in a data access committee with independent and citizen members that weighs collective benefit against individual wishes [@carroll2020; @blasimme2018]. Neither framework settles the ordering, so an individual wish may be weighed against group benefit rather than always prevailing, and the arrangement is reversible if that weighing turns out wrong.
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
