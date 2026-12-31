@@ -6,51 +6,44 @@ We read [n] sources, of which [n] were peer-reviewed, [n] were standards or offi
 
 We grouped the six principles into three groups: data (P1 to P3), people (P4) and infrastructure (P5 and P6). The data principles say how health data are kept, exchanged and structured. The people principle says who owns and decides. The infrastructure principles make control by people verifiable and enforceable, because ownership claims mean little unless the software and access rules can be inspected and checked. @tbl-retention shows how each principle fared against our retention tests.
 
-::: {#tbl-retention .list-table widths="16,16,16,16,16,20" aligns="l,c,c,c,c,c"}
+::: {#tbl-retention .list-table widths="16,21,21,21,21" aligns="l,c,c,c,c"}
 Retention tests applied to each principle. `Y` met, `P` partly met, `N` not met.
 
 - - Principle
   - Necessity
   - Distinctness
   - Implementability
-  - Checkability
-  - Changed from original formulation
+  - Assessability
 - - P1
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 - - P2
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 - - P3
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 - - P4
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 - - P5
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 - - P6
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
-  - [TBD]
+  - Y
+  - Y
+  - Y
+  - Y
 :::
 
 ## The six principles
