@@ -1,0 +1,31 @@
+---
+title: "Supplementary material"
+subtitle: >
+  Principles and Evaluation Matrix of Citizen-Centered Health Data
+date: 2026-12-13
+format:
+  pdf:
+    number-sections: true
+    toc: true
+    keep-tex: true
+    include-in-header:
+      text: |
+        \renewcommand{\thesection}{S\arabic{section}}
+        \renewcommand{\thetable}{S\arabic{table}}
+        \renewcommand{\thefigure}{S\arabic{figure}}
+bibliography: ../references.bib
+---
+
+{{< include supplementaries/_principles.qmd >}}
+
+{{< include supplementaries/_benchmarks.qmd >}}
+
+{{< include supplementaries/_search-log.qmd >}}
+
+{{< include supplementaries/_conflicts.qmd >}}
+
+<!-- rumdl-disable-next-line MD025 -->
+# References {.unnumbered}
+
+::: {#refs}
+:::
