@@ -2,7 +2,7 @@
 
 ## Overview
 
-We read [n] sources, of which [n] were peer-reviewed, [n] were standards or official documents and [n] were other types of source (counts from S3).
+We read 69 sources, of which 59 were peer-reviewed, 4 were standards or official documents and 6 were other types of source (counts from S3).
 
 We grouped the six principles into three groups: data (P1 to P3), people (P4) and infrastructure (P5 and P6). The data principles say how health data are kept, exchanged and structured. The people principle says who owns and decides. The infrastructure principles make control by people verifiable and enforceable, because ownership claims mean little unless the software and access rules can be inspected and checked. @tbl-retention shows how each principle fared against our retention tests.
 
@@ -63,7 +63,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
   - P1 Long-term storage
   - Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them.
   - Open vendor-neutral record formats (FHIR, openEHR, ISO 13606), OAIS archive model, independent trusted repository for open releases
-  - Specified, standard-author
+  - Specified, independent
 - - Data
   - P2 Interoperability
   - Data can be exchanged through documented open-standard interfaces and carry codes from standard terminologies, so independent systems read them the same way. Any exchange standard that passes the admission test may be used. Where a national or regional standard applies, profiles and codes align with it.
