@@ -10,7 +10,7 @@ Not applicable.
 
 ## Availability of data and materials {-}
 
-The evaluation matrix, scoring rules, score sheets, provenance log and search log are provided as supplementary material S1-S3. The tagged matrix version is [tag]. The manuscript sources are held in the project repository. The platform source we scored is public, at the commit stated in the text.
+The principles dossier, evaluation matrix, scoring rules, source score sheets, provenance log, search log and conflict analysis are provided as supplementary material S1-S4. The tagged matrix version is [tag]. The manuscript sources are held in the project repository. The platform source we scored is public, at the commit stated in the text.
 
 ## Funding {-}
 
