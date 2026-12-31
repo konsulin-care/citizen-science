@@ -271,11 +271,9 @@ Erasure cannot recall a copy that has already been published. Data released with
 
 We turned the six principles into a matrix of 23 items, set out in @tbl-matrix. The full 'met when' rules and the traceability of each item to its principle are in S1.
 
-<!-- FO1: draft scored N; NA per NA rule; engineer to confirm -->
-
 :::: {.landscape}
 ::: {#tbl-matrix .list-table widths="8,52,20,20" aligns="l,l,c,c"}
-Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not reported, `NA` not applicable to the platform's design, TBS to be scored.
+Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not reported, `NA` not applicable to the platform's design.
 
 - - Item
   - Question
@@ -284,95 +282,95 @@ Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not repo
 - - LS1
   - Are records stored in an open, vendor-neutral format?
   - NA
-  - TBS
+  - P
 - - LS2
   - Is there an archive layer that will outlive the application?
   - NA
-  - TBS
+  - NR
 - - LS3
   - Is there a retention and exit plan?
   - NR
-  - TBS
+  - NR
 - - LS4
   - Are open releases deposited in a trusted repository?
   - NA
-  - TBS
+  - NR
 - - IO1
   - Can other systems exchange data through a documented open-standard interface?
   - NA
-  - TBS
+  - Y
 - - IO2
   - Do questions and answers carry standard codes?
   - Y
-  - TBS
+  - NR
 - - IO3
   - Where a national or regional health-data standard applies, is the platform aligned with it?
   - NR
-  - TBS
+  - NR
 - - SR1
   - Are analysis-ready exports in a standard research data model?
   - P
-  - TBS
+  - P
 - - SR2
   - Does every dataset come with machine-readable metadata?
   - NR
-  - TBS
+  - NR
 - - SR3
   - Is the conversion from records to analysis tables public?
   - Y
-  - TBS
+  - Y
 - - FO1
   - Is consent recorded as data, study by study?
   - NA
-  - TBS
+  - Y
 - - FO2
   - Is linkage across studies consented and protected?
   - NR
-  - TBS
+  - NR
 - - FO3
   - Does withdrawal reach every copy?
   - NR
-  - TBS
+  - P
 - - FO4
   - Can people see how their data were used and get results back?
   - P
-  - TBS
+  - NR
 - - OI1
   - Is the platform's code public under an open licence?
   - P
-  - TBS
+  - Y
 - - OI2
   - Can outsiders report problems and contribute?
   - P
-  - TBS
+  - NR
 - - OI3
   - Is each study's analysis code published?
   - Y
-  - TBS
+  - NR
 - - CA1
   - Do closed data stay in the secure environment?
   - Y
-  - TBS
+  - N
 - - CA2
   - Can researchers develop without seeing real data?
   - Y
-  - TBS
+  - Y
 - - CA3
   - Are outputs checked before release?
   - Y
-  - TBS
+  - N
 - - CA4
   - Is every analysis publicly logged?
   - Y
-  - TBS
+  - N
 - - CA5
   - Is access approved independently?
   - Y
-  - TBS
+  - NR
 - - CA6
   - Is a whole-dataset disclosure check done, with release-specific identifiers, before every open release?
   - NA
-  - TBS
+  - N
 :::
 ::::
 
