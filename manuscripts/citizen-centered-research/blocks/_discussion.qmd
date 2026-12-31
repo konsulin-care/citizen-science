@@ -1,1 +1,23 @@
 # Discussion {#sec-discussion .deo-discussion}
+
+## Arguments and interpretations
+
+<!-- Outline to be replaced by prose. -->
+
+- The conflict is live at home: Indonesian law and practice permit research use
+  without consent, so consent-first is voluntary restraint rather than compliance
+  with a settled rule.
+- Consent-first is also the lowest legal exposure while no implementing
+  regulation settles the research basis.
+- One governance regime is needed because two regimes operating on one record
+  would make the per-study consent promise unverifiable.
+- The residual cost is coverage: uptake of consent is low where people already
+  do not know how their information is used [@kumar2025], so we make no
+  population claims.
+- The counterargument is that waiver-based record research is reviewed and is
+  often the only route to public-health findings.
+- Conflicts 3 and 7 are one normative choice seen from two ends: what the
+  platform cannot undo and what it declines to do without consent.
+- The choice is reviewable because its reversal conditions are named.
+- The limitation is that the argument is normative and committee practice is
+  undocumented.

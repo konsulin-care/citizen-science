@@ -206,3 +206,28 @@ The proposed resolution would reverse if KEPK waivers became frequent enough to
 make consent the exception, if record-based linkage became routine without
 separate consent, or if a statute named research as a basis that removes
 consent.
+
+::: {.list-table header-rows=1 widths="22,26,26,26" aligns="l,l,l,l"}
+Instruments bearing on conflict 7 in Indonesia
+
+- - Instrument
+  - Permits research without consent
+  - Safeguard
+  - Effect on the resolution
+- - Data-protection law [@uupdp2022]
+  - Yes, through other processing bases and a research override of some data-subject rights
+  - Consent is the default basis; the law does not name research as a basis that removes consent
+  - Consent-first remains a stricter voluntary standard rather than a legal requirement
+- - Health law [@uu17_2023]
+  - Opens health data for research and development
+  - Confidentiality duties and the data-protection law still apply
+  - Does not remove consent; the resolution still asks for it
+- - Medical record regulation [@pmk24_2022]
+  - No
+  - Confidentiality duties on record holders
+  - Supports consent-first for records without settling research use
+- - KEPK waiver [@bkpk_datarequest]
+  - Yes, for retrospective use of de-identified records
+  - Ethics review; binds the researcher, not the controller
+  - Consent remains the default and the waiver is the residual route
+:::

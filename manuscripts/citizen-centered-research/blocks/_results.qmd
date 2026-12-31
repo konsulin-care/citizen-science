@@ -118,8 +118,6 @@ Data sent out as copies leak, and a copy cannot be tracked or withdrawn. Confine
 
 ## Conflicts and resolutions {#sec-conflicts}
 
-<!-- The Indonesian instance of conflict 7 goes to the Discussion and S5. -->
-
 The six principles pull against each other and against outside rules in eight places, set out in @tbl-conflicts. All eight conflicts are discussed below with the three irreversible ones first, and the full register with the residual cost of every conflict is in S5.
 
 :::: {.landscape}
