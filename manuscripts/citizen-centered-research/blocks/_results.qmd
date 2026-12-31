@@ -252,7 +252,7 @@ Open release serves reuse, but whole datasets can often be re-identified even wh
 
 **Residual cost.** Some useful variables are withheld.
 
-<!-- TODO evidence: prose on re-identification risk and disclosure control -->
+Re-identification risk is a property of the whole released dataset. A generative-model attack estimated the correct re-identification of a large majority of individuals in an incomplete dataset from about fifteen attributes [@rocher2019]. Disclosure control reduces the risk by coarsening or suppressing variables [@templ2015], and a critical analysis of the Five Safes questions the assumptions on which safe data and safe settings rest [@culnane2020]. Risk depends on the combination of released fields, so the check runs on the whole dataset and data that fail it stay closed.
 
 ### Conflict 2. Linkage across studies vs consent given study by study
 
@@ -262,7 +262,7 @@ Researchers want to follow people across studies, while consent is given study b
 
 **Residual cost.** A stable code is a risk if its key is exposed.
 
-<!-- TODO evidence: prose on keyed-hash pseudonymisation -->
+Keyed-hash pseudonymisation replaces an identifier with a hash computed under a secret key, so records can be matched while the key is held and used for hashing [@enisa2019]. Its protection depends on the key, and data released without a key can still be re-identified from their attributes [@rocher2019]. A single stable code used across studies concentrates the harm of key exposure, which is why the code is used only inside the secure environment (@sec-p6) and open data carry release-specific codes.
 
 ### Conflict 3. Right to erasure vs published data
 
@@ -272,7 +272,7 @@ Erasure under P4 (@sec-p4) cannot reach anonymised data already published, which
 
 **Residual cost.** Published copies remain.
 
-<!-- TODO evidence: prose on erasure limits and law-dependence -->
+Erasure cannot recall a copy that has already been published. Data released without direct identifiers can still be re-identified [@rocher2019], and in a dynamic consent platform the records of the two participants who withdrew were deleted inside the platform only [@haas2024]. A systematic review of revocable consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. Data-protection law sets the floor for erasure and differs between jurisdictions, so the limit is stated before consent rather than resolved.
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
