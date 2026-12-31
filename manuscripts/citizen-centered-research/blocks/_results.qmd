@@ -55,11 +55,11 @@ Retention tests applied to each principle. `Y` met, `P` partly met, `N` not met.
 
 ## The six principles
 
-@tbl-principles lists the six principles with their statements, example implementing standards and evidence grade.
+@tbl-principles lists the six principles with their statements, example implementing standards and evidence grade. Claim-level grades and their independence flags are recorded in S1, and the search strings, filters, hit counts and screening rules in S3.
 
 :::: {.landscape}
 ::: {#tbl-principles .list-table widths="10,14,36,22,18" aligns="l,l,l,l,l"}
-Six principles of research-ready citizen health data. Evidence grade: Evaluated, Reviewed or Specified; independence: Independent or Platform-reported.
+Six principles of research-ready citizen health data. Evidence grade: Evaluated, Reviewed or Specified; independence: Independent, standard-author or Platform-reported.
 
 - - Group
   - Principle
@@ -70,32 +70,32 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
   - P1 Long-term storage
   - Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them.
   - Open vendor-neutral record formats (FHIR, openEHR, ISO 13606), OAIS archive model, independent trusted repository for open releases
-  - [TBD, S3 search]
+  - Specified, standard-author
 - - Data
   - P2 Interoperability
   - Data can be exchanged through documented open-standard interfaces and carry codes from standard terminologies, so independent systems read them the same way. Any exchange standard that passes the admission test may be used. Where a national or regional standard applies, profiles and codes align with it.
   - FHIR R4 and its Structured Data Capture guide, openEHR, ISO 13606; LOINC, SNOMED CT
-  - [TBD, S3 search]
+  - Specified, standard-author
 - - Data
   - P3 Structured representation
   - Research data can be exported as flat, analysis-ready tables in a documented research data model, with machine-readable metadata, produced by published conversion code.
   - CDISC (CDASH, SDTM), OMOP
-  - [TBD, S3 search]
+  - Specified, standard-author
 - - People
   - P4 Federated ownership
   - Each person keeps authority over their own records. Consent is given and changed study by study. Linking across studies needs its own consent. Withdrawal reaches every copy the platform controls. What cannot be undone is stated before consent.
   - Applicable data-protection law as the floor, FHIR Consent, dynamic consent, data-use ontologies, keyed-hash pseudonymisation
-  - [TBD, S3 search]
+  - Specified, standard-author
 - - Infrastructure
   - P5 Open-source infrastructure
   - The software that stores, converts and serves the data, and the analysis code of every study, are public under an open licence. There is a public route to report problems and contribute, and secrets stay out of the code.
   - Open-source licence (AGPL-3.0 for network services), public issue tracker
-  - [TBD, S3 search]
+  - Specified, standard-author
 - - Infrastructure
   - P6 Controlled access
   - Data that are not open are analysed where they are held. Code goes to the data, access is approved independently, and every job is logged. Nothing leaves the secure environment unchecked: outputs leave after review, and open datasets after a whole-dataset disclosure check.
   - Five Safes, trusted research environments, ACRO, statistical disclosure control (sdcMicro)
-  - [TBD, S3 search]
+  - Specified, standard-author
 :::
 ::::
 
