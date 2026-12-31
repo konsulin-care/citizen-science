@@ -77,10 +77,6 @@ MIDATA score sheet
   - P
   - two-phase withdrawal and leave policy (id0134, 0079); every copy undocumented
 
-- - FO4
-  - NR
-  - internal event log only (id0086); participant view and return undocumented
-
 - - OI1
   - Y
   - GPL-3.0 (coop page; repository LICENSE.txt)
@@ -118,5 +114,5 @@ MIDATA score sheet
   - no whole-dataset check; access is by download
 :::
 
-MIDATA scored 5 Y, 3 P, 4 N and 11 NR across the 23 items. OpenSAFELY was
+MIDATA scored 5 Y, 3 P, 4 N and 10 NR across the 22 items. OpenSAFELY was
 scored under the same rules and its scores are reported in @tbl-matrix.
