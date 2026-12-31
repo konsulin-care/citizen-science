@@ -96,7 +96,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Health records often outlive the application that collected them, and when the application goes, the records can become unreadable [@vines2014].
 
-**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that open releases sit in an independent trusted repository. No independent evaluation of vendor-neutral formats, the OAIS model or trusted repositories was found; one survey audited archival practice against OAIS and scored fixity, format migration and preservation planning lowest [@shehu2026].
+**Evidence.** Grade Specified, independence independent. The weakest load-bearing claim is that open releases sit in an independent trusted repository. Technology obsolescence was named the main threat to health records, and standards a mitigation rather than a panacea, with no proven long-term solution yet [@scott2007]. Two audits against OAIS and TRAC found preservation planning and ingest largely absent: none of seven health organisations met the ingest or preservation-strategy indicators [@bote2011], and fixity, format migration and preservation planning scored lowest in the other [@shehu2026]. Neither study evaluated an independent trusted repository.
 
 **Proposed standard.** Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them. Examples are open vendor-neutral record formats, the OAIS archive model and an independent repository for open releases.
 
