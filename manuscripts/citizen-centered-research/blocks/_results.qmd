@@ -106,33 +106,15 @@ Exchange formats are nested documents, while analysts need flat tables. SDTM to 
 
 ### Principle 4. Federated ownership {#sec-p4}
 
-**Problem.** Three demands pull apart. Each person decides which studies use their data. Researchers want to follow people across studies. Anonymised data should be published for reuse [@eysenbach2025; @carter2015].
-
-**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that the platform states before consent that published anonymised data cannot be recalled. Dynamic consent was evaluated in two cohorts, with 15.5% prospective and 11.8% retrospective uptake, and 22 of 13,393 participants changed choices over ten years [@haas2024; @mascalzoni2022]. Withdrawal deleted records within the platform for two participants [@haas2024], and a review of 55 blockchain consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. Keyed-hash linkage rested on official guidance alone [@enisa2019], and released data can be re-identified without the key [@rocher2019].
-
-**Proposed standard.** Consent is recorded per study as a machine-readable record. Linkage across studies happens only with separate consent, through a keyed hash whose key is held separately. Withdrawal and erasure are applied to every copy the platform controls. Before consent, the platform states that published anonymised data cannot be recalled. Applicable data-protection law is the floor.
-
-**Two-line test.** *Ask: can I see, and change, which studies may use my data, and does withdrawing remove my data from every copy the platform controls? Pass if consent is recorded per study, linkage requires separate consent, withdrawal is shown to reach research copies, and the limits of withdrawal are stated before consent.*
+Three demands pull apart: each person decides which studies use their data, researchers want to follow people across studies, and anonymised data should be published for reuse [@eysenbach2025; @carter2015]. Dynamic consent was evaluated in two cohorts, with 15.5% prospective and 11.8% retrospective uptake, and 22 of 13,393 participants changed choices over ten years [@haas2024; @mascalzoni2022]. Withdrawal deleted records within the platform for two participants [@haas2024], and a review of 55 blockchain consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. Keyed-hash linkage rested on official guidance alone [@enisa2019], and released data can be re-identified without the key [@rocher2019]. The weakest load-bearing claim is that the platform states before consent that published anonymised data cannot be recalled, so consent is recorded per study as a machine-readable record, linkage across studies happens only with separate consent through a keyed hash whose key is held separately, withdrawal and erasure are applied to every copy the platform controls, the limit of published anonymised data is stated before consent, and applicable data-protection law is the floor.
 
 ### Principle 5. Open-source infrastructure {#sec-p5}
 
-**Problem.** Closed software forces participants and researchers to trust claims they cannot check, and one vendor can switch a platform off together with its data.
-
-**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that published analysis code enables independent verification. Open licences and community support were reviewed [@paton2022; @syzdykova2017], and one comparison scored ten open-source systems against a national metadata standard, finding 52% mean alignment and 74% at best [@dutta2026]. Lock-in and analysis code were not evaluated.
-
-**Proposed standard.** The platform is released under an open-source licence, with AGPL-3.0 as the example for network services. It has a public issue tracker and contribution process. Analysis code for every study is published. Secrets are kept out of the code.
-
-**Two-line test.** *Ask: can I read the code that handles my data, and the code each study used to analyse it? Pass if the platform's source code is public under an open licence and each study's analysis code is published.*
+Closed software forces participants and researchers to trust claims they cannot check, and one vendor can switch a platform off together with its data. Open licences and community support were reviewed [@paton2022; @syzdykova2017], and one comparison scored ten open-source systems against a national metadata standard, finding 52% mean alignment and 74% at best [@dutta2026]. Lock-in and analysis code were not evaluated. The weakest load-bearing claim is that published analysis code enables independent verification, so the platform is released under an open-source licence with AGPL-3.0 as the example for network services, it has a public issue tracker and contribution process, analysis code for every study is published, and secrets are kept out of the code.
 
 ### Principle 6. Controlled access {#sec-p6}
 
-**Problem.** Data sent out as copies leak, and copies cannot be tracked or withdrawn.
-
-**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that every job appears in a public log. A review of 15 trusted research environments found that all confined row-level data and released only checked aggregates [@torabi2023], while a documented UK Biobank download shows that confinement can fail [@jefferson2026]. Output checking rested on governance documents and guidance [@raab2025], and an experiment showed that file size and format did not reveal patient-level data embedded in outputs [@baragilly2026].
-
-**Proposed standard.** Row-level data cannot be downloaded. Code is developed against dummy data and runs inside the secure environment. Outputs are checked by tools and by a trained person. Every job appears in a public log, and access is approved independently. Before any open release, a whole-dataset disclosure check (with coarsened variables and release-specific identifiers) must pass, so P6 is the single release gate.
-
-**Two-line test.** *Ask: can a researcher ever download my row-level data, and can I see a list of every analysis run on it? Pass if row-level data never leave the secure environment, outputs are checked before release, every job appears in a public log, and any open release passes a whole-dataset disclosure check.*
+Data sent out as copies leak, and a copy cannot be tracked or withdrawn. Confinement is the usual answer, and a review of 15 trusted research environments found that all of them confined row-level data and released only checked aggregates [@torabi2023]. It is not sufficient. A documented download from UK Biobank shows that confinement can fail [@jefferson2026], output checking rested on governance documents and guidance rather than on evaluation [@raab2025], and an experiment found that neither file size nor format revealed patient-level data embedded in outputs [@baragilly2026]. The weakest load-bearing claim is that every job appears in a public log, for which no evaluation was found, so the whole-dataset disclosure check stands as the single point at which data leave, and row-level data stay inside.
 
 ## Conflicts and resolutions {#sec-conflicts}
 
