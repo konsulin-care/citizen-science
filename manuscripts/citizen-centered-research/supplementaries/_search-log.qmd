@@ -1,0 +1,71 @@
+# Search log
+
+## Searches
+
+Searches were run on 30 December 2026 in PubMed and Google Scholar, one query
+per principle, aimed at evaluations of the approach and at contrary evidence.
+PubMed records were exported once, from an OR-combined query, for screening.
+Google Scholar results were screened from the first page of relevance-sorted
+results, the first ten per query.
+
+::: {.list-table header-rows=1 widths="5,39,11,31,14" aligns="c,l,r,l,r"}
+Dated searches per principle
+
+- - ID
+  - PubMed query
+  - PubMed results
+  - Google Scholar query
+  - Scholar results
+
+- - P1
+  - ("digital preservation" OR "long-term preservation" OR "format obsolescence") AND ("health records" OR "medical records" OR "research data")
+  - 20
+  - "format obsolescence" OR "digital preservation" "health records" evaluation
+  - 789
+
+- - P2
+  - (interoperability OR "health information exchange") AND ("HL7 FHIR" OR "SNOMED CT" OR LOINC) AND (evaluation OR implementation)
+  - 377
+  - "semantic interoperability" "health data" terminology mapping evaluation
+  - 5560
+
+- - P3
+  - ("common data model" OR OMOP OR CDISC) AND (conversion OR harmonisation OR "information loss")
+  - 106
+  - OMOP CDISC "information loss" conversion evaluation
+  - 70
+
+- - P4
+  - ("dynamic consent" OR "consent management") AND ("health research" OR "data sharing") AND (evaluation OR implementation)
+  - 30
+  - "dynamic consent" evaluation health research withdrawal
+  - 2240
+
+- - P5
+  - ("open source" OR "free/libre open source software") AND ("health information system" OR "health software" OR "medical software") AND (evaluation OR adoption)
+  - 29
+  - "open source" health software licence AGPL evaluation
+  - 1670
+
+- - P6
+  - ("trusted research environment" OR "secure data environment" OR "safe haven") AND ("disclosure control" OR "output checking" OR evaluation)
+  - 133
+  - "trusted research environment" "output checking" evaluation health data
+  - 44
+:::
+
+The six PubMed strings were combined with OR into one export for screening,
+returning 692 records; the per-principle counts sum to 695 because the six
+strings overlap. Two records indexed between the count and the export were
+included, PMIDs 43256406 and 43256440.
+
+## Screening
+
+Records were screened on title, then abstract, then full text. A record was
+included as evidence if it reported a systematic, scoping, integrative or
+pragmatic review of the approach on health data; an empirical evaluation,
+comparison or validation of the approach on real health data or platforms; or
+documented contrary evidence. Records were excluded if they were implementation
+or application descriptions only, protocols, opinion without evidence, or
+non-health context. Full texts of 58 records were sought: 29 were included as
+evidence items, 21 were excluded and 8 were inaccessible.
