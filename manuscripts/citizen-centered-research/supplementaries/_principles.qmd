@@ -290,10 +290,6 @@ Matrix items traced to principle clauses
   - withdrawal reaches every copy the platform controls
   - no
 
-- - FO4
-  - two-line test, see how data are used [confirm]
-  - no
-
 - - OI1
   - open-source licence
   - no
