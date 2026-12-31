@@ -1,0 +1,158 @@
+# Principles
+
+## Evidence appraisal
+
+Grades apply to evidence about the approach, not to the problem. Evaluated means a peer-reviewed empirical evaluation or comparison of the approach on health data exists. Reviewed means a review, expert panel, regulator or official guidance supports the approach without direct evaluation. Specified means an open standard, law or licence exists and no independent evaluation was found. Independence is independent, standard-author or platform-reported. A principle takes the grade of its weakest load-bearing claim (marked with a dagger).
+
+::: {.list-table header-rows=1 widths="6,29,10,13,23,19"}
+Evidence appraisal per load-bearing claim
+
+- - ID
+  - Load-bearing claim
+  - Grade
+  - Independence
+  - Evidence
+  - Note
+
+- - P1-a
+  - Open vendor-neutral formats keep records interpretable without the collecting application
+  - Specified
+  - standard-author
+  - FHIR, openEHR, ISO 13606; [@pedrera2023]
+  - No evaluation of format survival found
+
+- - P1-b
+  - The OAIS model is the applicable archival standard
+  - Specified
+  - standard-author
+  - ISO 14721 [@oais2012]; [@shehu2026]
+  - One survey audited practice against OAIS; fixity, migration and planning scored lowest
+
+- - P1-c †
+  - Open releases sit in an independent trusted repository
+  - Specified
+  - standard-author
+  - None included
+  - Weakest; three full-text reports were inaccessible (Bote 2011, Phiri 2025, Scott 2007)
+
+- - P2-a
+  - Documented open-standard interfaces enable exchange between independent systems
+  - Evaluated
+  - independent
+  - [@garza2021amia]; [@garza2021dhealth]; [@vorisek2022]
+  - FHIR covered 51% of trial elements and 69 to 89% of non-questionnaire fields
+
+- - P2-b
+  - Standard codes (LOINC, SNOMED CT) give semantic interoperability
+  - Evaluated
+  - independent
+  - [@park2025]; [@griffon2014]; [@ayuningtyas2025]; [@amar2024]; [@wu2025]
+  - Mixed: over 15% inconsistent LOINC codes; 44% recall in transcoding; 62.3% mapping success in Indonesia
+
+- - P2-c †
+  - FHIR SDC represents questionnaires and patient-generated data
+  - Specified
+  - standard-author
+  - HL7 SDC guide [@hl7sdc]; two implementation reports excluded
+  - No evaluation; weakest
+
+- - P3-a
+  - CDISC and OMOP are suitable documented analysis data models
+  - Evaluated
+  - independent
+  - [@lambert2026]; [@matcho2014]; [@ji2020]; [@sathappan2021]; [@jouned2026]; [@bracons2024]; [@finster2025]; [@ahmadi2023]
+  - 83.9% of terms mapped equal or equivalent; 21.7% of patient-reported items had no OMOP equivalent
+
+- - P3-b
+  - Published conversion code makes information loss visible
+  - Specified
+  - independent
+  - [@lee2026] (preprint, code on GitHub); loss measured in [@lambert2026]; [@matcho2014]; [@ji2020]
+  - No peer-reviewed evaluation of the code mechanism
+
+- - P3-c †
+  - Datasets come with machine-readable metadata
+  - Specified
+  - standard-author
+  - None included
+  - Weakest
+
+- - P4-a
+  - Consent is recorded study by study as a machine-readable record
+  - Evaluated
+  - platform-reported
+  - [@haas2024]; [@mascalzoni2022]; [@lay2025]; [@prictor2020]
+  - Uptake 15.5% prospective and 11.8% retrospective; 22 of 13,393 participants changed consent choices in ten years
+
+- - P4-b
+  - Linkage uses a keyed hash whose key is held separately
+  - Reviewed
+  - independent
+  - [@enisa2019]
+  - Official guidance only; [@rocher2019] shows released data can be re-identified without the key
+
+- - P4-c
+  - Withdrawal reaches every copy the platform controls
+  - Evaluated
+  - platform-reported
+  - [@haas2024]; [@phuyal2026consent]; [@mascalzoni2022]
+  - Two withdrawals deleted records within the platform; 9% of blockchain consent designs propagate revocation beyond the chain
+
+- - P4-d †
+  - The platform states before consent that published anonymised data cannot be recalled
+  - Specified
+  - standard-author
+  - None
+  - Weakest
+
+- - P5-a
+  - An open licence (AGPL-3.0) keeps the platform inspectable and prevents lock-in
+  - Reviewed
+  - independent
+  - [@paton2022]; [@syzdykova2017]; [@karopka2014]
+  - Licences listed; lock-in not tested
+
+- - P5-b
+  - A public issue tracker and contribution process lets outsiders report problems
+  - Reviewed
+  - independent
+  - [@syzdykova2017]
+  - Community support ranked among 21 features only
+
+- - P5-c †
+  - Published analysis code enables independent verification
+  - Specified
+  - standard-author
+  - None
+  - Weakest
+
+- - P6-a
+  - Row-level data cannot be downloaded
+  - Reviewed
+  - platform-reported
+  - [@torabi2023]; [@jefferson2026]
+  - 15 of 15 environments confined data; one documented breach
+
+- - P6-b
+  - Outputs are checked by tools and by a trained person
+  - Reviewed
+  - platform-reported
+  - [@torabi2023]; [@baragilly2026]; [@raab2025]
+  - Tools alone did not detect patient-level data hidden in outputs
+
+- - P6-c †
+  - Every job appears in a public log, and access is approved independently
+  - Specified
+  - standard-author
+  - Approval: [@torabi2023] (11 of 15 governance panels, mostly internal); no record on public logs
+  - Weakest
+
+- - P6-d
+  - A whole-dataset disclosure check gates open release
+  - Reviewed
+  - independent
+  - [@raab2025]
+  - Guidance only; worked example used census data
+:::
+
+Weakest load-bearing claims reported in @tbl-principles: P1-c, P2-c, P3-c, P4-d, P5-c and P6-c. Six principles are graded Specified with standard-author independence.
