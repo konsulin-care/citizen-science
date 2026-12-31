@@ -1,0 +1,122 @@
+# Benchmarks
+
+## Scoring rules
+
+The benchmark platforms were scored from public documents, with one author
+scoring each platform and recording a citation and justification for each
+score. Source code and changelogs counted as public documents, so a score from
+either reflected capability, while practice was scored only when operator
+documents confirmed it. The version or commit scored was recorded, and the
+rules were fixed before scoring began. The scale used `Y` for met, `P` for
+partly met, `N` for not met, `NR` for not reported and `NA` for not applicable
+to the platform's design. `N` required evidence that the practice was absent,
+and otherwise the score was `NR`. Items carried equal weight and no composite
+score was computed.
+
+## MIDATA score sheet
+
+MIDATA was scored at the commit cited in @openmidata2026. Change identifiers
+refer to CHANGELOG.tsv at that commit.
+
+::: {.list-table header-rows=1 widths="8,10,82" aligns="l,c,l"}
+MIDATA score sheet
+
+- - Item
+  - Score
+  - Basis
+
+- - LS1
+  - P
+  - FHIR resource model and export; storage format undocumented
+
+- - LS2
+  - NR
+  - no archive layer documented
+
+- - LS3
+  - NR
+  - no retention or exit plan in public documents
+
+- - LS4
+  - NR
+  - no repository deposit documented
+
+- - IO1
+  - Y
+  - FHIR R4 API; study export on the base FHIR URL with no record limit (id0040); optional public FHIR endpoints (id0042)
+
+- - IO2
+  - NR
+  - no evidence of standard codes on questionnaire items
+
+- - IO3
+  - NR
+  - national-standard alignment undocumented
+
+- - SR1
+  - P
+  - FHIR-to-CSV mapping and portal export (id0111); not a standard analysis model
+
+- - SR2
+  - NR
+  - dataset metadata undocumented
+
+- - SR3
+  - Y
+  - conversion code is in the public GPL-3.0 server (@openmidata2026)
+
+- - FO1
+  - Y
+  - per-project FHIR Consent, versioned, signed, owner-activated (id0006, 0054, 0055, 0080)
+
+- - FO2
+  - NR
+  - linkage consent undocumented; pseudonymisation filters exist (id0128, 0129)
+
+- - FO3
+  - P
+  - two-phase withdrawal and leave policy (id0134, 0079); every copy undocumented
+
+- - FO4
+  - NR
+  - internal event log only (id0086); participant view and return undocumented
+
+- - OI1
+  - Y
+  - GPL-3.0 (coop page; repository LICENSE.txt)
+
+- - OI2
+  - NR
+  - public repository exists; issue tracker and contribution process undocumented
+
+- - OI3
+  - NR
+  - no evidence of per-study analysis code
+
+- - CA1
+  - N
+  - project data exportable via FHIR API and portal CSV (id0040, id0111)
+
+- - CA2
+  - Y
+  - development instance and test users (README; id0133)
+
+- - CA3
+  - N
+  - no output checking; downloads allowed
+
+- - CA4
+  - N
+  - internal log only (id0086), no public log
+
+- - CA5
+  - NR
+  - independent access approval undocumented
+
+- - CA6
+  - N
+  - no whole-dataset check; access is by download
+:::
+
+MIDATA scored 5 Y, 3 P, 4 N and 11 NR across the 23 items. OpenSAFELY was
+scored under the same rules and its scores are reported in @tbl-matrix.
