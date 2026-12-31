@@ -48,7 +48,7 @@ Retention tests applied to each principle. `Y` met, `P` partly met, `N` not met.
 
 ## The six principles
 
-@tbl-principles lists the six principles with their statements, example implementing standards and evidence grade. Claim-level grades and their independence flags are recorded in S1, and the search strings, filters, hit counts and screening rules in S3.
+@tbl-principles lists the six principles with their statements, example implementing standards and evidence grade. Claim-level grades and their independence flags are recorded in S1, and the search strings, filters, hit counts and screening rules in S3. Each paragraph below gives the problem the principle answers and the evidence behind it, while the evidence grade and its independence flag sit in @tbl-principles.
 
 :::: {.landscape}
 ::: {#tbl-principles .list-table widths="10,14,36,22,18" aligns="l,l,l,l,l"}
@@ -94,33 +94,15 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 ### Principle 1. Long-term storage {#sec-p1}
 
-**Problem.** Health records often outlive the application that collected them, and when the application goes, the records can become unreadable [@vines2014].
-
-**Evidence.** Grade Specified, independence independent. The weakest load-bearing claim is that open releases sit in an independent trusted repository. Technology obsolescence was named the main threat to health records, and standards a mitigation rather than a panacea, with no proven long-term solution yet [@scott2007]. Two audits against OAIS and TRAC found preservation planning and ingest largely absent: none of seven health organisations met the ingest or preservation-strategy indicators [@bote2011], and fixity, format migration and preservation planning scored lowest in the other [@shehu2026]. Neither study evaluated an independent trusted repository.
-
-**Proposed standard.** Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them. Examples are open vendor-neutral record formats, the OAIS archive model and an independent repository for open releases.
-
-**Two-line test.** *Ask: if this platform shut down tomorrow, could I get all my records in a documented open format that another system can read without the platform's software? Pass if a complete export in an open standard exists and is documented, retention periods are stated, and open releases sit in an independent repository.*
+Health records often outlive the application that collected them, and when the application goes the records can become unreadable [@vines2014]. Technology obsolescence was named the main threat to health records in an early appraisal, with standards a mitigation rather than a panacea and no proven long-term solution yet [@scott2007]. Two audits against OAIS and TRAC found preservation planning and ingest largely absent: none of seven health organisations met the ingest or preservation-strategy indicators [@bote2011], and fixity, format migration and preservation planning scored lowest in the other [@shehu2026]. Neither audit looked outside a single organisation at an independent trusted repository, which is the principle's weakest load-bearing claim, so the standard fixes the outcome that records survive the application and leaves the format and the archive to whichever open standard the platform can operate.
 
 ### Principle 2. Interoperability {#sec-p2}
 
-**Problem.** Interoperability has two layers: technical, meaning systems can exchange data, and semantic, meaning they read the data with the same meaning.
-
-**Evidence.** Grade Specified, independence standard-author. The interface and terminology claims are Evaluated. FHIR covered 51% of trial data elements, and 69 to 89% when questionnaire and administrative fields were excluded [@garza2021amia; @garza2021dhealth], and a systematic review found 49 research studies using FHIR [@vorisek2022]. Standard codes did not guarantee shared meaning, since hospitals assigned inconsistent LOINC codes for more than 15% of tests [@park2025] and a transcoding pathway recovered 44% of expert-verified links [@griffon2014]. The weakest load-bearing claim is that FHIR Structured Data Capture carries questionnaires and patient-generated data, for which no evaluation was found.
-
-**Proposed standard.** Data can be exchanged through documented open-standard interfaces and carry codes from standard terminologies, so independent systems read them the same way. Examples are FHIR with its Structured Data Capture guide, LOINC and SNOMED CT.
-
-**Two-line test.** *Ask: does each question in this survey carry a standard code, and can another system read the answers through a documented open interface? Pass if the platform publishes its questionnaires with standard codes and offers a documented open-standard interface.*
+Interoperability has two layers: technical, meaning systems can exchange data, and semantic, meaning they read the data with the same meaning. FHIR covered 51% of trial data elements, and 69 to 89% when questionnaire and administrative fields were excluded [@garza2021amia; @garza2021dhealth], and a systematic review found 49 research studies using FHIR [@vorisek2022]. Standard codes did not guarantee shared meaning, since hospitals assigned inconsistent LOINC codes for more than 15% of tests [@park2025] and a transcoding pathway recovered 44% of expert-verified links [@griffon2014]. The weakest load-bearing claim is that FHIR Structured Data Capture carries questionnaires and patient-generated data, for which no evaluation was found, so the standard leaves any interface that passes the admission test open to use rather than naming one standard.
 
 ### Principle 3. Structured representation {#sec-p3}
 
-**Problem.** Exchange formats are nested documents, while analysts need flat tables.
-
-**Evidence.** Grade Specified, independence standard-author. The model claim is Evaluated: SDTM to OMOP conversion kept 83.9% of terms equal or equivalent with under 1% information loss [@lambert2026], and CPRD conversion lost 0.12% of cases [@matcho2014]. The weakest load-bearing claim is that datasets come with machine-readable metadata. Published conversion code that exposes information loss was found only in a preprint [@lee2026]; questionnaire data mapped poorly, at 11% of items in one hospital [@sathappan2021] and with 21.7% of patient-reported items having no OMOP equivalent [@jouned2026].
-
-**Proposed standard.** Research data can be exported as flat, analysis-ready tables in a documented research data model, with machine-readable metadata. As examples, CDISC suits questionnaire-based data, and OMOP suits combination with health-record data. Conversion code is published so that any information loss is visible.
-
-**Two-line test.** *Ask: can I get this study's data as standard tables, with a data dictionary, without writing my own conversion? Pass if the platform exports tables in a documented research data model with machine-readable metadata, produced by published code.*
+Exchange formats are nested documents, while analysts need flat tables. SDTM to OMOP conversion kept 83.9% of terms equal or equivalent with under 1% information loss [@lambert2026], and CPRD conversion lost 0.12% of cases [@matcho2014]. The weakest load-bearing claim is that datasets come with machine-readable metadata. Published conversion code that exposes information loss was found only in a preprint [@lee2026]; questionnaire data mapped poorly, at 11% of items in one hospital [@sathappan2021] and with 21.7% of patient-reported items having no OMOP equivalent [@jouned2026]. The standard therefore asks for published conversion code, so that any information loss is visible.
 
 ### Principle 4. Federated ownership {#sec-p4}
 
@@ -251,7 +233,7 @@ Erasure cannot recall a copy that has already been published. Data released with
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
-We turned the six principles into a matrix of 22 items, set out in @tbl-matrix. The full 'met when' rules and the traceability of each item to its principle are in S1.
+We turned the six principles into a matrix of 22 items, set out in @tbl-matrix. The single-question, two-line form of each test is in S1. The full 'met when' rules and the traceability of each item to its principle are in S1.
 
 :::: {.landscape}
 ::: {#tbl-matrix .list-table widths="8,52,20,20" aligns="l,l,c,c"}
