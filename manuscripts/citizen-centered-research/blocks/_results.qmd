@@ -103,7 +103,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Health records often outlive the application that collected them, and when the application goes, the records can become unreadable [@vines2014].
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @oais2012 @openehr_design @pedrera2023 @king2007 @vines2014 -->
+**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that open releases sit in an independent trusted repository. No independent evaluation of vendor-neutral formats, the OAIS model or trusted repositories was found; one survey audited archival practice against OAIS and scored fixity, format migration and preservation planning lowest [@shehu2026].
 
 **Proposed standard.** Records stay retrievable and interpretable for as long as research needs them, without depending on the application that collected them. Examples are open vendor-neutral record formats, the OAIS archive model and an independent repository for open releases.
 
@@ -113,7 +113,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Interoperability has two layers: technical, meaning systems can exchange data, and semantic, meaning they read the data with the same meaning.
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @ayaz2021 @hl7sdc @mcdonald2003 @chang2021 @pedrera2023 @vorisek2024 @zeng2022 -->
+**Evidence.** Grade Specified, independence standard-author. The interface and terminology claims are Evaluated. FHIR covered 51% of trial data elements, and 69 to 89% when questionnaire and administrative fields were excluded [@garza2021amia; @garza2021dhealth], and a systematic review found 49 research studies using FHIR [@vorisek2022]. Standard codes did not guarantee shared meaning, since hospitals assigned inconsistent LOINC codes for more than 15% of tests [@park2025] and a transcoding pathway recovered 44% of expert-verified links [@griffon2014]. The weakest load-bearing claim is that FHIR Structured Data Capture carries questionnaires and patient-generated data, for which no evaluation was found.
 
 **Proposed standard.** Data can be exchanged through documented open-standard interfaces and carry codes from standard terminologies, so independent systems read them the same way. Examples are FHIR with its Structured Data Capture guide, LOINC and SNOMED CT.
 
@@ -123,7 +123,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Exchange formats are nested documents, while analysts need flat tables.
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @owen2024 @fda_sdtcg2025 @ncit_phq9 @hl7cdisc2021 @hripcsak2015 @garza2016 @hl7omop -->
+**Evidence.** Grade Specified, independence standard-author. The model claim is Evaluated: SDTM to OMOP conversion kept 83.9% of terms equal or equivalent with under 1% information loss [@lambert2026], and CPRD conversion lost 0.12% of cases [@matcho2014]. The weakest load-bearing claim is that datasets come with machine-readable metadata. Published conversion code that exposes information loss was found only in a preprint [@lee2026]; questionnaire data mapped poorly, at 11% of items in one hospital [@sathappan2021] and with 21.7% of patient-reported items having no OMOP equivalent [@jouned2026].
 
 **Proposed standard.** Research data can be exported as flat, analysis-ready tables in a documented research data model, with machine-readable metadata. As examples, CDISC suits questionnaire-based data, and OMOP suits combination with health-record data. Conversion code is published so that any information loss is visible.
 
@@ -133,7 +133,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Three demands pull apart. Each person decides which studies use their data. Researchers want to follow people across studies. Anonymised data should be published for reuse [@eysenbach2025; @carter2015].
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @kaye2015 @blasimme2018 @lawson2021 @cabili2021 @hl7consent @enisa2019 @rocher2019 @templ2015 @midata2026 -->
+**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that the platform states before consent that published anonymised data cannot be recalled. Dynamic consent was evaluated in two cohorts, with 15.5% prospective and 11.8% retrospective uptake, and 22 of 13,393 participants changed choices over ten years [@haas2024; @mascalzoni2022]. Withdrawal deleted records within the platform for two participants [@haas2024], and a review of 55 blockchain consent designs found that 9% propagated revocation beyond the chain [@phuyal2026consent]. Keyed-hash linkage rested on official guidance alone [@enisa2019], and released data can be re-identified without the key [@rocher2019].
 
 **Proposed standard.** Consent is recorded per study as a machine-readable record. Linkage across studies happens only with separate consent, through a keyed hash whose key is held separately. Withdrawal and erasure are applied to every copy the platform controls. Before consent, the platform states that published anonymised data cannot be recalled. Applicable data-protection law is the floor.
 
@@ -143,7 +143,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Closed software forces participants and researchers to trust claims they cannot check, and one vendor can switch a platform off together with its data.
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @karopka2014 @paton2017 @goldacre2022 @agpl2007 -->
+**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that published analysis code enables independent verification. Open licences and community support were reviewed [@paton2022; @syzdykova2017], and one comparison scored ten open-source systems against a national metadata standard, finding 52% mean alignment and 74% at best [@dutta2026]. Lock-in and analysis code were not evaluated.
 
 **Proposed standard.** The platform is released under an open-source licence, with AGPL-3.0 as the example for network services. It has a public issue tracker and contribution process. Analysis code for every study is published. Secrets are kept out of the code.
 
@@ -153,7 +153,7 @@ Six principles of research-ready citizen health data. Evidence grade: Evaluated,
 
 **Problem.** Data sent out as copies leak, and copies cannot be tracked or withdrawn.
 
-**Evidence.** <!-- TODO evidence: grade [Evaluated|Reviewed|Specified], independence [..], weakest claim [..]; use @desai2016 @culnane2020 @bennett2025works @opensafely_detail @bennett2025output @williamson2020 @preen2022 @kavianpour2022 @goldacre2022 -->
+**Evidence.** Grade Specified, independence standard-author. The weakest load-bearing claim is that every job appears in a public log. A review of 15 trusted research environments found that all confined row-level data and released only checked aggregates [@torabi2023], while a documented UK Biobank download shows that confinement can fail [@jefferson2026]. Output checking rested on governance documents and guidance [@raab2025], and an experiment showed that file size and format did not reveal patient-level data embedded in outputs [@baragilly2026].
 
 **Proposed standard.** Row-level data cannot be downloaded. Code is developed against dummy data and runs inside the secure environment. Outputs are checked by tools and by a trained person. Every job appears in a public log, and access is approved independently. Before any open release, a whole-dataset disclosure check (with coarsened variables and release-specific identifiers) must pass, so P6 is the single release gate.
 
