@@ -22,6 +22,8 @@ bibliography: ../references.bib
 
 {{< include supplementaries/_search-log.qmd >}}
 
+{{< include supplementaries/_provenance.qmd >}}
+
 {{< include supplementaries/_conflicts.qmd >}}
 
 <!-- rumdl-disable-next-line MD025 -->
