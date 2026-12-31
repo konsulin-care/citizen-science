@@ -269,7 +269,7 @@ Erasure cannot recall a copy that has already been published. Data released with
 
 ## Evaluation matrix and benchmarks {#sec-matrix}
 
-We turned the six principles into a matrix of 23 items, set out in @tbl-matrix. The full 'met when' rules and the traceability of each item to its principle are in S1.
+We turned the six principles into a matrix of 22 items, set out in @tbl-matrix. The full 'met when' rules and the traceability of each item to its principle are in S1.
 
 :::: {.landscape}
 ::: {#tbl-matrix .list-table widths="8,52,20,20" aligns="l,l,c,c"}
@@ -331,10 +331,6 @@ Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not repo
   - Does withdrawal reach every copy?
   - NR
   - P
-- - FO4
-  - Can people see how their data were used and get results back?
-  - P
-  - NR
 - - OI1
   - Is the platform's code public under an open licence?
   - P
@@ -374,6 +370,6 @@ Evaluation matrix (summary). `Y` met, `P` partly met, `N` not met, `NR` not repo
 :::
 ::::
 
-OpenSAFELY scored 8 `Y`, 4 `P`, 5 `NR` and 6 `NA`, so 12 of 23 items were informative (`Y` or `P`). All five controlled-access items CA1 to CA5 were met. The storage, interoperability-interface and ownership items were mostly not applicable to its design. The benchmark sets the standard for controlled access and open code, but not for storage or individual control, which is why we use a second benchmark.
+OpenSAFELY scored 8 `Y`, 3 `P`, 5 `NR` and 6 `NA`, so 11 of 22 items were informative (`Y` or `P`). All five controlled-access items CA1 to CA5 were met. The storage, interoperability-interface and ownership items were mostly not applicable to its design. The benchmark sets the standard for controlled access and open code, but not for storage or individual control, which is why we use a second benchmark.
 
 <!-- TODO: MIDATA results and the principle by score count table -->
